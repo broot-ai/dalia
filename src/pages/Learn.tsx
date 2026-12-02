@@ -28,10 +28,9 @@ export function Learn() {
                   <Link to={'/lesson/' + l.id} className={'node ' + status}>
                     <div className="node-icon" lang="ar">{p?.done ? <Icon name="check" /> : <span>{/^[\u064B-\u0652]$/.test(l.icon) ? '\u0640' + l.icon : l.icon}</span>}</div>
                     <div className="node-body">
-                      <b><Rich>{l.title}</Rich></b>
+                      <b><Rich>{l.title}</Rich>{status === 'current' && <span className="chip chip-gold node-next">Дальше</span>}</b>
                       <span><Rich>{l.subtitle}</Rich> · ~{l.minutes} мин{p?.done ? ` · лучший результат ${p.best}%` : ''}</span>
                     </div>
-                    {status === 'current' && <span className="chip chip-gold">Дальше</span>}
                     <Icon name="chevron" size={18} />
                   </Link>
                 </div>

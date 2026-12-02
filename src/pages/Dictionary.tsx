@@ -31,7 +31,7 @@ export function Dictionary() {
     <div>
       <PageHead title="Словарь" ar="الْقَامُوس" sub={`Проверенных слов сейчас: ${words.length} (цель первого уровня — 300). Выучено: ${learned}.`} />
       <div className="stack">
-        <input type="search" placeholder="Поиск: по-арабски, латиницей или по-русски" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Поиск по словарю" />
+        <input type="search" placeholder="Поиск слова" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Поиск по словарю" />
         <div className="row">
           <select value={cat} onChange={(e) => setCat(e.target.value)} style={{ width: 'auto', flex: 1 }} aria-label="Тема">
             <option value="all">Все темы</option>

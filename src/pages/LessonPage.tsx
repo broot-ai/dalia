@@ -272,8 +272,7 @@ export function LetterIntro({ l }: { l: Letter }) {
       <div style={{ textAlign: 'center' }}>
         <span className="ar ar-xl" lang="ar">{l.char}</span>
         <div className="row" style={{ justifyContent: 'center' }}>
-          <AudioButton text={l.nameAr} label="Название буквы" />
-          {l.char !== 'ا' && <AudioButton text={l.char + 'َ'} label="Звук со слогом «а»" />}
+          <AudioButton text={l.char !== 'ا' ? `${l.nameAr}، ${l.char}َ` : l.nameAr} label="Слушать" />
         </div>
         <p className="small muted">≈ {l.ru}</p>
       </div>

@@ -464,3 +464,19 @@ input[type='search'], input[type='text'], input[type='password'], input[type='em
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }
 .toast { width: max-content; max-width: calc(100vw - 32px); border-radius: 14px; text-align: center; line-height: 1.4; cursor: pointer; }
 @media (min-width: 900px) { .toast { bottom: 24px; } }
+
+/* ---------- Аудит интерфейса (2026-12-03) ---------- */
+/* Арабский текст внутри русского — отдельный «остров»: числа и знаки рядом больше не прыгают. */
+[lang="ar"], .ar { unicode-bidi: isolate; }
+html, body { overflow-x: clip; }
+.node-next { margin-inline-start: 8px; vertical-align: 2px; font-size: 0.72rem; padding: 2px 8px; }
+/* Рамка фокуса — только при работе с клавиатуры, не после нажатия пальцем/мышью. */
+:focus:not(:focus-visible) { outline: none; }
+.video-slot { margin-top: 14px; margin-bottom: 0; }
+.video-slot.empty-slot { padding: 14px 16px; gap: 12px; }
+.video-slot.empty-slot .video-ph { width: 44px; height: 44px; border-radius: 12px; }
+.video-slot.empty-slot b { font-size: 0.95rem; }
+@media (max-width: 600px) {
+  .setting .row { flex-wrap: wrap; min-width: 0; }
+  .setting .reciter-select { width: 100%; flex: 1 1 100%; }
+}

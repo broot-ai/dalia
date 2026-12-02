@@ -69,7 +69,7 @@ export function LetterPage({ id }: { id: string }) {
         <span className="spacer" />
         {item && <span className={'chip ' + (isLearned(item) ? 'chip-ok' : '')}>{isLearned(item) ? 'Выучена' : 'В повторении'}</span>}
       </div>
-      {tab === 'learn' ? <><LetterVideo id={l.id} name={l.nameRu} /><LetterIntro l={l} /></> : <div className="card"><TracePad glyph={l.char} /></div>}
+      {tab === 'learn' ? <><LetterIntro l={l} /><LetterVideo id={l.id} name={l.nameRu} /></> : <div className="card"><TracePad glyph={l.char} /></div>}
       <div className="row" style={{ marginTop: 16, justifyContent: 'space-between' }}>
         {prev ? <Link to={'/letter/' + prev.id} className="btn">← {prev.char} {prev.nameRu}</Link> : <span />}
         {next ? <Link to={'/letter/' + next.id} className="btn">{next.nameRu} {next.char} →</Link> : <Link to="/letter/hamza" className="btn">Хамза ء →</Link>}

@@ -12,9 +12,10 @@ const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
 
 if (typeof window !== 'undefined') {
+  try { history.scrollRestoration = 'manual'; } catch { /* */ }
   window.addEventListener('hashchange', () => {
     const h = readHash();
-    if (h.startsWith('/') && h !== current) { current = h; emit(); }
+    if (h.startsWith('/') && h !== current) { current = h; try { window.scrollTo({ top: 0 }); } catch { /* */ } emit(); }
   });
 }
 
