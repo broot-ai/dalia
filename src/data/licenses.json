@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "what": "Код DALIA",
+   "license": "Выбирает автор проекта (по умолчанию все права у автора; при открытии кода рекомендуется MIT)."
+  },
+  {
+   "what": "Шрифт Amiri",
+   "license": "SIL Open Font License 1.1",
+   "source": "Google Fonts"
+  },
+  {
+   "what": "Шрифт Noto Naskh Arabic",
+   "license": "SIL Open Font License 1.1",
+   "source": "Google Fonts"
+  },
+  {
+   "what": "Шрифт Inter",
+   "license": "SIL Open Font License 1.1",
+   "source": "Google Fonts"
+  },
+  {
+   "what": "Шрифт Cormorant Garamond",
+   "license": "SIL Open Font License 1.1",
+   "source": "Google Fonts"
+  },
+  {
+   "what": "React",
+   "license": "MIT"
+  },
+  {
+   "what": "Учебные тексты, упражнения, словарь",
+   "license": "Собственные материалы DALIA"
+  },
+  {
+   "what": "Записи чтецов Корана",
+   "license": "Принадлежат чтецам; используются по условиям alquran.cloud для личного и учебного использования (без коммерции).",
+   "source": "https://alquran.cloud/terms-and-conditions"
+  },
+  {
+   "what": "Видео произношения букв",
+   "license": "Пока нет. Каждое видео добавляется только с письменным разрешением автора и указанием проверившего преподавателя."
+  }
+ ]
+}

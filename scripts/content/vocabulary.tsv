@@ -1,0 +1,211 @@
+# ar	tr	ru	en	pos	cat	plural	root	gender
+السَّلَامُ عَلَيْكُمْ	as-salāmu ʿalaykum	мир вам (приветствие)	peace be upon you	phr	greetings			
+وَعَلَيْكُمُ السَّلَام	wa-ʿalaykumu s-salām	и вам мир (ответ)	and upon you be peace	phr	greetings			
+مَرْحَبًا	marḥaban	здравствуйте, привет	hello	phr	greetings			
+أَهْلًا	ahlan	добро пожаловать, привет	welcome, hi	phr	greetings			
+صَبَاحُ الْخَيْر	ṣabāḥu l-khayr	доброе утро	good morning	phr	greetings			
+مَسَاءُ الْخَيْر	masāʾu l-khayr	добрый вечер	good evening	phr	greetings			
+شُكْرًا	shukran	спасибо	thank you	phr	greetings			
+عَفْوًا	ʿafwan	пожалуйста (в ответ на спасибо); извините	you're welcome; excuse me	phr	greetings			
+نَعَم	naʿam	да	yes	part	greetings			
+لَا	lā	нет	no	part	greetings			
+مَعَ السَّلَامَة	maʿa s-salāma	до свидания	goodbye	phr	greetings			
+كَيْفَ حَالُكَ	kayfa ḥāluka	как дела? (к мужчине)	how are you? (m.)	phr	acquaintance			
+اِسْمِي	ismī	меня зовут…	my name is…	phr	acquaintance			
+مَا اسْمُكَ	mā smuka	как тебя зовут? (к мужчине)	what is your name? (m.)	phr	acquaintance			
+مِنْ فَضْلِكَ	min faḍlika	пожалуйста (просьба, к мужчине)	please (m.)	phr	greetings			
+بِسْمِ اللّٰهِ	bismi llāh	во имя Аллаха	in the name of Allah	phr	religion			
+الْحَمْدُ لِلّٰهِ	al-ḥamdu lillāh	хвала Аллаху	praise be to Allah	phr	religion			
+إِنْ شَاءَ اللّٰهُ	in shāʾa llāh	если пожелает Аллах	if Allah wills	phr	religion			
+أَب	ab	отец	father	n	family	آبَاء	أ ب و	m
+أُمّ	umm	мать	mother	n	family	أُمَّهَات	أ م م	f
+أَخ	akh	брат	brother	n	family	إِخْوَة	أ خ و	m
+أُخْت	ukht	сестра	sister	n	family	أَخَوَات	أ خ و	f
+اِبْن	ibn	сын	son	n	family	أَبْنَاء	ب ن ي	m
+بِنْت	bint	дочь, девочка	daughter, girl	n	family	بَنَات	ب ن ي	f
+جَدّ	jadd	дедушка	grandfather	n	family	أَجْدَاد	ج د د	m
+جَدَّة	jadda	бабушка	grandmother	n	family	جَدَّات	ج د د	f
+زَوْج	zawj	муж	husband	n	family	أَزْوَاج	ز و ج	m
+زَوْجَة	zawja	жена	wife	n	family	زَوْجَات	ز و ج	f
+عَائِلَة	ʿāʾila	семья	family	n	family	عَائِلَات	ع و ل	f
+رَجُل	rajul	мужчина	man	n	people	رِجَال	ر ج ل	m
+اِمْرَأَة	imraʾa	женщина	woman	n	people	نِسَاء	م ر أ	f
+وَلَد	walad	мальчик, ребёнок	boy, child	n	people	أَوْلَاد	و ل د	m
+طِفْل	ṭifl	ребёнок	child	n	people	أَطْفَال	ط ف ل	m
+صَدِيق	ṣadīq	друг	friend	n	people	أَصْدِقَاء	ص د ق	m
+مُعَلِّم	muʿallim	учитель	teacher	n	people	مُعَلِّمُون	ع ل م	m
+طَالِب	ṭālib	студент, ученик	student	n	people	طُلَّاب	ط ل ب	m
+طَبِيب	ṭabīb	врач	doctor	n	people	أَطِبَّاء	ط ب ب	m
+نَاس	nās	люди	people	n	people			m
+رَأْس	raʾs	голова	head	n	body	رُؤُوس	ر أ س	m
+عَيْن	ʿayn	глаз	eye	n	body	عُيُون	ع ي ن	f
+أُذُن	udhun	ухо	ear	n	body	آذَان	أ ذ ن	f
+أَنْف	anf	нос	nose	n	body	أُنُوف	أ ن ف	m
+فَم	fam	рот	mouth	n	body		ف م و	m
+يَد	yad	рука (кисть)	hand	n	body		ي د ي	f
+رِجْل	rijl	нога	leg, foot	n	body	أَرْجُل	ر ج ل	f
+قَلْب	qalb	сердце	heart	n	body	قُلُوب	ق ل ب	m
+وَجْه	wajh	лицо	face	n	body	وُجُوه	و ج ه	m
+وَاحِد	wāḥid	один	one	num	numbers		و ح د	
+اِثْنَان	ithnān	два	two	num	numbers		ث ن ي	
+ثَلَاثَة	thalātha	три	three	num	numbers		ث ل ث	
+أَرْبَعَة	arbaʿa	четыре	four	num	numbers		ر ب ع	
+خَمْسَة	khamsa	пять	five	num	numbers		خ م س	
+سِتَّة	sitta	шесть	six	num	numbers		س د س	
+سَبْعَة	sabʿa	семь	seven	num	numbers		س ب ع	
+ثَمَانِيَة	thamāniya	восемь	eight	num	numbers		ث م ن	
+تِسْعَة	tisʿa	девять	nine	num	numbers		ت س ع	
+عَشَرَة	ʿashara	десять	ten	num	numbers		ع ش ر	
+أَبْيَض	abyaḍ	белый	white	adj	colors		ب ي ض	
+أَسْوَد	aswad	чёрный	black	adj	colors		س و د	
+أَحْمَر	aḥmar	красный	red	adj	colors		ح م ر	
+أَخْضَر	akhḍar	зелёный	green	adj	colors		خ ض ر	
+أَزْرَق	azraq	синий	blue	adj	colors		ز ر ق	
+أَصْفَر	aṣfar	жёлтый	yellow	adj	colors		ص ف ر	
+يَوْم	yawm	день	day	n	time	أَيَّام	ي و م	m
+لَيْل	layl	ночь	night	n	time		ل ي ل	m
+نَهَار	nahār	день (светлое время)	daytime	n	time		ن ه ر	m
+صَبَاح	ṣabāḥ	утро	morning	n	time		ص ب ح	m
+مَسَاء	masāʾ	вечер	evening	n	time		م س و	m
+سَاعَة	sāʿa	час; часы	hour; clock	n	time	سَاعَات	س و ع	f
+شَهْر	shahr	месяц	month	n	time	أَشْهُر	ش ه ر	m
+سَنَة	sana	год	year	n	time	سَنَوَات	س ن و	f
+الْيَوْم	al-yawm	сегодня	today	adv	time		ي و م	
+غَدًا	ghadan	завтра	tomorrow	adv	time		غ د و	
+أَمْس	ams	вчера	yesterday	adv	time			
+الْأَحَد	al-aḥad	воскресенье	Sunday	n	weekdays		أ ح د	m
+الِاثْنَيْن	al-ithnayn	понедельник	Monday	n	weekdays		ث ن ي	m
+الثُّلَاثَاء	ath-thulāthāʾ	вторник	Tuesday	n	weekdays		ث ل ث	m
+الْأَرْبِعَاء	al-arbiʿāʾ	среда	Wednesday	n	weekdays		ر ب ع	m
+الْخَمِيس	al-khamīs	четверг	Thursday	n	weekdays		خ م س	m
+الْجُمُعَة	al-jumuʿa	пятница	Friday	n	weekdays		ج م ع	f
+السَّبْت	as-sabt	суббота	Saturday	n	weekdays		س ب ت	m
+شَمْس	shams	солнце	sun	n	nature		ش م س	f
+قَمَر	qamar	луна	moon	n	nature		ق م ر	m
+نَجْم	najm	звезда	star	n	nature	نُجُوم	ن ج م	m
+سَمَاء	samāʾ	небо	sky	n	nature		س م و	f
+أَرْض	arḍ	земля	earth, ground	n	nature		أ ر ض	f
+بَحْر	baḥr	море	sea	n	nature	بِحَار	ب ح ر	m
+جَبَل	jabal	гора	mountain	n	nature	جِبَال	ج ب ل	m
+نَهْر	nahr	река	river	n	nature	أَنْهَار	ن ه ر	m
+شَجَرَة	shajara	дерево	tree	n	nature	أَشْجَار	ش ج ر	f
+وَرْدَة	warda	роза	rose	n	nature	وُرُود	و ر د	f
+نَار	nār	огонь	fire	n	nature		ن و ر	f
+رِيح	rīḥ	ветер	wind	n	weather	رِيَاح	ر و ح	f
+مَطَر	maṭar	дождь	rain	n	weather	أَمْطَار	م ط ر	m
+قِطّ	qiṭṭ	кот	cat	n	animals	قِطَط	ق ط ط	m
+كَلْب	kalb	собака	dog	n	animals	كِلَاب	ك ل ب	m
+جَمَل	jamal	верблюд	camel	n	animals	جِمَال	ج م ل	m
+حِصَان	ḥiṣān	конь	horse	n	animals	أَحْصِنَة	ح ص ن	m
+أَسَد	asad	лев	lion	n	animals	أُسُود	أ س د	m
+فِيل	fīl	слон	elephant	n	animals	فِيَلَة	ف ي ل	m
+سَمَك	samak	рыба (собир.)	fish	n	animals		س م ك	m
+طَائِر	ṭāʾir	птица	bird	n	animals	طُيُور	ط ي ر	m
+بَقَرَة	baqara	корова	cow	n	animals		ب ق ر	f
+ذِئْب	dhiʾb	волк	wolf	n	animals	ذِئَاب	ذ أ ب	m
+خُبْز	khubz	хлеб	bread	n	food		خ ب ز	m
+مَاء	māʾ	вода	water	n	food	مِيَاه	م و ه	m
+حَلِيب	ḥalīb	молоко	milk	n	food		ح ل ب	m
+شَاي	shāy	чай	tea	n	food			m
+قَهْوَة	qahwa	кофе	coffee	n	food		ق ه و	f
+تَمْر	tamr	финики (собир.)	dates	n	food		ت م ر	m
+لَحْم	laḥm	мясо	meat	n	food	لُحُوم	ل ح م	m
+أَرُزّ	aruzz	рис	rice	n	food			m
+تُفَّاح	tuffāḥ	яблоки (собир.)	apples	n	food		ت ف ح	m
+عَسَل	ʿasal	мёд	honey	n	food		ع س ل	m
+سُكَّر	sukkar	сахар	sugar	n	food			m
+مِلْح	milḥ	соль	salt	n	food		م ل ح	m
+بَيْت	bayt	дом	house	n	home	بُيُوت	ب ي ت	m
+بَاب	bāb	дверь	door	n	home	أَبْوَاب	ب و ب	m
+غُرْفَة	ghurfa	комната	room	n	home	غُرَف	غ ر ف	f
+نَافِذَة	nāfidha	окно	window	n	home	نَوَافِذ	ن ف ذ	f
+سَرِير	sarīr	кровать	bed	n	home	أَسِرَّة	س ر ر	m
+كُرْسِيّ	kursiyy	стул	chair	n	home	كَرَاسِيّ	ك ر س	m
+مِفْتَاح	miftāḥ	ключ	key	n	home	مَفَاتِيح	ف ت ح	m
+ثَوْب	thawb	одежда; рубаха до пят	garment, robe	n	clothes	ثِيَاب	ث و ب	m
+قَمِيص	qamīṣ	рубашка	shirt	n	clothes	قُمْصَان	ق م ص	m
+مَدِينَة	madīna	город	city	n	city	مُدُن	م د ن	f
+شَارِع	shāriʿ	улица	street	n	city	شَوَارِع	ش ر ع	m
+سُوق	sūq	рынок	market	n	city	أَسْوَاق	س و ق	m
+مَسْجِد	masjid	мечеть	mosque	n	city	مَسَاجِد	س ج د	m
+سَيَّارَة	sayyāra	автомобиль	car	n	transport	سَيَّارَات	س ي ر	f
+كِتَاب	kitāb	книга	book	n	education	كُتُب	ك ت ب	m
+قَلَم	qalam	ручка, калам	pen	n	education	أَقْلَام	ق ل م	m
+دَرْس	dars	урок	lesson	n	education	دُرُوس	د ر س	m
+مَدْرَسَة	madrasa	школа	school	n	education	مَدَارِس	د ر س	f
+عِلْم	ʿilm	знание, наука	knowledge	n	education	عُلُوم	ع ل م	m
+لُغَة	lugha	язык (речь)	language	n	education	لُغَات	ل غ و	f
+كَلِمَة	kalima	слово	word	n	education	كَلِمَات	ك ل م	f
+حَرْف	ḥarf	буква; частица	letter; particle	n	education	حُرُوف	ح ر ف	m
+كَبِير	kabīr	большой	big	adj	adjectives		ك ب ر	
+صَغِير	ṣaghīr	маленький	small	adj	adjectives		ص غ ر	
+جَمِيل	jamīl	красивый	beautiful	adj	adjectives		ج م ل	
+جَدِيد	jadīd	новый	new	adj	adjectives		ج د د	
+قَدِيم	qadīm	старый, древний	old	adj	adjectives		ق د م	
+طَوِيل	ṭawīl	длинный, высокий	long, tall	adj	adjectives		ط و ل	
+قَصِير	qaṣīr	короткий, низкий	short	adj	adjectives		ق ص ر	
+بَارِد	bārid	холодный	cold	adj	adjectives		ب ر د	
+سَهْل	sahl	лёгкий, простой	easy	adj	adjectives		س ه ل	
+صَعْب	ṣaʿb	трудный	difficult	adj	adjectives		ص ع ب	
+كَثِير	kathīr	многочисленный, много	many, much	adj	adjectives		ك ث ر	
+قَلِيل	qalīl	немногочисленный, мало	few, little	adj	adjectives		ق ل ل	
+سَعِيد	saʿīd	счастливый	happy	adj	emotions		س ع د	
+حَزِين	ḥazīn	грустный	sad	adj	emotions		ح ز ن	
+حُبّ	ḥubb	любовь	love	n	emotions		ح ب ب	m
+خَوْف	khawf	страх	fear	n	emotions		خ و ف	m
+صَبْر	ṣabr	терпение	patience	n	character		ص ب ر	m
+أَنَا	anā	я	I	pron	pronouns			
+أَنْتَ	anta	ты (м.)	you (m.)	pron	pronouns			
+أَنْتِ	anti	ты (ж.)	you (f.)	pron	pronouns			
+هُوَ	huwa	он	he	pron	pronouns			
+هِيَ	hiya	она	she	pron	pronouns			
+نَحْنُ	naḥnu	мы	we	pron	pronouns			
+هُمْ	hum	они (м.)	they (m.)	pron	pronouns			
+هٰذَا	hādhā	этот (м.)	this (m.)	pron	pronouns			
+هٰذِهِ	hādhihi	эта (ж.)	this (f.)	pron	pronouns			
+فِي	fī	в	in	prep	prepositions			
+مِنْ	min	из, от	from	prep	prepositions			
+إِلَى	ilā	к, до	to	prep	prepositions			
+عَلَى	ʿalā	на	on	prep	prepositions			
+مَعَ	maʿa	с (вместе)	with	prep	prepositions			
+مَا	mā	что?	what?	q	questions			
+مَنْ	man	кто?	who?	q	questions			
+أَيْنَ	ayna	где?	where?	q	questions			
+مَتَى	matā	когда?	when?	q	questions			
+كَيْفَ	kayfa	как?	how?	q	questions			
+كَمْ	kam	сколько?	how many?	q	questions			
+هَلْ	hal	ли? (вопросительная частица)	question particle	q	questions			
+كَتَبَ	kataba	написал	he wrote	v	verbs		ك ت ب	
+قَرَأَ	qaraʾa	прочитал	he read	v	verbs		ق ر أ	
+ذَهَبَ	dhahaba	пошёл, ушёл	he went	v	verbs		ذ ه ب	
+جَلَسَ	jalasa	сел	he sat	v	verbs		ج ل س	
+دَخَلَ	dakhala	вошёл	he entered	v	verbs		د خ ل	
+خَرَجَ	kharaja	вышел	he went out	v	verbs		خ ر ج	
+فَتَحَ	fataḥa	открыл	he opened	v	verbs		ف ت ح	
+سَمِعَ	samiʿa	услышал	he heard	v	verbs		س م ع	
+شَرِبَ	shariba	выпил	he drank	v	verbs		ش ر ب	
+أَكَلَ	akala	съел	he ate	v	verbs		أ ك ل	
+عَلِمَ	ʿalima	узнал, знал	he knew	v	verbs		ع ل م	
+فَهِمَ	fahima	понял	he understood	v	verbs		ف ه م	
+دَرَسَ	darasa	изучал	he studied	v	verbs		د ر س	
+رَجَعَ	rajaʿa	вернулся	he returned	v	verbs		ر ج ع	
+نَظَرَ	naẓara	посмотрел	he looked	v	verbs		ن ظ ر	
+عَمِلَ	ʿamila	работал, сделал	he worked, did	v	verbs		ع م ل	
+قَالَ	qāla	сказал	he said	v	verbs		ق و ل	
+كَانَ	kāna	был	he was	v	verbs		ك و ن	
+نَامَ	nāma	уснул, спал	he slept	v	verbs		ن و م	
+لَعِبَ	laʿiba	играл	he played	v	verbs		ل ع ب	
+طَبَخَ	ṭabakha	приготовил (еду)	he cooked	v	verbs		ط ب خ	
+اللّٰه	Allāh	Аллах	Allah	n	religion			m
+صَلَاة	ṣalāh	молитва, намаз	prayer	n	religion	صَلَوَات	ص ل و	f
+صَوْم	ṣawm	пост	fasting	n	religion		ص و م	m
+قُرْآن	qurʾān	Коран	Quran	n	religion		ق ر أ	m
+دِين	dīn	религия	religion	n	religion	أَدْيَان	د ي ن	m
+رَبّ	rabb	Господь	Lord	n	religion		ر ب ب	m
+رَحْمَة	raḥma	милость	mercy	n	religion		ر ح م	f
+سَلَام	salām	мир	peace	n	religion		س ل م	m
+جَنَّة	janna	рай; сад	paradise; garden	n	religion		ج ن ن	f
+نَبِيّ	nabiyy	пророк	prophet	n	religion	أَنْبِيَاء	ن ب أ	m
+دُعَاء	duʿāʾ	мольба, дуа	supplication	n	religion	أَدْعِيَة	د ع و	m
+آيَة	āya	аят; знамение	verse; sign	n	quranic	آيَات	أ ي ي	f
+سُورَة	sūra	сура	chapter (sura)	n	quranic	سُوَر	س و ر	f

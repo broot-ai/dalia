@@ -1,0 +1,12 @@
+name = "dalia-accounts"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Адреса, с которых разрешены запросы (через запятую). Замените на адрес вашей DALIA.
+ALLOWED_ORIGINS = "https://dalia.vercel.app,http://localhost:5173"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dalia"
+database_id = "ВСТАВЬТЕ_ID_ИЗ_wrangler_d1_create"

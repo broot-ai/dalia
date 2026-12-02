@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "source": "alquran.cloud / cdn.islamic.network",
+  "sourceUrl": "https://alquran.cloud/cdn",
+  "termsUrl": "https://alquran.cloud/terms-and-conditions",
+  "terms": "Записи принадлежат чтецам. По условиям сервиса разрешены личное и учебное использование: прослушивание, встраивание, скачивание. Коммерческое использование не разрешено явно. DALIA — бесплатная учебная платформа.",
+  "checkedAt": "2026-12-02",
+  "note": "Идентификаторы и битрейт сверены с ответами api.alquran.cloud (v1/edition?format=audio, v1/ayah/6222/editions/…, v1/surah/112/…). Полнота всех 114 сур у чтецов «по сурам» не проверялась вручную: если файла нет, плеер честно сообщит об ошибке.",
+  "default": "ar.alafasy",
+  "reciters": [
+    { "id": "ar.alafasy", "ru": "Мишари Рашид аль-Афаси", "ar": "مشاري راشد العفاسي", "style": "мураттал", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.abdurrahmaansudais", "ru": "Абдуррахман ас-Судайс", "ar": "عبد الرحمن السديس", "style": "мураттал", "mode": "ayah", "kbps": 192 },
+    { "id": "ar.minshawi", "ru": "Мухаммад Сиддик аль-Миншави", "ar": "محمد صديق المنشاوي", "style": "мураттал", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.minshawimujawwad", "ru": "Аль-Миншави (муджаввад)", "ar": "المنشاوي (مجوَّد)", "style": "муджаввад", "mode": "ayah", "kbps": 64 },
+    { "id": "ar.husary", "ru": "Махмуд Халиль аль-Хусари", "ar": "محمود خليل الحصري", "style": "мураттал", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.husarymujawwad", "ru": "Аль-Хусари (муджаввад)", "ar": "الحصري (مجوَّد)", "style": "муджаввад", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.abdulsamad", "ru": "Абдуль-Басит Абдус-Самад", "ar": "عبد الباسط عبد الصمد", "style": "мураттал", "mode": "ayah", "kbps": 64 },
+    { "id": "ar.mahermuaiqly", "ru": "Махер аль-Муайкли", "ar": "ماهر المعيقلي", "style": "мураттал", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.saoodshuraym", "ru": "Сауд аш-Шурайм", "ar": "سعود الشريم", "style": "мураттал", "mode": "ayah", "kbps": 64 },
+    { "id": "ar.shaatree", "ru": "Абу Бакр аш-Шатри", "ar": "أبو بكر الشاطري", "style": "мураттал", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.ahmedajamy", "ru": "Ахмад аль-Аджами", "ar": "أحمد بن علي العجمي", "style": "мураттал", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.hudhaify", "ru": "Али аль-Хузайфи", "ar": "علي بن عبد الرحمن الحذيفي", "style": "мураттал", "mode": "ayah", "kbps": 128 },
+    { "id": "ar.muhammadalluhaidan", "ru": "Мухаммад аль-Люхайдан", "ar": "محمد اللحيدان", "style": "мураттал", "mode": "surah", "kbps": 128 },
+    { "id": "ar.yasseraldossari", "ru": "Ясир ад-Досари", "ar": "ياسر الدوسري", "style": "мураттал", "mode": "surah", "kbps": 128 },
+    { "id": "ar.nasseralqatami", "ru": "Насир аль-Катами", "ar": "ناصر القطامي", "style": "мураттал", "mode": "surah", "kbps": 128 },
+    { "id": "ar.salahalbudair", "ru": "Салах аль-Будайр", "ar": "صلاح البدير", "style": "мураттал", "mode": "surah", "kbps": 128 },
+    { "id": "ar.faresabbad", "ru": "Фарис Аббад", "ar": "فارس عباد", "style": "мураттал", "mode": "surah", "kbps": 128 },
+    { "id": "ar.abdulbasitmujawwad", "ru": "Абдуль-Басит (муджаввад)", "ar": "عبد الباسط عبد الصمد (مجوَّد)", "style": "муджаввад", "mode": "surah", "kbps": 128 }
+  ]
+}

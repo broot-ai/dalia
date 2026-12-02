@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>DALIA — داليا · Arabic begins here</title>
+    <meta name="description" content="DALIA — бесплатная платформа для изучения арабского языка с нуля: алфавит, огласовки, чтение слогов и слов." />
+    <meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DALIA" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap"
+    />
+    <script>
+      // Тема ставится до отрисовки, чтобы не было «вспышки» светлой темы.
+      try {
+        var s = JSON.parse(localStorage.getItem('dalia.v1') || '{}');
+        var t = (s.settings && s.settings.theme) || 'system';
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  <link rel="stylesheet" href="./assets/app-RHLYNNO2.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Для работы DALIA нужен JavaScript.</noscript>
+    <script type="module" src="./assets/app-YSG3T5K6.js"></script>
+  </body>
+</html>
