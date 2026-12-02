@@ -4,7 +4,7 @@ import { useRecitation, reciterById, playQuran, stopRecitation } from '../lib/re
 import { useMemo, useState, useEffect } from 'react';
 import { quran, suraMeta, quranComUrl, qwords, tjExamplesBySura, tajweed, suraTitle } from '../lib/content';
 import { useSura, kulievUrl } from '../lib/quranText';
-import { useStore, toggleBookmark, toggleFavAyah, setLastRead, completeLesson } from '../lib/store';
+import { useStore, toggleBookmark, setLastRead, completeLesson } from '../lib/store';
 import { latToRu, shuffle, sample } from '../lib/arabic';
 import { qwordMeaning, qwordFind, ayahRead } from '../engine/courses';
 import type { Exercise } from '../engine/exercises';
@@ -164,7 +164,7 @@ function MarkCard({ sn, an, fav, bm }: { sn: number; an: number; fav: boolean; b
   const { data } = useSura(sn);
   return (
     <Link to={`/quran/${sn}?a=${an}`} className="card" style={{ textDecoration: 'none', color: 'inherit' }}>
-      <div className="row small muted"><span>{title(sn)} {sn}:{an}</span><span className="spacer" />{fav && <Icon name="heart" size={16} fill />}{bm && <Icon name="star" size={16} fill />}</div>
+      <div className="row small muted"><span>{title(sn)} {sn}:{an}</span><span className="spacer" />{(bm || fav) && <Icon name="star" size={16} fill />}</div>
       <div className="mushaf" style={{ fontSize: 'calc(1.5rem * var(--ar-scale))' }} lang="ar">{data ? data.ayat[an - 1] : '…'}</div>
     </Link>
   );
@@ -212,6 +212,8 @@ export function SuraReader({ n, query }: { n: number; query: string }) {
   const reciter = reciterById(st.settings.reciter);
   const byAyah = reciter.mode === 'ayah';
   // Подсвеченный чтецом аят держим в поле зрения.
+  // «Где остановился» запоминается само: по аяту, который звучит или на который нажали.
+  useEffect(() => { if (rec.sura === n && rec.ayah) setLastRead(n, rec.ayah); }, [rec.sura, rec.ayah, n]);
   useEffect(() => {
     if (rec.sura === n && rec.ayah && rec.status === 'playing') {
       const el = document.getElementById('ayah-' + rec.ayah);
@@ -267,7 +269,6 @@ export function SuraReader({ n, query }: { n: number; query: string }) {
         </div>
         <div className="reader-links">
           <a className="btn small" href={kulievUrl(n)} target="_blank" rel="noreferrer">Перевод Кулиева</a>
-          <a className="btn small" href={quranComUrl(n)} target="_blank" rel="noreferrer">Quran.com ↗</a>
         </div>
         <QuranPlayer sura={n} start={active} ayahTotal={t.ayat.length} />
         {memorize && (
@@ -294,28 +295,22 @@ export function SuraReader({ n, query }: { n: number; query: string }) {
           const ref = `${n}:${num}`;
           const words = a.split(' ').length;
           const hideFrom = memorize ? Math.max(0, Math.round(words * (1 - hidePct / 100))) : undefined;
-          const bm = st.bookmarks.includes(ref), fav = st.favAyat.includes(ref);
-          const here = st.lastRead?.s === n && st.lastRead?.a === num;
+          const bm = st.bookmarks.includes(ref);
           const sounding = rec.sura === n && rec.ayah === num && rec.status !== 'idle' && rec.status !== 'error';
           const playingHere = sounding && rec.status === 'playing';
           const loadingHere = sounding && rec.status === 'loading';
           return (
-            <div key={i} id={'ayah-' + num} className={'ayah' + (sounding ? ' sounding' : '') + (focus && active !== num && !sounding ? ' focus-dim' : '')} onClick={() => setActive(num)}>
+            <div key={i} id={'ayah-' + num} className={'ayah' + (sounding ? ' sounding' : '') + (focus && active !== num && !sounding ? ' focus-dim' : '')} onClick={() => { setActive(num); setLastRead(n, num); }}>
               <div className="ayah-head">
                 <span className="ayah-num" aria-label={'Аят ' + num}>{num}</span>
                 <div className="ayah-tools">
                   <button className={'tool' + (bm ? ' on' : '')} title="Закладка" aria-label="Закладка" aria-pressed={bm} onClick={(e) => { e.stopPropagation(); toggleBookmark(ref); }}><Icon name="star" size={17} fill={bm} /></button>
-                  <button className={'tool' + (fav ? ' on' : '')} title="Избранное" aria-label="Избранное" aria-pressed={fav} onClick={(e) => { e.stopPropagation(); toggleFavAyah(ref); }}><Icon name="heart" size={17} fill={fav} /></button>
-                  <button className={'tool' + (here ? ' on' : '')} title="Здесь остановился" aria-label="Здесь остановился" aria-pressed={here} onClick={(e) => { e.stopPropagation(); setLastRead(n, num); }}><Icon name="pin" size={17} /></button>
-                  {byAyah ? (
+                  {byAyah && (
                     <button className={'tool' + (playingHere ? ' on' : '')} title={playingHere ? 'Остановить' : 'Слушать аят'} aria-label={playingHere ? 'Остановить' : 'Слушать аят'}
                       onClick={(e) => { e.stopPropagation(); if (loadingHere) return; setActive(num); playingHere ? stopRecitation() : playQuran(reciter.id, n, { from: num, single: true, repeat: st.settings.ayahRepeat, rate: st.settings.quranRate }); }}>
                       {loadingHere ? <span className="spinner" aria-hidden="true" /> : <Icon name={playingHere ? 'stop' : 'volume'} size={17} />}
                     </button>
-                  ) : (
-                    <a className="tool" title="Слушать аят на Quran.com" aria-label="Слушать аят" href={quranComUrl(n, num)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}><Icon name="volume" size={17} /></a>
                   )}
-                  <a className="tool tool-text" title="Перевод Кулиева на Quran.com" href={kulievUrl(n, num)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Кулиев</a>
                 </div>
               </div>
               <div className="mushaf" lang="ar">
