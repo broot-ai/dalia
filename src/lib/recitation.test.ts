@@ -21,6 +21,7 @@ describe('Плеер чтецов', () => {
   });
   it('неизвестный чтец → чтец по умолчанию', () => {
     expect(reciterById('nope').id).toBe('ar.alafasy');
+    expect(reciters.length).toBe(17);
   });
   it('басмала: не в 1-й и не в 9-й суре', () => {
     expect(needsBasmala(1)).toBe(false);

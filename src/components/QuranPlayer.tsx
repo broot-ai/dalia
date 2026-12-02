@@ -30,6 +30,8 @@ export function ReciterSelect({ compact }: { compact?: boolean }) {
   );
 }
 
+export const SITE = 'https://broot-ai.github.io/dalia/';
+
 const RATES: [number, string][] = [[0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×']];
 
 function Seg<T extends number>({ items, value, onPick, label }: { items: [T, string][]; value: T; onPick: (v: T) => void; label: string }) {
@@ -143,11 +145,13 @@ export function QuranPlayer({ sura, start, ayahTotal }: { sura: number; start: n
       {mine && rec.status === 'error' && (
         <div className="notice qplayer-err">
           {rec.error}{' '}
-          {rec.failedUrl && <a href={rec.failedUrl} target="_blank" rel="noreferrer">Открыть запись ↗</a>}
+          {embeddedFrame
+            ? <a href={`${SITE}#/quran/${sura}`} target="_blank" rel="noreferrer">Открыть DALIA с плеером ↗</a>
+            : rec.failedUrl && <a href={rec.failedUrl} target="_blank" rel="noreferrer">Открыть запись ↗</a>}
         </div>
       )}
       {embeddedFrame && !(mine && rec.status === 'error') && (
-        <p className="small muted qplayer-note">Это превью-ссылка claude.ai: она запрещает звук с других сайтов. Плеер полностью работает на собственном адресе DALIA.</p>
+        <p className="notice qplayer-note">Здесь превью: звук чтецов на этой странице запрещён. <a href={`${SITE}#/quran/${sura}`} target="_blank" rel="noreferrer">Открыть DALIA с плеером ↗</a></p>
       )}
     </div>
   );
