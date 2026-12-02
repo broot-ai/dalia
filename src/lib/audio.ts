@@ -28,10 +28,11 @@ function loadVoices() {
 if (synth) {
   loadVoices();
   synth.addEventListener?.('voiceschanged', loadVoices);
-  // Safari иногда не присылает событие — проверим ещё раз.
-  setTimeout(loadVoices, 800);
+  // Safari иногда не присылает событие и отдаёт голоса не сразу — проверяем ещё несколько раз.
+  [400, 1200, 3000, 6000].forEach((ms) => setTimeout(loadVoices, ms));
 }
 
+export const clearAudioError = () => { if (st.status === 'error') set({ status: 'idle', error: null }); };
 export const hasArabicVoice = () => st.voices.length > 0;
 export const supportsSpeech = () => !!synth;
 
@@ -46,12 +47,14 @@ let utter: SpeechSynthesisUtterance | null = null; // держим ссылку:
 let watchdog: ReturnType<typeof setTimeout> | null = null;
 let startTimer: ReturnType<typeof setTimeout> | null = null;
 let pendingResolve: (() => void) | null = null;
+let justCancelled = false;
 
 export function stop() {
   if (watchdog) { clearTimeout(watchdog); watchdog = null; }
   if (startTimer) { clearTimeout(startTimer); startTimer = null; pendingResolve?.(); }
   pendingResolve = null;
-  if (synth && (synth.speaking || synth.pending)) synth.cancel();
+  justCancelled = false;
+  if (synth && (synth.speaking || synth.pending)) { synth.cancel(); justCancelled = true; }
   utter = null;
   if (el) { el.pause(); el = null; }
   set({ status: 'idle', current: null });
@@ -73,8 +76,9 @@ export function play(text: string, opts: { key?: string; rate?: number; slow?: b
       el.play().catch(() => { set({ status: 'error', current: null, error: 'Браузер не дал воспроизвести звук.' }); resolve(); });
     });
   }
+  if (synth && !hasArabicVoice()) loadVoices(); // голоса могли появиться только сейчас
   if (!synth || !hasArabicVoice()) {
-    set({ status: 'error', current: null, error: 'На этом устройстве нет арабского голоса для озвучки.' });
+    set({ status: 'error', current: null, error: 'На этом устройстве нет арабского голоса. iPhone: Настройки → Универсальный доступ → Устный контент → Голоса → Арабский.' });
     return Promise.resolve();
   }
   const sy = synth;
@@ -111,8 +115,13 @@ export function play(text: string, opts: { key?: string; rate?: number; slow?: b
       }, 1800);
     };
     // После cancel() браузеру нужна пауза, иначе первая фраза иногда теряется.
-    pendingResolve = resolve;
-    startTimer = setTimeout(() => { startTimer = null; pendingResolve = null; speak(0); }, 30);
+    // iPhone (Safari) разрешает речь только прямо внутри нажатия, поэтому говорим сразу.
+    // Короткая пауза нужна лишь если мы только что прервали другую фразу (иначе Chrome её теряет).
+    if (!justCancelled) speak(0);
+    else {
+      pendingResolve = resolve;
+      startTimer = setTimeout(() => { startTimer = null; pendingResolve = null; speak(0); }, 40);
+    }
   });
 }
 

@@ -462,3 +462,5 @@ input[type='search'], input[type='text'], input[type='password'], input[type='em
 .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; animation: spin .7s linear infinite; flex: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }
+.toast { width: max-content; max-width: calc(100vw - 32px); border-radius: 14px; text-align: center; line-height: 1.4; cursor: pointer; }
+@media (min-width: 900px) { .toast { bottom: 24px; } }

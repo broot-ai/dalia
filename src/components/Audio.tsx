@@ -1,4 +1,5 @@
-import { play, stop, useAudio } from '../lib/audio';
+import { useEffect } from 'react';
+import { play, stop, useAudio, clearAudioError } from '../lib/audio';
 import { Icon } from './Icon';
 
 /** Кнопка воспроизведения. Если арабского голоса нет — кнопка неактивна и честно объясняет почему. */
@@ -7,7 +8,8 @@ export function AudioButton({ text, audioKey, size = 'md', label, slow }: { text
   const id = audioKey || text;
   const playing = a.current === id && a.status === 'playing';
   const loading = a.current === id && a.status === 'loading';
-  const unavailable = a.ready && a.voices.length === 0 && !audioKey;
+  // Кнопку не блокируем: на iPhone голоса появляются с задержкой. Если голоса нет — сообщение появится после нажатия.
+  const unavailable = false;
   const dim = size === 'lg' ? 56 : size === 'sm' ? 36 : 44;
   const title = unavailable ? 'Озвучка недоступна: на устройстве нет арабского голоса' : label || (slow ? 'Медленно' : 'Слушать');
   return (
@@ -31,12 +33,17 @@ export function AudioNote() {
   const a = useAudio();
   if (!a.ready) return null;
   if (a.voices.length === 0)
-    return <p className="small muted">🔇 На этом устройстве нет арабского голоса — озвучка недоступна. На iPhone его можно добавить: Настройки → Универсальный доступ → Устный контент → Голоса → Арабский.</p>;
+    return <p className="small muted">На этом устройстве нет арабского голоса — озвучка недоступна. На iPhone его можно добавить: Настройки → Универсальный доступ → Устный контент → Голоса → Арабский.</p>;
   return <p className="small muted">Озвучка — синтез речи вашего устройства ({a.voices[0].name}). Это подсказка, а не эталон: эталонных записей носителей пока нет.</p>;
 }
 
 export function AudioError() {
   const a = useAudio();
+  useEffect(() => {
+    if (a.status !== 'error') return;
+    const t = setTimeout(clearAudioError, 6000);
+    return () => clearTimeout(t);
+  }, [a.status, a.error]);
   if (a.status !== 'error' || !a.error) return null;
-  return <div className="toast" role="status">{a.error}</div>;
+  return <div className="toast" role="status" onClick={clearAudioError}>{a.error}</div>;
 }

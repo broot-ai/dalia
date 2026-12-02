@@ -1,4 +1,5 @@
 import { MiniPlayer } from './QuranPlayer';
+import { AudioError } from './Audio';
 import type { ReactNode } from 'react';
 import { Link, usePath } from '../lib/router';
 import { Logo } from './Logo';
@@ -63,6 +64,7 @@ export function Layout({ children, bare }: { children: ReactNode; bare?: boolean
         </div>
       </main>
       <MiniPlayer />
+      <AudioError />
       <nav className="bottom-nav" aria-label="Навигация">
         {BOTTOM.map((l) => (
           <Link key={l.to} to={l.to} className={isActive(l.to, l.also) ? 'active' : ''}>
