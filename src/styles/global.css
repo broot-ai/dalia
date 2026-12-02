@@ -459,3 +459,6 @@ input[type='search'], input[type='text'], input[type='password'], input[type='em
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; }
 .video-grid .video-chip { min-width: 0; padding: 0; height: 48px; }
 @media (min-width: 900px) { .qmini.on-reader { display: none; } }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; animation: spin .7s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }

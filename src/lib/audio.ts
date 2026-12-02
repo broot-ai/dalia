@@ -42,8 +42,17 @@ export const hasRecording = (key: string) => !!recordings[key];
 const others = new Set<() => void>();
 export function onPlayStopOthers(fn: () => void) { others.add(fn); return () => { others.delete(fn); }; }
 
+let utter: SpeechSynthesisUtterance | null = null; // держим ссылку: иначе Chrome может «потерять» фразу
+let watchdog: ReturnType<typeof setTimeout> | null = null;
+let startTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingResolve: (() => void) | null = null;
+
 export function stop() {
-  if (synth) synth.cancel();
+  if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+  if (startTimer) { clearTimeout(startTimer); startTimer = null; pendingResolve?.(); }
+  pendingResolve = null;
+  if (synth && (synth.speaking || synth.pending)) synth.cancel();
+  utter = null;
   if (el) { el.pause(); el = null; }
   set({ status: 'idle', current: null });
 }
@@ -68,20 +77,42 @@ export function play(text: string, opts: { key?: string; rate?: number; slow?: b
     set({ status: 'error', current: null, error: 'На этом устройстве нет арабского голоса для озвучки.' });
     return Promise.resolve();
   }
+  const sy = synth;
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
-    const voice = st.voices.find((v) => v.voiceURI === voiceSetting) || st.voices[0];
-    u.voice = voice;
-    u.lang = voice.lang;
-    u.rate = opts.slow ? 0.55 : opts.rate ?? rateSetting;
+    const voice = st.voices.find((v) => v.voiceURI === voiceSetting) || st.voices.find((v) => v.localService) || st.voices[0];
     set({ status: 'loading', current: id, error: null });
-    u.onstart = () => set({ status: 'playing' });
-    u.onend = () => { set({ status: 'idle', current: null }); resolve(); };
-    u.onerror = (e) => {
-      if (e.error !== 'interrupted' && e.error !== 'canceled') set({ status: 'error', current: null, error: 'Не удалось воспроизвести звук.' });
-      resolve();
+    let started = false;
+    const speak = (attempt: number) => {
+      const u = new SpeechSynthesisUtterance(text);
+      utter = u;
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = opts.slow ? 0.55 : opts.rate ?? rateSetting;
+      u.onstart = () => { if (utter !== u) return; started = true; if (watchdog) { clearTimeout(watchdog); watchdog = null; } set({ status: 'playing' }); };
+      u.onend = () => { if (utter !== u) { resolve(); return; } utter = null; set({ status: 'idle', current: null }); resolve(); };
+      u.onerror = (e) => {
+        if (utter !== u) { resolve(); return; }
+        utter = null;
+        if (e.error !== 'interrupted' && e.error !== 'canceled') set({ status: 'error', current: null, error: 'Не удалось воспроизвести звук.' });
+        else set({ status: 'idle', current: null });
+        resolve();
+      };
+      try { sy.resume(); } catch { /* ignore */ }
+      sy.speak(u);
+      // Сторож: если голос «не проснулся» — одна повторная попытка, потом честный сброс (без «залипшей» кнопки).
+      watchdog = setTimeout(() => {
+        watchdog = null;
+        if (utter !== u) { resolve(); return; }
+        if (started || sy.speaking) return;
+        if (attempt === 0) { sy.cancel(); pendingResolve = resolve; startTimer = setTimeout(() => { startTimer = null; pendingResolve = null; speak(1); }, 60); return; }
+        utter = null;
+        set({ status: 'idle', current: null });
+        resolve();
+      }, 1800);
     };
-    synth.speak(u);
+    // После cancel() браузеру нужна пауза, иначе первая фраза иногда теряется.
+    pendingResolve = resolve;
+    startTimer = setTimeout(() => { startTimer = null; pendingResolve = null; speak(0); }, 30);
   });
 }
 

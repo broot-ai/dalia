@@ -5,7 +5,8 @@ import { Icon } from './Icon';
 export function AudioButton({ text, audioKey, size = 'md', label, slow }: { text: string; audioKey?: string; size?: 'sm' | 'md' | 'lg'; label?: string; slow?: boolean }) {
   const a = useAudio();
   const id = audioKey || text;
-  const playing = a.current === id && (a.status === 'playing' || a.status === 'loading');
+  const playing = a.current === id && a.status === 'playing';
+  const loading = a.current === id && a.status === 'loading';
   const unavailable = a.ready && a.voices.length === 0 && !audioKey;
   const dim = size === 'lg' ? 56 : size === 'sm' ? 36 : 44;
   const title = unavailable ? 'Озвучка недоступна: на устройстве нет арабского голоса' : label || (slow ? 'Медленно' : 'Слушать');
@@ -17,9 +18,10 @@ export function AudioButton({ text, audioKey, size = 'md', label, slow }: { text
       title={title}
       aria-label={title}
       disabled={unavailable}
-      onClick={(e) => { e.stopPropagation(); playing ? stop() : play(text, { key: audioKey, slow }); }}
+      onClick={(e) => { e.stopPropagation(); if (loading) return; playing ? stop() : play(text, { key: audioKey, slow }); }}
+      aria-busy={loading}
     >
-      <Icon name={playing ? 'stop' : slow ? 'slow' : 'volume'} size={size === 'sm' ? 18 : 22} />
+      {loading ? <span className="spinner" aria-hidden="true" /> : <Icon name={playing ? 'stop' : slow ? 'slow' : 'volume'} size={size === 'sm' ? 18 : 22} />}
     </button>
   );
 }

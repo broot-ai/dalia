@@ -297,7 +297,8 @@ export function SuraReader({ n, query }: { n: number; query: string }) {
           const bm = st.bookmarks.includes(ref), fav = st.favAyat.includes(ref);
           const here = st.lastRead?.s === n && st.lastRead?.a === num;
           const sounding = rec.sura === n && rec.ayah === num && rec.status !== 'idle' && rec.status !== 'error';
-          const playingHere = sounding && rec.status !== 'paused';
+          const playingHere = sounding && rec.status === 'playing';
+          const loadingHere = sounding && rec.status === 'loading';
           return (
             <div key={i} id={'ayah-' + num} className={'ayah' + (sounding ? ' sounding' : '') + (focus && active !== num && !sounding ? ' focus-dim' : '')} onClick={() => setActive(num)}>
               <div className="ayah-head">
@@ -308,8 +309,8 @@ export function SuraReader({ n, query }: { n: number; query: string }) {
                   <button className={'tool' + (here ? ' on' : '')} title="Здесь остановился" aria-label="Здесь остановился" aria-pressed={here} onClick={(e) => { e.stopPropagation(); setLastRead(n, num); }}><Icon name="pin" size={17} /></button>
                   {byAyah ? (
                     <button className={'tool' + (playingHere ? ' on' : '')} title={playingHere ? 'Остановить' : 'Слушать аят'} aria-label={playingHere ? 'Остановить' : 'Слушать аят'}
-                      onClick={(e) => { e.stopPropagation(); setActive(num); playingHere ? stopRecitation() : playQuran(reciter.id, n, { from: num, single: true, repeat: st.settings.ayahRepeat, rate: st.settings.quranRate }); }}>
-                      <Icon name={playingHere ? 'stop' : 'volume'} size={17} />
+                      onClick={(e) => { e.stopPropagation(); if (loadingHere) return; setActive(num); playingHere ? stopRecitation() : playQuran(reciter.id, n, { from: num, single: true, repeat: st.settings.ayahRepeat, rate: st.settings.quranRate }); }}>
+                      {loadingHere ? <span className="spinner" aria-hidden="true" /> : <Icon name={playingHere ? 'stop' : 'volume'} size={17} />}
                     </button>
                   ) : (
                     <a className="tool" title="Слушать аят на Quran.com" aria-label="Слушать аят" href={quranComUrl(n, num)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}><Icon name="volume" size={17} /></a>

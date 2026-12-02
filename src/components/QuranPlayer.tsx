@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useStore, setSettings } from '../lib/store';
 import {
   reciters, reciterById, useRecitation, playQuran, pauseRecitation, resumeRecitation, stopRecitation, stepAyah,
-  setRecitationRepeat, setRecitationRate, setRecitationAutoNext, embeddedFrame, ayahCount,
+  setRecitationRepeat, setRecitationRate, setRecitationAutoNext, embeddedFrame, ayahCount, warmUp,
 } from '../lib/recitation';
 import { suraTitle } from '../lib/content';
 import { navigate, usePath } from '../lib/router';
@@ -59,7 +59,8 @@ export function QuranPlayer({ sura, start, ayahTotal }: { sura: number; start: n
   const r = reciterById(s.reciter);
   const byAyah = r.mode === 'ayah';
   const mine = rec.sura === sura && rec.reciter === r.id;
-  const active = mine && (rec.status === 'playing' || rec.status === 'loading');
+  const loading = mine && rec.status === 'loading';
+  const active = mine && rec.status === 'playing';
   const paused = mine && rec.status === 'paused';
   const [open, setOpen] = useState(false);
   const [from, setFrom] = useState(start);
@@ -72,16 +73,18 @@ export function QuranPlayer({ sura, start, ayahTotal }: { sura: number; start: n
     from: byAyah ? o.from ?? from : 1, to: byAyah ? o.to ?? to : undefined,
     repeat: s.ayahRepeat, rangeRepeat: s.rangeRepeat, rate: s.quranRate, autoNext: s.autoNext,
   });
-  const onMain = () => (active ? pauseRecitation() : paused ? resumeRecitation() : go());
+  const onMain = () => { if (loading) return; if (active) pauseRecitation(); else if (paused) resumeRecitation(); else go(); };
   const range = byAyah && (from > 1 || to < ayahTotal);
-  const label = active ? 'Пауза' : paused ? 'Продолжить' : range ? `Слушать ${from}–${to}` : 'Слушать суру';
+  const label = loading ? 'Загрузка…' : active ? 'Пауза' : paused ? 'Продолжить' : range ? `Слушать ${from}–${to}` : 'Слушать суру';
+  // Подгружаем первую запись заранее — первое нажатие звучит сразу.
+  useEffect(() => { if (!mine) warmUp(r.id, sura, byAyah ? from : 1); }, [r.id, sura, from]); // eslint-disable-line react-hooks/exhaustive-deps
   const options = Array.from({ length: ayahTotal }, (_, i) => i + 1);
 
   return (
     <div className="qplayer">
       <div className="qplayer-row">
-        <button className={'btn ' + (active ? '' : 'btn-primary')} onClick={onMain} aria-label={label}>
-          <Icon name={active ? 'pause' : 'play'} size={18} fill={!active} /> {label}
+        <button className={'btn ' + (active ? '' : 'btn-primary')} onClick={onMain} aria-label={label} aria-busy={loading}>
+          {loading ? <span className="spinner" aria-hidden="true" /> : <Icon name={active ? 'pause' : 'play'} size={18} fill={!active} />} {label}
         </button>
         {mine && byAyah && rec.status !== 'idle' && rec.status !== 'error' && (
           <>
@@ -164,12 +167,13 @@ export function MiniPlayer() {
   const path = usePath();
   if (rec.sura === null || !(rec.status === 'playing' || rec.status === 'loading' || rec.status === 'paused')) return null;
   const r = reciterById(rec.reciter);
-  const active = rec.status !== 'paused';
+  const active = rec.status === 'playing';
+  const loading = rec.status === 'loading';
   const onReader = new RegExp('^/quran/' + rec.sura + '(\\?|$)').test(path);
   return (
     <div className={'qmini' + (onReader ? ' on-reader' : '')} role="region" aria-label="Мини-плеер">
-      <button className="btn btn-icon btn-primary" onClick={() => (active ? pauseRecitation() : resumeRecitation())} aria-label={active ? 'Пауза' : 'Продолжить'}>
-        <Icon name={active ? 'pause' : 'play'} size={18} fill={!active} />
+      <button className="btn btn-icon btn-primary" onClick={() => { if (loading) return; if (active) pauseRecitation(); else resumeRecitation(); }} aria-label={loading ? 'Загрузка' : active ? 'Пауза' : 'Продолжить'} aria-busy={loading}>
+        {loading ? <span className="spinner" aria-hidden="true" /> : <Icon name={active ? 'pause' : 'play'} size={18} fill={!active} />}
       </button>
       <button className="qmini-text" onClick={() => navigate(`/quran/${rec.sura}${rec.ayah ? '?a=' + rec.ayah : ''}`)} title="Открыть суру">
         <b>{suraTitle(rec.sura)} · {statusText(rec, ayahCount(rec.sura), s.ayahRepeat, s.rangeRepeat)}</b>

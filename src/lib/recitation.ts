@@ -78,8 +78,14 @@ export const useRecitation = () => useSyncExternalStore((cb) => { subs.add(cb); 
 export const getRecitation = () => st;
 
 interface Item { url: string; ayah: number | null }
-let el: HTMLAudioElement | null = null;
+// Один постоянный элемент <audio> на всё время работы: iPhone разрешает ему играть дальше
+// (следующие аяты, повторы) после первого нажатия. Новые элементы без нажатия Safari блокирует.
+let player: HTMLAudioElement | null = null;
+const getPlayer = () => (player ??= new Audio());
+let el: HTMLAudioElement | null = null; // текущий (= player), null — ничего не играет
+// Элементы только для подгрузки в кэш браузера (сами не играют).
 let preloadEl: HTMLAudioElement | null = null;
+let warmEl: HTMLAudioElement | null = null;
 let queue: Item[] = [];
 let pos = 0;
 let opts: Required<PlayOptions> = { from: 1, to: 1, single: false, repeat: 1, rangeRepeat: 1, rate: 1, autoNext: false };
@@ -89,7 +95,7 @@ let session = 0; // защита от «старых» событий после
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 function release() {
-  if (el) { el.onended = el.onerror = el.onplaying = null; el.pause(); el.removeAttribute('src'); el = null; }
+  if (el) { el.onended = el.onerror = el.onplaying = null; el.pause(); el = null; }
 }
 
 export function stopRecitation() {
@@ -113,9 +119,9 @@ function buildQueue(sura: number): Item[] {
 function preloadNext() {
   const next = queue[pos + 1];
   if (!next) { preloadEl = null; return; }
-  const p = new Audio();
+  const p = preloadEl ?? new Audio();
   p.preload = 'auto';
-  p.src = next.url;
+  if (p.src !== next.url) p.src = next.url;
   preloadEl = p;
 }
 
@@ -125,9 +131,9 @@ function playItem(id: number, rep: number) {
   if (!item) { finishRange(id); return; }
   release();
   // Берём уже подгруженный элемент, если он тот самый.
-  const a = preloadEl && preloadEl.src === item.url ? preloadEl : new Audio(item.url);
-  preloadEl = null;
+  const a = getPlayer();
   el = a;
+  if (a.src !== item.url) a.src = item.url; else a.currentTime = 0;
   a.playbackRate = opts.rate;
   set({ status: rep > 0 ? st.status : 'loading', ayah: item.ayah, rep, error: null, failedUrl: null });
   a.onplaying = () => { if (id === session) { set({ status: 'playing' }); media('playing'); } };
@@ -177,6 +183,18 @@ function finishRange(id: number) {
   }
   set({ status: 'idle', ayah: null, rep: 0, lap: 0 });
   media('none');
+}
+
+/** Заранее подгрузить первую запись, чтобы «Слушать» звучало сразу после нажатия. */
+export function warmUp(reciterId: string, sura: number, from = 1) {
+  try {
+    const r = reciterById(reciterId);
+    const url = r.mode === 'surah' ? surahUrl(r, sura) : from === 1 && needsBasmala(sura) ? ayahUrl(r, 1, 1) : ayahUrl(r, sura, from);
+    const w = warmEl ?? new Audio();
+    w.preload = r.mode === 'surah' ? 'metadata' : 'auto';
+    if (w.src !== url) w.src = url;
+    warmEl = w;
+  } catch { /* нет такого аята — не греем */ }
 }
 
 /** Начать чтение суры с заданными параметрами. */
