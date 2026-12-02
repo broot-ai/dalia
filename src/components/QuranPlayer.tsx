@@ -88,16 +88,16 @@ export function QuranPlayer({ sura, start, ayahTotal }: { sura: number; start: n
         </button>
         {mine && byAyah && rec.status !== 'idle' && rec.status !== 'error' && (
           <>
-            <button className="btn btn-icon" title="Предыдущий аят" aria-label="Предыдущий аят" onClick={() => stepAyah(-1)}><Icon name="left" size={18} /></button>
-            <button className="btn btn-icon flip" title="Следующий аят" aria-label="Следующий аят" onClick={() => stepAyah(1)}><Icon name="left" size={18} /></button>
+            <button className="btn btn-icon qp-desk" title="Предыдущий аят" aria-label="Предыдущий аят" onClick={() => stepAyah(-1)}><Icon name="left" size={18} /></button>
+            <button className="btn btn-icon flip qp-desk" title="Следующий аят" aria-label="Следующий аят" onClick={() => stepAyah(1)}><Icon name="left" size={18} /></button>
           </>
         )}
         {mine && rec.status !== 'idle' && rec.status !== 'error' && (
-          <button className="btn btn-icon" title="Стоп" aria-label="Стоп" onClick={stopRecitation}><Icon name="stop" size={18} /></button>
+          <button className="btn btn-icon qp-desk" title="Стоп" aria-label="Стоп" onClick={stopRecitation}><Icon name="stop" size={18} /></button>
         )}
         <button className={'btn btn-icon' + (open ? ' btn-on' : '')} title="Настройки воспроизведения" aria-label="Настройки воспроизведения" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="settings" size={18} /></button>
         {mine && rec.status !== 'idle' && rec.status !== 'error' && (
-          <span className="small qplayer-status" aria-live="polite">{statusText(rec, ayahTotal, s.ayahRepeat, s.rangeRepeat)}</span>
+          <span className="small qplayer-status qp-desk" aria-live="polite">{statusText(rec, ayahTotal, s.ayahRepeat, s.rangeRepeat)}</span>
         )}
       </div>
       <ReciterSelect compact />

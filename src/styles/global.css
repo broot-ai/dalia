@@ -480,3 +480,5 @@ html, body { overflow-x: clip; }
   .setting .row { flex-wrap: wrap; min-width: 0; }
   .setting .reciter-select { width: 100%; flex: 1 1 100%; }
 }
+/* На телефоне управление во время чтения — в мини-плеере внизу; панель сверху не «прыгает». */
+@media (max-width: 899px) { .qplayer .qp-desk { display: none; } }
