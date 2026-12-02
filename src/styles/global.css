@@ -482,3 +482,7 @@ html, body { overflow-x: clip; }
 }
 /* На телефоне управление во время чтения — в мини-плеере внизу; панель сверху не «прыгает». */
 @media (max-width: 899px) { .qplayer .qp-desk { display: none; } }
+/* Крупные буквы с «хвостом» вниз (ج ع م ي) не налезают на кнопку под ними. */
+.ar-xl { display: inline-block; padding-bottom: 0.18em; }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

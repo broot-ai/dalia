@@ -49,7 +49,7 @@ export function Home() {
         </div>
       </section>
 
-      <div className="grid grid-3 section">
+      <div className="grid grid-4 section">
         <div className="card stat"><b>{todayXp}/{s.settings.dailyGoal}</b><span>цель дня, XP</span><Progress value={todayXp / s.settings.dailyGoal} gold /></div>
         <div className="card stat"><b className="row" style={{ gap: 6 }}><Icon name="flame" /> {streak(s)}</b><span>дней подряд</span></div>
         <div className="card stat"><b>{ll.length}/28</b><span>букв изучено</span></div>

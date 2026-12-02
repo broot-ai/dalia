@@ -61,7 +61,7 @@ export function ProgressPage() {
         </div>
         <Link to="/settings" className="btn"><Icon name="settings" size={18} /> Настройки и аккаунт</Link>
       </div>
-      <div className="grid grid-3 section">
+      <div className="grid grid-4 section">
         <div className="card stat"><b>{s.xp}</b><span>XP всего</span></div>
         <div className="card stat"><b>{streak(s)}</b><span>дней подряд</span></div>
         <div className="card stat"><b>{totalMin} мин</b><span>время обучения</span></div>
