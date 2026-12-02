@@ -159,7 +159,7 @@ function StepView({ step, lesson }: { step: Step; lesson: Lesson }) {
           <div className="row"><h2 style={{ margin: 0 }}>{m.nameRu}</h2><span className="ar ar-sm muted" lang="ar">{m.nameAr}</span></div>
           <div style={{ textAlign: 'center', margin: '10px 0' }}>
             <span className="ar ar-xl" lang="ar">{m.example}</span>
-            <div className="row" style={{ justifyContent: 'center' }}><AudioButton text={m.example} /><AudioButton text={m.example} slow /></div>
+            <div className="row" style={{ justifyContent: 'center' }}><AudioButton text={m.example} /></div>
           </div>
           <p><Rich>{m.explain}</Rich></p>
         </div>
@@ -273,7 +273,7 @@ export function LetterIntro({ l }: { l: Letter }) {
         <span className="ar ar-xl" lang="ar">{l.char}</span>
         <div className="row" style={{ justifyContent: 'center' }}>
           <AudioButton text={l.nameAr} label="Название буквы" />
-          {l.char !== 'ا' && <AudioButton text={l.char + 'َ'} label="Звук со слогом «а»" slow />}
+          {l.char !== 'ا' && <AudioButton text={l.char + 'َ'} label="Звук со слогом «а»" />}
         </div>
         <p className="small muted">≈ {l.ru}</p>
       </div>

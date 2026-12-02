@@ -77,7 +77,7 @@ export function WordPage({ id }: { id: string }) {
       <div className="card big-glyph">
         <Ar ar={w.ar} tr={w.tr} size="xl" />
         <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
-          <AudioButton text={w.ar} size="lg" /><AudioButton text={w.ar} slow />
+          <AudioButton text={w.ar} size="lg" />
           <button className={'btn' + (fav ? ' btn-primary' : '')} onClick={() => toggleFavorite(id)}><Icon name="heart" size={18} fill={fav} /> {fav ? 'В избранном' : 'В избранное'}</button>
         </div>
       </div>

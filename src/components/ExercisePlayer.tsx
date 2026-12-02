@@ -54,7 +54,7 @@ export function ExercisePlayer({ ex, onAnswer, onNext }: { ex: Exercise; onAnswe
               {ex.stem.ar && <div className={"ar " + (ex.stem.ar.length > 40 ? "ar-md quran" : ex.stem.ar.length > 14 ? "ar-lg" : "ar-xl")} lang="ar" dir="rtl">{ex.stem.ar}</div>}
               {ex.stem.sub && <div className="translit">{ex.stem.sub}</div>}
               {ex.stem.text && <div style={{ fontSize: '1.2rem' }}>{ex.stem.text}</div>}
-              {ex.stem.audio && <div className="row" style={{ justifyContent: 'center', marginTop: 6 }}><AudioButton text={ex.stem.audio} size="lg" /><AudioButton text={ex.stem.audio} slow /></div>}
+              {ex.stem.audio && <div className="row" style={{ justifyContent: 'center', marginTop: 6 }}><AudioButton text={ex.stem.audio} size="lg" /></div>}
             </div>
           )}
           <div className={'options' + (ex.options.some((o) => o.label.length > 22) ? ' cols-1' : '')} role="radiogroup">

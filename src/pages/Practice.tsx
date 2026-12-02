@@ -192,7 +192,7 @@ export function Speak() {
         <Ar ar={w.ar} tr={w.tr} size="xl" />
         <div className="muted">{w.ru}</div>
         <div className="row" style={{ justifyContent: 'center', marginTop: 10 }}>
-          <AudioButton text={w.ar} size="lg" label="Образец" /><AudioButton text={w.ar} slow />
+          <AudioButton text={w.ar} size="lg" label="Образец" />
         </div>
       </div>
       <div className="stack" style={{ marginTop: 16 }}>
