@@ -15,6 +15,9 @@ export function ExercisePlayer({ ex, onAnswer, onNext }: { ex: Exercise; onAnswe
   useEffect(() => { setSel(null); setSeq([]); setResult(null); }, [ex]);
   useEffect(() => {
     if (ex.kind === 'choice' && ex.stem?.audioOnly && ex.stem.audio) {
+      // Автозвук только если браузер ещё считает это продолжением нажатия; иначе — кнопка «Слушать».
+      const ua = (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation;
+      if (ua && !ua.isActive) return;
       const t = setTimeout(() => play(ex.stem!.audio!), 250);
       return () => clearTimeout(t);
     }

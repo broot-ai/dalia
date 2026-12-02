@@ -97,7 +97,7 @@ export function play(text: string, opts: { key?: string; rate?: number; slow?: b
       u.onerror = (e) => {
         if (utter !== u) { resolve(); return; }
         utter = null;
-        if (e.error !== 'interrupted' && e.error !== 'canceled') set({ status: 'error', current: null, error: 'Не удалось воспроизвести звук.' });
+        if (e.error !== 'interrupted' && e.error !== 'canceled' && e.error !== 'not-allowed') set({ status: 'error', current: null, error: 'Не удалось воспроизвести звук.' });
         else set({ status: 'idle', current: null });
         resolve();
       };

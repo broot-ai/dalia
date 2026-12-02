@@ -20,7 +20,7 @@ export function AudioButton({ text, audioKey, size = 'md', label, slow }: { text
       title={title}
       aria-label={title}
       disabled={unavailable}
-      onClick={(e) => { e.stopPropagation(); if (loading) return; playing ? stop() : play(text, { key: audioKey, slow }); }}
+      onClick={(e) => { e.stopPropagation(); playing ? stop() : play(text, { key: audioKey, slow }); /* во время загрузки нажатие перезапускает звук — уже внутри нажатия, это работает везде */ }}
       aria-busy={loading}
     >
       {loading ? <span className="spinner" aria-hidden="true" /> : <Icon name={playing ? 'stop' : slow ? 'slow' : 'volume'} size={size === 'sm' ? 18 : 22} />}

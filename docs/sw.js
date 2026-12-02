@@ -4,7 +4,7 @@
 //  • статика своего сайта и шрифты Google — сначала кэш, затем сеть (с докэшированием).
 // Весь учебный контент встроен в JS-бандл, поэтому после первого открытия
 // уроки доступны без интернета.
-const VERSION = 'dalia-v2';
+const VERSION = 'dalia-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -27,7 +27,8 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      // no-cache: всегда спрашиваем сервер о новой версии (GitHub Pages иначе держит старую страницу до 10 минут).
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then((res) => {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put('./index.html', copy));
