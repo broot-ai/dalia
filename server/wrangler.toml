@@ -11,4 +11,4 @@ GOOGLE_CLIENT_ID = ""
 [[d1_databases]]
 binding = "DB"
 database_name = "dalia-accounts"
-database_id = "0e5bf482-212a-416b-b74d-e7120644262b"
+database_id = "73803f21-3e5a-4f52-9502-b38a1a83768d"

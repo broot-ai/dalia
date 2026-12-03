@@ -30,7 +30,7 @@ export interface CloudStatus {
 
 const ACC_KEY = 'dalia.account';
 /** Сервер аккаунтов Dália (Cloudflare Worker). */
-export const ACCOUNTS_API = 'https://dalia-accounts.SUBDOMAIN.workers.dev';
+export const ACCOUNTS_API = 'https://dalia-accounts.waylaoway.workers.dev';
 const API: string = ((import.meta as any).env?.VITE_DALIA_API as string | undefined)?.replace(/\/$/, '') || ACCOUNTS_API;
 
 let st: CloudStatus = {
@@ -217,7 +217,7 @@ export async function deleteRemote() {
 
 /** Запуск: определить доступные способы и восстановить вход. */
 async function initServer() {
-  if (!API || API.includes('SUBDOMAIN')) return;
+  if (!API) return;
   try {
     const c = await api('/config');
     set({ server: { available: !!(c.telegramBot || c.googleClientId), telegramBot: c.telegramBot || '', googleClientId: c.googleClientId || '' } });
