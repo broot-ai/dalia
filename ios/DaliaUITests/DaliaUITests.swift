@@ -76,7 +76,7 @@ final class DaliaUITests: XCTestCase {
     /// Аудит: «Учёба» — справочник открывается, «назад» возвращает, уроки на месте.
     func testLearnNavigation() {
         let app = launch("learn")
-        let alphabet = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Алфавит'")).firstMatch
+        let alphabet = app.buttons.matching(NSPredicate(format: "label CONTAINS '28 букв'")).firstMatch
         XCTAssertTrue(alphabet.waitForExistence(timeout: 10), "плитка «Алфавит»")
         alphabet.tap()
         XCTAssertTrue(app.navigationBars["Алфавит"].waitForExistence(timeout: 5), "открылся алфавит")
@@ -110,9 +110,9 @@ final class DaliaUITests: XCTestCase {
         shot("profile-bottom")
         settings.tap()
         XCTAssertTrue(p.navigationBars["Настройки"].waitForExistence(timeout: 5))
-        let rem = p.buttons.matching(NSPredicate(format: "label CONTAINS 'Напоминания'")).firstMatch
+        let rem = p.staticTexts["Напоминания и Dynamic Island"]
         XCTAssertTrue(rem.waitForExistence(timeout: 5), "напоминания доступны в настройках")
-        let icon = p.buttons.matching(NSPredicate(format: "label CONTAINS 'Иконка'")).firstMatch
+        let icon = p.staticTexts["Иконка приложения"]
         for _ in 0..<6 where !icon.exists { p.swipeUp() }
         XCTAssertTrue(icon.exists, "выбор иконки доступен в настройках")
         shot("settings")
