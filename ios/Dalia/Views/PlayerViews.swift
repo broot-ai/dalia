@@ -160,7 +160,7 @@ struct MiniPlayerSlot: View {
     @Environment(Router.self) private var router
     var body: some View {
         let rec = Recitation.shared
-        if rec.status != .idle, let s = rec.sura {
+        if rec.status != .idle, let s = rec.sura, router.readingSura != s {
             let r = Catalog.shared.reciter(rec.reciterId)
             HStack(spacing: 12) {
                 Button { router.open(.sura(s, ayah: (rec.ayah ?? 0) > 0 ? rec.ayah : nil), onTab: .quran) } label: {

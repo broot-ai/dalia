@@ -88,6 +88,8 @@ enum AppTab: Hashable { case home, learn, practice, quran, profile }
 final class Router {
     static let shared = Router()
     var tab: AppTab = .home
+    /// Сура, открытая сейчас на экране чтения (там своя панель чтеца — мини-плеер не нужен).
+    var readingSura: Int?
     var home = NavigationPath()
     var learn = NavigationPath()
     var practice = NavigationPath()

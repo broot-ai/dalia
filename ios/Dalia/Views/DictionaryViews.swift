@@ -39,7 +39,7 @@ struct DictionaryView: View {
                 HStack {
                     Text("Мой словарь: \(s.favorites.count).").font(.subheadline)
                     Spacer()
-                    NavigationLink("Учить карточками", value: Route.review(.favorites)).font(.subheadline.weight(.semibold))
+                    NavigationLink("Повторить избранное", value: Route.review(.favorites)).font(.subheadline.weight(.semibold))
                 }
                 .padding(12).background(RoundedRectangle(cornerRadius: 14).fill(Palette.mintSoft))
             }

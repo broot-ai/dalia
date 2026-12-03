@@ -15,9 +15,7 @@ struct LearnView: View {
                 DirectionTile(route: .alphabet, icon: "character.book.closed", title: "Алфавит", ar: "الْحُرُوف", sub: "28 букв, формы, письмо")
                 DirectionTile(route: .rules, icon: "text.book.closed", title: "Правила чтения", ar: "الْقِرَاءَة", sub: "огласовки и артикль")
                 DirectionTile(route: .makharij, icon: "mouth", title: "Махрадж", ar: "مَخَارِج", sub: "где рождается звук")
-                DirectionTile(route: .dictionary, icon: "character.book.closed.fill", title: "Словарь", ar: "الْقَامُوس", sub: "\(c.words.count) слов по темам")
                 DirectionTile(route: .tajweed, icon: "waveform", title: "Таджвид", ar: "التَّجْوِيد", sub: "\(c.tajweed.lessons.count) уроков · примеры из аятов")
-                DirectionTile(route: .grammar, icon: "textformat.abc", title: "Грамматика", ar: "النَّحْو", sub: "\(c.grammar.lessons.count) уроков · нахв и сарф")
             }
 
             SectionTitle(title: "Уроки чтения", trailing: AnyView(Text("уровни 1–2").font(.footnote).foregroundStyle(Palette.ink2)))

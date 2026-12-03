@@ -63,7 +63,7 @@ struct HomeView: View {
                 StatTile(value: "\(s.streak)", label: "\(plural(s.streak, "день", "дня", "дней")) подряд", icon: "flame.fill", iconTint: Palette.goldInk)
                 StatTile(value: "\(s.wordsLearned)", label: "\(plural(s.wordsLearned, "слово", "слова", "слов")) освоено", icon: "character.book.closed")
                 let all = s.lessons.values.filter(\.done).count
-                StatTile(value: "\(all)", label: "\(plural(all, "урок", "урока", "уроков")) пройдено", icon: "checkmark.seal")
+                StatTile(value: "\(all)", label: "\(plural(all, "занятие", "занятия", "занятий")) завершено во всех курсах", icon: "checkmark.seal")
             }
 
             // Повторение и слово дня

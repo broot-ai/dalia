@@ -121,7 +121,7 @@ struct MakhrajHotspot { let zone: String; let x: CGFloat; let y: CGFloat; let w:
 
 enum MakhrajPhoto: Int, CaseIterable {
     case side, front
-    var title: String { self == .side ? "Профиль" : "Анфас" }
+    var title: String { self == .side ? "Профиль (сбоку)" : "Анфас (спереди)" }
     var asset: String { self == .side ? "MakhrajSide" : "MakhrajFront" }
     var ratio: CGFloat { self == .side ? 500 / 430 : 476 / 446 }
     var spots: [MakhrajHotspot] {

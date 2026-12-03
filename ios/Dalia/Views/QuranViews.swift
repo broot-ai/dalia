@@ -185,9 +185,10 @@ struct QuranWordsList: View {
                 Text("افْهَمِ الْقُرْآن").font(Fonts.ar(16)).foregroundStyle(Palette.ink2)
             }
             Text(c.qwords.note).font(.footnote).foregroundStyle(Palette.ink2)
+            Text("Тесты — это шаги 1 и 2 «Моего пути»: результат засчитывается там же.").font(.caption).foregroundStyle(Palette.ink2)
             HStack(spacing: 10) {
-                NavigationLink(value: Route.quranStage("qp-1")) { Text("Значения") }.buttonStyle(PrimaryButtonStyle())
-                NavigationLink(value: Route.quranStage("qp-2")) { Text("Найти в аяте") }.buttonStyle(SecondaryButtonStyle())
+                NavigationLink(value: Route.quranStage("qp-1")) { Text("Тест: значения") }.buttonStyle(PrimaryButtonStyle())
+                NavigationLink(value: Route.quranStage("qp-2")) { Text("Тест: найти в аяте") }.buttonStyle(SecondaryButtonStyle())
             }
             LazyVStack(spacing: 0) {
                 ForEach(Array(c.qwords.words.enumerated()), id: \.element.id) { i, w in
@@ -362,6 +363,7 @@ struct SuraReaderView: View {
                 .scrollIndicators(.hidden)
                 .background(AppBackground())
                 .onAppear {
+                    Router.shared.readingSura = n
                     if let f = focusAyah { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { withAnimation { proxy.scrollTo(f, anchor: .center) } } }
                     if mode == .hints { Store.shared.completeLesson("qp-6", score: 100) }
                     if mode == .memorize { Store.shared.completeLesson("qp-7", score: 100) }
@@ -374,6 +376,7 @@ struct SuraReaderView: View {
             }
             .navigationTitle(c.suraTitle(n))
             .navigationBarTitleDisplayMode(.inline)
+            .onDisappear { if Router.shared.readingSura == n { Router.shared.readingSura = nil } }
             .sheet(isPresented: $showSettings) { PlayerSettingsSheet(sura: n, start: active).presentationDetents([.medium, .large]) }
         } else {
             Screen(title: "Сура") { Notice(text: "Сура не найдена.") }

@@ -69,12 +69,6 @@ struct LetterView: View {
                 }
                 if tab == 0 {
                     LetterIntroCard(l: l)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Label("Видео произношения", systemImage: "video").font(.headline)
-                        Text("Здесь появится короткое видео: как ставить губы и язык для «\(l.nameRu)». Видео добавляются по мере того, как их записывает и проверяет преподаватель с иджазой.")
-                            .font(.footnote).foregroundStyle(Palette.ink2)
-                    }
-                    .glassCard(20)
                 } else {
                     TracePad(glyph: l.char)
                 }

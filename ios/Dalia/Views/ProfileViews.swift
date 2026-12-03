@@ -29,13 +29,11 @@ struct ProfileView: View {
             RankCard()
 
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                StatTile(value: "\(s.xp)", label: "XP всего", icon: "sparkle", iconTint: Palette.goldInk)
                 StatTile(value: "\(s.streak)", label: "дней подряд", icon: "flame.fill", iconTint: Palette.goldInk)
                 let mins = s.days.values.reduce(0) { $0 + $1.seconds } / 60
                 StatTile(value: "\(mins) мин", label: "время обучения", icon: "clock")
                 let done = Catalog.shared.allLessons.filter { s.isDone($0.id) }
                 StatTile(value: "\(done.count)/\(Catalog.shared.allLessons.count)", label: "уроков чтения", icon: "book")
-                StatTile(value: "\(s.learnedLetters.count)/28", label: "букв", icon: "character.book.closed")
                 StatTile(value: "\(s.srs.filter { ($0.key.hasPrefix("W:") || $0.key.hasPrefix("R:")) && $0.value.isLearned }.count)", label: "слов выучено", icon: "text.book.closed")
                 let avg = done.isEmpty ? 0 : done.reduce(0) { $0 + (s.lessons[$1.id]?.best ?? 0) } / done.count
                 StatTile(value: "\(avg)%", label: "средняя точность", icon: "target")
@@ -60,8 +58,8 @@ struct ProfileView: View {
             }
             .glassCard(22)
 
-            SectionTitle(title: "Буквы")
             let ll = Set(s.learnedLetters.map(\.char))
+            SectionTitle(title: "Буквы", trailing: AnyView(Text("\(ll.count) из 28 выучено").font(.footnote).foregroundStyle(Palette.ink2)))
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
                 ForEach(Catalog.shared.letters) { l in
                     NavigationLink(value: Route.letter(l.id)) {
@@ -76,11 +74,7 @@ struct ProfileView: View {
 
             SectionTitle(title: "Приложение")
             GlassList {
-                NavRow(route: .settings) { rowLabel("gearshape.fill", "Настройки") }.padding(14)
-                ListRowDivider()
-                NavRow(route: .reminders) { rowLabel("bell.badge.fill", "Напоминания и Dynamic Island") }.padding(14)
-                ListRowDivider()
-                NavRow(route: .iconPicker) { rowLabel("app.badge.fill", "Иконка приложения") }.padding(14)
+                NavRow(route: .settings) { rowLabel("gearshape.fill", "Настройки, напоминания, иконка") }.padding(14)
                 ListRowDivider()
                 NavRow(route: .about) { rowLabel("info.circle.fill", "О Dália и источники") }.padding(14)
             }
