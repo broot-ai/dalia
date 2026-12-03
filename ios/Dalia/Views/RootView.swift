@@ -18,6 +18,9 @@ struct RootView: View {
                 .tabItem { Label("Профиль", systemImage: "person.crop.circle.fill") }.tag(AppTab.profile)
         }
         .modifier(TabBarMinimize())
+        #if DEBUG
+        .task { DebugHooks.apply(router) }
+        #endif
     }
 
     private func stack<V: View>(_ path: Binding<NavigationPath>, @ViewBuilder _ root: () -> V) -> some View {

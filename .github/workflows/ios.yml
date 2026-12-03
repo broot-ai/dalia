@@ -84,3 +84,65 @@ jobs:
 
       - name: Итог
         run: test "${{ steps.build.outputs.code }}" = "0"
+
+  screens:
+    # Проверка в симуляторе iPhone: запуск, снимки всех основных экранов, отчёт о падениях.
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
+      - name: Сборка для симулятора
+        run: |
+          sh ios/scripts/sync-data.sh
+          brew install xcodegen >/dev/null
+          cd ios && xcodegen generate
+          xcodebuild -project Dalia.xcodeproj -scheme Dalia -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > sim-build.log 2>&1 || (tail -80 sim-build.log; exit 1)
+      - name: Снимки экранов
+        run: |
+          cd ios
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          devs=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          pro=[x for x in devs if 'Pro' in x['name'] and 'Max' not in x['name']]
+          print((pro or devs)[-1]['udid'])")
+          echo "device $UDID"
+          xcrun simctl boot $UDID || true
+          xcrun simctl bootstatus $UDID -b
+          xcrun simctl status_bar $UDID override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "*.app" | head -1)
+          xcrun simctl install $UDID "$APP"
+          mkdir -p shots
+          shot() {
+            xcrun simctl terminate $UDID ai.broot.dalia 2>/dev/null || true
+            xcrun simctl launch $UDID ai.broot.dalia -screenshotRoute "$1" -demo YES > /dev/null
+            sleep ${2:-5}
+            xcrun simctl io $UDID screenshot "shots/$1.png" > /dev/null 2>&1
+          }
+          for r in home learn lesson lesson-letter lesson-ex practice review flashcards quran sura sura-memorize stage alphabet letter makharij dictionary word grammar tajweed profile account settings icons reminders; do shot $r; done
+          # Dynamic Island: приложение открыто → уходим в «Настройки»
+          xcrun simctl launch $UDID ai.broot.dalia -screenshotRoute home -demo YES > /dev/null; sleep 5
+          xcrun simctl launch $UDID com.apple.Preferences > /dev/null; sleep 4
+          xcrun simctl io $UDID screenshot shots/z-island.png > /dev/null 2>&1
+          xcrun simctl ui $UDID appearance dark
+          shot home; mv shots/home.png shots/dark-home.png
+          shot sura; mv shots/sura.png shots/dark-sura.png
+          shot home 4
+          for f in shots/*.png; do sips -Z 1000 "$f" > /dev/null; done
+          ls -la shots
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i dalia > shots/crashes.txt || echo "нет падений" > shots/crashes.txt
+          for c in $(ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i dalia); do head -c 20000 ~/Library/Logs/DiagnosticReports/$c > "shots/crash-$c.txt"; done
+      - name: Отчёт (ветка ci-screens)
+        if: always()
+        run: |
+          cd ios && mkdir -p shots && cp sim-build.log shots/ 2>/dev/null || true
+          cd shots && echo "${{ github.sha }}" > status.txt
+          git init -q && git checkout -q -b ci-screens && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "screens ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-screens
