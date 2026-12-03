@@ -5,7 +5,7 @@ import { useStore } from './store';
 
 const ru = {
   home: 'Главная', learn: 'Обучение', practice: 'Практика', quran: 'Коран', profile: 'Профиль',
-  alphabet: 'Алфавит', rules: 'Правила чтения', makharij: 'Махаридж', tajweed: 'Таджвид', grammar: 'Грамматика',
+  alphabet: 'Алфавит', rules: 'Правила чтения', makharij: 'Махрадж', tajweed: 'Таджвид', grammar: 'Грамматика',
   dictionary: 'Словарь', progress: 'Мой прогресс', settings: 'Настройки', about: 'Источники и методология',
   continue: 'Продолжить обучение', start: 'Начать', next: 'Дальше', check: 'Проверить', finish: 'Завершить',
   correct: 'Верно!', wrong: 'Не совсем', soon: 'Скоро', back: 'Назад', listen: 'Слушать', slow: 'Медленно',

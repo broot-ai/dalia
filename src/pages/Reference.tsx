@@ -1,5 +1,5 @@
 import { Rich } from '../components/Rich';
-// Справочные разделы: алфавит, буква, правила чтения, махаридж.
+// Справочные разделы: алфавит, буква, правила чтения, махрадж.
 import { useState } from 'react';
 import { letters, letterById, alphabet, vowels, readingRules, makharij, letterByChar } from '../lib/content';
 import { useStore } from '../lib/store';
@@ -133,7 +133,7 @@ export function Makharij() {
   const z = makharij.zones.find((x) => x.id === zone);
   return (
     <div>
-      <PageHead title="Махаридж" ar="مَخَارِج الْحُرُوف" sub="Места образования звуков. Нажми на область схемы, затем на букву." />
+      <PageHead title="Махрадж" ar="مَخَارِج الْحُرُوف" sub="Места образования звуков. Нажми на область схемы, затем на букву." />
       <div className="grid grid-2">
         <div className="card"><MakharijMap active={zone} onPick={setZone} /></div>
         <div className="card">

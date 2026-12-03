@@ -295,7 +295,7 @@ struct StepCard: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Пять областей артикуляции").font(.title2.weight(.bold))
                 Text("Нажми на область схемы.").font(.footnote).foregroundStyle(Palette.ink2)
-                MakharijMapView(active: $zone)
+                MakharijIllustration(active: $zone)
                 if let z = c.makharij.zones.first(where: { $0.id == zone }) {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack { Text(z.nameRu).font(.headline); Spacer(); Text(z.nameAr).font(Fonts.ar(18)) }
