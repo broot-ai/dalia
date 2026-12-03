@@ -41,7 +41,7 @@ struct CourseNodeList: View {
 
 struct TajweedIndexView: View {
     var body: some View {
-        let t = Content.shared.tajweed
+        let t = Catalog.shared.tajweed
         Screen(title: "Таджвид") {
             PageIntro(ar: "التَّجْوِيد", sub: "Правила чтения Корана. Чтение: \(t.riwaya). Все примеры — из аятов, с номером суры и аята.")
             Notice(text: t.disclaimer, tone: .gold)
@@ -53,7 +53,7 @@ struct TajweedIndexView: View {
 struct TajweedExampleCard: View {
     let e: TjExample
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         let color = TajweedPalette.colors[e.rule] ?? Palette.accent
         if let ayah = c.quran.suras[String(e.s)]?.ayat[safe: e.a - 1] {
             VStack(alignment: .leading, spacing: 8) {
@@ -69,7 +69,7 @@ struct TajweedExampleCard: View {
                     NavigationLink(value: Route.sura(e.s, ayah: e.a)) { Label("Открыть", systemImage: "book") }.font(.caption.weight(.semibold))
                     Button {
                         let s = Store.shared.state.settings
-                        let r = Content.shared.reciter(s.reciter)
+                        let r = Catalog.shared.reciter(s.reciter)
                         let id = r.byAyah ? r.id : "ar.alafasy"
                         Recitation.shared.play(reciter: id, sura: e.s, .init(from: e.a, single: true, repeatAyah: 1, rate: s.quranRate))
                     } label: { Label("Слушать", systemImage: "play.fill") }.font(.caption.weight(.semibold))
@@ -92,7 +92,7 @@ struct TajweedLessonView: View {
     let id: String
     @State private var mode = 0
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         if let l = c.tjById[id], let idx = c.tajweed.lessons.firstIndex(of: l) {
             let next = c.tajweed.lessons[safe: idx + 1]
             Screen(title: l.title, large: false) {
@@ -128,7 +128,7 @@ struct TajweedLessonView: View {
 
 struct GrammarIndexView: View {
     var body: some View {
-        let g = Content.shared.grammar
+        let g = Catalog.shared.grammar
         Screen(title: "Грамматика") {
             PageIntro(ar: "النَّحْو وَالصَّرْف", sub: "Нахв — синтаксис и падежи. Сарф — формы слов и глаголов. Можно идти по порядку или открыть нужную тему.")
             Text(g.note).font(.caption).foregroundStyle(Palette.ink2)
@@ -144,7 +144,7 @@ struct GrammarLessonView: View {
     let id: String
     @State private var mode = 0
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         if let l = c.grById[id], let idx = c.grammar.lessons.firstIndex(of: l) {
             let next = c.grammar.lessons[safe: idx + 1]
             Screen(title: l.title, large: false) {

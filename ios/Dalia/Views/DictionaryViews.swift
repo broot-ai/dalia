@@ -13,7 +13,7 @@ struct DictionaryView: View {
 
     var body: some View {
         let s = Store.shared.state
-        let c = Content.shared
+        let c = Catalog.shared
         let nq = norm(q)
         let list = c.words.filter { w in
             (cat == "all" || w.cat == cat) && (!onlyFav || s.favorites.contains(w.id)) &&
@@ -86,7 +86,7 @@ struct DictionaryView: View {
 struct WordView: View {
     let id: String
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         if let w = c.wordById[id] {
             let fav = Store.shared.state.favorites.contains(id)
             Screen(title: w.ru, large: false) {

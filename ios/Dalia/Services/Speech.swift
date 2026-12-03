@@ -17,7 +17,7 @@ final class Speech: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     /// Лучший доступный арабский голос (премиум → улучшенный → обычный).
-    lazy var voice: AVSpeechSynthesisVoice? = {
+    @ObservationIgnored lazy var voice: AVSpeechSynthesisVoice? = {
         let ar = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("ar") }
         let best = ar.max { a, b in
             if a.quality != b.quality { return a.quality.rawValue < b.quality.rawValue }
@@ -65,7 +65,7 @@ enum AudioSessionManager {
     }
     static func forRecording() {
         let s = AVAudioSession.sharedInstance()
-        try? s.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
+        try? s.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
         try? s.setActive(true)
         active = false
     }

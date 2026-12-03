@@ -13,10 +13,10 @@ enum ReviewKeys {
         case .forgotten: return e.filter { $0.value.isForgotten }.map(\.key)
         case .learned: return e.filter { $0.value.isLearned }.map(\.key)
         case .favorites: return s.favorites.map { "W:" + $0 }
-        case .new: return Content.shared.words.filter { s.srs["W:" + $0.id] == nil }.prefix(10).map { "W:" + $0.id }
+        case .new: return Catalog.shared.words.filter { s.srs["W:" + $0.id] == nil }.prefix(10).map { "W:" + $0.id }
         case .letters:
             let ll = s.learnedLetters
-            return (ll.isEmpty ? Array(Content.shared.letters.prefix(6)) : ll).map { "L:" + $0.char }
+            return (ll.isEmpty ? Array(Catalog.shared.letters.prefix(6)) : ll).map { "L:" + $0.char }
         }
     }
 }
@@ -172,8 +172,8 @@ struct FlashcardsView: View {
             guard deck.isEmpty else { return }
             let s = Store.shared.state
             var r = RNG()
-            let due = s.srs.filter { $0.key.hasPrefix("W:") && $0.value.isDue }.compactMap { Content.shared.wordById[String($0.key.dropFirst(2))] }
-            let fresh = Content.shared.words.filter { s.srs["W:" + $0.id] == nil }
+            let due = s.srs.filter { $0.key.hasPrefix("W:") && $0.value.isDue }.compactMap { Catalog.shared.wordById[String($0.key.dropFirst(2))] }
+            let fresh = Catalog.shared.words.filter { s.srs["W:" + $0.id] == nil }
             deck = Array((due + fresh.sampleR(max(0, 15 - due.count), &r)).prefix(15))
         }
     }
@@ -197,7 +197,7 @@ struct AnyButtonStyle: ButtonStyle {
 
 /// «Послушай и повтори»: запись остаётся только на телефоне и никуда не отправляется.
 struct SpeakView: View {
-    @State private var word: Word = Content.shared.words.filter { $0.pos != "phr" }.randomElement()!
+    @State private var word: Word = Catalog.shared.words.filter { $0.pos != "phr" }.randomElement()!
     @State private var recorder: AVAudioRecorder?
     @State private var player: AVAudioPlayer?
     @State private var phase: Phase = .idle
@@ -234,7 +234,7 @@ struct SpeakView: View {
                 }
             }
             Button("Другое слово →") {
-                word = Content.shared.words.filter { $0.pos != "phr" }.randomElement()!
+                word = Catalog.shared.words.filter { $0.pos != "phr" }.randomElement()!
                 hasRecording = false
             }
             .font(.headline).tint(Palette.accent).frame(maxWidth: .infinity)

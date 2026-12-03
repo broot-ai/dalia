@@ -53,7 +53,7 @@ struct SettingsView: View {
 
             Section("Коран") {
                 Picker("Чтец", selection: bind(\.reciter)) {
-                    ForEach(Content.shared.reciters) { Text($0.ru).tag($0.id) }
+                    ForEach(Catalog.shared.reciters) { Text($0.ru).tag($0.id) }
                 }
                 Button {
                     Recitation.shared.play(reciter: st.reciter, sura: 112, .init(from: 1, rate: st.quranRate))

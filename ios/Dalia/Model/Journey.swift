@@ -23,14 +23,14 @@ enum Journey {
     static let readingTarget = 40
 
     private static func lessonsOfUnits(_ ids: [String]) -> [String] {
-        Content.shared.curriculum.units.filter { ids.contains($0.id) }.flatMap { $0.lessons.map(\.id) }
+        Catalog.shared.curriculum.units.filter { ids.contains($0.id) }.flatMap { $0.lessons.map(\.id) }
     }
     static let base: [String] = lessonsOfUnits(["u0", "u1", "u2", "u3", "u4"]) + ["l-makharij"]
     static let rules: [String] = lessonsOfUnits(["u5", "u6"])
     static let quranPath = ["qp-1", "qp-2", "qp-3", "qp-4", "qp-5", "qp-6", "qp-7"]
 
     private static func firstOpen(_ s: AppState, _ ids: [String], _ fallback: Route) -> Route {
-        if let id = ids.first(where: { !s.isDone($0) }), Content.shared.lessonById[id] != nil { return .lesson(id) }
+        if let id = ids.first(where: { !s.isDone($0) }), Catalog.shared.lessonById[id] != nil { return .lesson(id) }
         return fallback
     }
     private static func count(_ s: AppState, _ ids: [String]) -> Int { ids.filter { s.isDone($0) }.count }
@@ -39,7 +39,7 @@ enum Journey {
     }
 
     static func levels(_ s: AppState) -> [JourneyLevel] {
-        let c = Content.shared
+        let c = Catalog.shared
         let gr = c.grammar.lessons.map(\.id), tj = c.tajweed.lessons.map(\.id)
         let readLearned = learned(s, "R:") + learned(s, "S:")
         let w1 = s.isDone("l-words1")
@@ -77,7 +77,7 @@ enum Journey {
     }
 
     static func achievements(_ s: AppState) -> [Achievement] {
-        let c = Content.shared
+        let c = Catalog.shared
         let doneLessons = c.allLessons.filter { s.isDone($0.id) }
         let letterSet = Set(doneLessons.flatMap { $0.letters ?? [] })
         let lettersLearned = c.letters.filter { letterSet.contains($0.char) }.count

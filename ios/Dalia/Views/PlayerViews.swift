@@ -9,7 +9,7 @@ struct QuranPlayerPanel: View {
     var body: some View {
         let rec = Recitation.shared
         let s = Store.shared.state.settings
-        let reciter = Content.shared.reciter(s.reciter)
+        let reciter = Catalog.shared.reciter(s.reciter)
         let here = rec.sura == sura && rec.status != .idle
         let playing = here && (rec.status == .playing || rec.status == .loading)
         VStack(alignment: .leading, spacing: 12) {
@@ -71,7 +71,7 @@ struct QuranPlayerPanel: View {
 
 struct ReciterMenu: View {
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         let r = c.reciter(Store.shared.state.settings.reciter)
         Menu {
             Section("По аятам — подсветка и повтор") {
@@ -112,7 +112,7 @@ struct PlayerSettingsSheet: View {
 
     var body: some View {
         let s = Store.shared.state.settings
-        let total = Content.shared.ayahCount(sura)
+        let total = Catalog.shared.ayahCount(sura)
         NavigationStack {
             Form {
                 Section("Диапазон") {
@@ -135,7 +135,7 @@ struct PlayerSettingsSheet: View {
                         .tint(Palette.green)
                 }
                 Section {
-                    Text(Content.shared.recitersData.terms).font(.caption).foregroundStyle(Palette.ink2)
+                    Text(Catalog.shared.recitersData.terms).font(.caption).foregroundStyle(Palette.ink2)
                 }
             }
             .navigationTitle("Чтец")
@@ -157,13 +157,13 @@ struct MiniPlayerSlot: View {
     var body: some View {
         let rec = Recitation.shared
         if rec.status != .idle, let s = rec.sura {
-            let r = Content.shared.reciter(rec.reciterId)
+            let r = Catalog.shared.reciter(rec.reciterId)
             HStack(spacing: 12) {
                 Button { router.open(.sura(s, ayah: (rec.ayah ?? 0) > 0 ? rec.ayah : nil), onTab: .quran) } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "book.closed.fill").foregroundStyle(.white).frame(width: 36, height: 36).background(Circle().fill(Palette.green))
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(Content.shared.suraTitle(s)).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(1)
+                            Text(Catalog.shared.suraTitle(s)).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(1)
                             Text("\(rec.ayahLabel) · \(r.ru)").font(.caption2).foregroundStyle(Palette.ink2).lineLimit(1)
                         }
                         Spacer(minLength: 0)

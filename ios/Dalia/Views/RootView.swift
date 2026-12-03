@@ -7,15 +7,15 @@ struct RootView: View {
         @Bindable var r = router
         TabView(selection: $r.tab) {
             stack($r.home) { HomeView() }
-                .tabItem { Label("Главная", systemImage: "house.fill") }.tag(Tab.home)
+                .tabItem { Label("Главная", systemImage: "house.fill") }.tag(AppTab.home)
             stack($r.learn) { LearnView() }
-                .tabItem { Label("Учёба", systemImage: "book.fill") }.tag(Tab.learn)
+                .tabItem { Label("Учёба", systemImage: "book.fill") }.tag(AppTab.learn)
             stack($r.practice) { PracticeView() }
-                .tabItem { Label("Практика", systemImage: "arrow.triangle.2.circlepath") }.tag(Tab.practice)
+                .tabItem { Label("Практика", systemImage: "arrow.triangle.2.circlepath") }.tag(AppTab.practice)
             stack($r.quran) { QuranHomeView() }
-                .tabItem { Label("Коран", systemImage: "book.closed.fill") }.tag(Tab.quran)
+                .tabItem { Label("Коран", systemImage: "book.closed.fill") }.tag(AppTab.quran)
             stack($r.profile) { ProfileView() }
-                .tabItem { Label("Профиль", systemImage: "person.crop.circle.fill") }.tag(Tab.profile)
+                .tabItem { Label("Профиль", systemImage: "person.crop.circle.fill") }.tag(AppTab.profile)
         }
         .modifier(TabBarMinimize())
     }

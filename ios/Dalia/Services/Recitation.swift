@@ -61,7 +61,7 @@ final class Recitation: NSObject {
 
     static func globalAyah(_ s: Int, _ a: Int) -> Int {
         var n = 0
-        for i in 1..<s { n += Content.shared.ayahCount(i) }
+        for i in 1..<s { n += Catalog.shared.ayahCount(i) }
         return n + a
     }
     static func ayahURL(_ r: Reciter, _ s: Int, _ a: Int) -> URL {
@@ -75,8 +75,8 @@ final class Recitation: NSObject {
     // MARK: Управление
 
     func play(reciter id: String, sura s: Int, _ o: Options) {
-        let r = Content.shared.reciter(id)
-        let total = Content.shared.ayahCount(s)
+        let r = Catalog.shared.reciter(id)
+        let total = Catalog.shared.ayahCount(s)
         guard total > 0 else { return }
         Speech.shared.stop()
         AudioSessionManager.activate()
@@ -221,10 +221,10 @@ final class Recitation: NSObject {
     }
     /// Следующий/предыдущий аят.
     func step(_ d: Int) {
-        guard let r = reciterId, let s = sura, Content.shared.reciter(r).byAyah else { return }
+        guard let r = reciterId, let s = sura, Catalog.shared.reciter(r).byAyah else { return }
         let cur = max(1, ayah ?? from)
         let target = cur + d
-        guard target >= 1, target <= Content.shared.ayahCount(s) else { return }
+        guard target >= 1, target <= Catalog.shared.ayahCount(s) else { return }
         var o = opts; o.from = target; o.to = opts.single ? target : to
         if o.to! < target { o.to = nil }
         play(reciter: r, sura: s, o)
@@ -258,14 +258,14 @@ final class Recitation: NSObject {
         guard let s = sura else { return "" }
         if ayah == nil { return "Сура целиком" }
         if ayah == 0 { return "Басмала" }
-        return "Аят \(ayah!) из \(Content.shared.ayahCount(s))"
+        return "Аят \(ayah!) из \(Catalog.shared.ayahCount(s))"
     }
 
     private func publish() {
         guard let s = sura, let r = reciterId else { return }
-        let rec = Content.shared.reciter(r)
+        let rec = Catalog.shared.reciter(r)
         MPNowPlayingInfoCenter.default().nowPlayingInfo = [
-            MPMediaItemPropertyTitle: "\(Content.shared.suraTitle(s)) · \(ayahLabel)",
+            MPMediaItemPropertyTitle: "\(Catalog.shared.suraTitle(s)) · \(ayahLabel)",
             MPMediaItemPropertyArtist: rec.ru,
             MPMediaItemPropertyAlbumTitle: "Dália — Коран",
             MPNowPlayingInfoPropertyPlaybackRate: status == .playing ? rate : 0,
@@ -278,16 +278,16 @@ final class Recitation: NSObject {
     private func updateActivity() {
         guard Prefs.liveActivities, ActivityAuthorizationInfo().areActivitiesEnabled,
               let s = sura, let r = reciterId else { return }
-        let state = RecitationAttributes.ContentState(ayah: ayah ?? -1, total: Content.shared.ayahCount(s), playing: status == .playing || status == .loading)
+        let state = RecitationAttributes.ContentState(ayah: ayah ?? -1, total: Catalog.shared.ayahCount(s), playing: status == .playing || status == .loading)
         if let a = activity as? Activity<RecitationAttributes>, a.attributes.suraNumber == s, a.activityState == .active {
             Task { await a.update(ActivityContent(state: state, staleDate: nil)) }
             return
         }
         endActivity()
-        let meta = Content.shared.suraMeta(s)
-        let attrs = RecitationAttributes(suraNumber: s, suraTitle: Content.shared.suraTitle(s),
+        let meta = Catalog.shared.suraMeta(s)
+        let attrs = RecitationAttributes(suraNumber: s, suraTitle: Catalog.shared.suraTitle(s),
                                          suraArabic: (meta?.arabic ?? "").replacingOccurrences(of: "سُورَةُ ", with: ""),
-                                         reciter: Content.shared.reciter(r).ru)
+                                         reciter: Catalog.shared.reciter(r).ru)
         activity = try? Activity.request(attributes: attrs, content: ActivityContent(state: state, staleDate: nil))
     }
     private func endActivity() {

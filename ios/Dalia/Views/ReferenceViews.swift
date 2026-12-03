@@ -5,7 +5,7 @@ import SwiftUI
 struct AlphabetView: View {
     var body: some View {
         let s = Store.shared.state
-        let c = Content.shared
+        let c = Catalog.shared
         let learned = Set(s.learnedLetters.map(\.char))
         Screen(title: "Алфавит") {
             PageIntro(ar: "الْحُرُوف الْعَرَبِيَّة", sub: "28 букв. Нажми на букву: формы, произношение, примеры и письмо. Золотая точка — буква пройдена в уроках.")
@@ -57,7 +57,7 @@ struct LetterView: View {
     let id: String
     @State private var tab = 0
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         if let l = c.letterById[id], let idx = c.letters.firstIndex(of: l) {
             let item = Store.shared.state.srs["L:" + l.char]
             Screen(title: l.nameRu, large: false) {
@@ -132,7 +132,7 @@ struct TracePad: View {
 
 struct RulesView: View {
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         Screen(title: "Правила чтения") {
             PageIntro(ar: "قَوَاعِد الْقِرَاءَة", sub: "Огласовки, долгота, артикль и особые написания — справочник ко всем урокам.")
             SectionTitle(title: "Огласовки")
@@ -202,7 +202,7 @@ struct RulesView: View {
 struct MakharijView: View {
     @State private var zone = "throat"
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         Screen(title: "Махаридж") {
             PageIntro(ar: "مَخَارِج الْحُرُوف", sub: "Места образования звуков. Нажми на область схемы, затем на букву.")
             MakharijMapView(active: $zone).glassCard(24)
@@ -267,7 +267,7 @@ struct MakharijMapView: View {
                     .contentShape(p)
                     .onTapGesture { Haptic.tap(); withAnimation { active = s.id } }
                     .accessibilityAddTraits(.isButton)
-                    .accessibilityLabel(Content.shared.makharij.zones.first { $0.id == s.id }?.nameRu ?? s.id)
+                    .accessibilityLabel(Catalog.shared.makharij.zones.first { $0.id == s.id }?.nameRu ?? s.id)
                 }
                 Text("нос").font(.caption2).foregroundStyle(Palette.ink2).position(x: 150 * sc, y: 62 * sc)
                 Text("язык").font(.caption2).foregroundStyle(Palette.ink).position(x: 140 * sc, y: 155 * sc)

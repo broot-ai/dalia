@@ -160,8 +160,8 @@ private func load<T: Decodable>(_ name: String, as: T.Type = T.self) -> T {
 }
 
 /// Все учебные данные. Загружаются один раз при первом обращении.
-final class Content {
-    static let shared = Content()
+final class Catalog {
+    static let shared = Catalog()
 
     let alphabet: AlphabetData = load("alphabet")
     let vowels: VowelsData = load("vowels")

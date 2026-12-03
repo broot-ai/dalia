@@ -6,7 +6,7 @@ struct HomeView: View {
 
     var body: some View {
         let s = store.state
-        let c = Content.shared
+        let c = Catalog.shared
         let nl = s.nextLesson
         let doneCount = c.allLessons.filter { s.isDone($0.id) }.count
         let pos = s.openLessonPos

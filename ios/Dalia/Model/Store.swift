@@ -120,17 +120,17 @@ struct AppState: Codable, Equatable {
     }
 
     func isDone(_ id: String) -> Bool { lessons[id]?.done ?? false }
-    var nextLesson: Lesson? { Content.shared.allLessons.first { !isDone($0.id) } }
+    var nextLesson: Lesson? { Catalog.shared.allLessons.first { !isDone($0.id) } }
     var learnedLetters: [Letter] {
         var set = Set<String>()
-        for l in Content.shared.allLessons where isDone(l.id) { (l.letters ?? []).forEach { set.insert($0) } }
-        return Content.shared.letters.filter { set.contains($0.char) }
+        for l in Catalog.shared.allLessons where isDone(l.id) { (l.letters ?? []).forEach { set.insert($0) } }
+        return Catalog.shared.letters.filter { set.contains($0.char) }
     }
     var dueCount: Int { srs.values.filter(\.isDue).count }
     var wordsLearned: Int { srs.filter { $0.key.hasPrefix("W:") && $0.value.reps >= 2 }.count }
     /// Незаконченный урок (продолжаем с того же шага).
     var openLessonPos: LessonPos? {
-        guard let p = lessonPos, Content.shared.lessonById[p.id] != nil, !isDone(p.id) else { return nil }
+        guard let p = lessonPos, Catalog.shared.lessonById[p.id] != nil, !isDone(p.id) else { return nil }
         return p
     }
 }
@@ -270,14 +270,14 @@ final class Store {
         let s = state
         let lvl = Journey.current(s)
         let pos = s.openLessonPos
-        let target = pos.flatMap { Content.shared.lessonById[$0.id] } ?? s.nextLesson
+        let target = pos.flatMap { Catalog.shared.lessonById[$0.id] } ?? s.nextLesson
         var snap = WidgetSnapshot()
         snap.todayXp = s.todayXp
         snap.goal = s.settings.dailyGoal
         snap.streak = s.streak
         snap.due = s.dueCount
-        snap.lessonsDone = Content.shared.allLessons.filter { s.isDone($0.id) }.count
-        snap.lessonsTotal = Content.shared.allLessons.count
+        snap.lessonsDone = Catalog.shared.allLessons.filter { s.isDone($0.id) }.count
+        snap.lessonsTotal = Catalog.shared.allLessons.count
         snap.levelNumber = lvl.n
         snap.levelTitle = lvl.title
         snap.levelDone = lvl.done
@@ -302,7 +302,7 @@ final class Store {
 enum WordOfDay {
     /// Как на сайте: номер суток от 1970 г. по UTC, слово из словаря без фраз.
     static func word(dayIndex: Int = WidgetSnapshot.dayIndex()) -> Word {
-        let pool = Content.shared.words.filter { $0.pos != "phr" }
+        let pool = Catalog.shared.words.filter { $0.pos != "phr" }
         return pool[((dayIndex % pool.count) + pool.count) % pool.count]
     }
 }

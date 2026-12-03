@@ -82,19 +82,19 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
 // MARK: - Навигация
 
-enum Tab: Hashable { case home, learn, practice, quran, profile }
+enum AppTab: Hashable { case home, learn, practice, quran, profile }
 
 @Observable
 final class Router {
     static let shared = Router()
-    var tab: Tab = .home
+    var tab: AppTab = .home
     var home = NavigationPath()
     var learn = NavigationPath()
     var practice = NavigationPath()
     var quran = NavigationPath()
     var profile = NavigationPath()
 
-    func tab(for r: Route) -> Tab {
+    func tab(for r: Route) -> AppTab {
         switch r {
         case .practice, .review, .flashcards, .speak: return .practice
         case .quran, .sura, .quranStage, .shortSuras: return .quran
@@ -104,7 +104,7 @@ final class Router {
     }
 
     /// Открыть экран: на своей вкладке, поверх уже открытых.
-    func open(_ r: Route, onTab t: Tab? = nil) {
+    func open(_ r: Route, onTab t: AppTab? = nil) {
         let target = t ?? tab(for: r)
         tab = target
         switch target {
@@ -115,7 +115,7 @@ final class Router {
         case .profile: profile.append(r)
         }
     }
-    func popToRoot(_ t: Tab) {
+    func popToRoot(_ t: AppTab) {
         switch t {
         case .home: home = NavigationPath()
         case .learn: learn = NavigationPath()

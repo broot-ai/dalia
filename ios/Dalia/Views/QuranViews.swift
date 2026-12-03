@@ -6,7 +6,7 @@ struct QuranHomeView: View {
     @State private var tab = 0
     var body: some View {
         let s = Store.shared.state
-        let c = Content.shared
+        let c = Catalog.shared
         Screen(title: "Коран") {
             PageIntro(ar: "الْقُرْآن الْكَرِيم", sub: nil)
             if let lr = s.lastRead {
@@ -41,7 +41,7 @@ struct QuranHomeView: View {
 
 struct SourceNote: View {
     var body: some View {
-        let q = Content.shared.quran.source
+        let q = Catalog.shared.quran.source
         (Text("Источники. ").bold() + Text("\(q["text"] ?? ""). \(q["license"] ?? ""). \(q["translation"] ?? "") \(q["verification"] ?? "") Аудио — записи чтецов с alquran.cloud (cdn.islamic.network); записи принадлежат чтецам и используются в учебных целях."))
             .font(.caption).foregroundStyle(Palette.ink2)
             .glassCard(18, padding: 14)
@@ -86,7 +86,7 @@ struct QuranPathList: View {
 struct SuraRow: View {
     let n: Int
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         if let m = c.suraMeta(n) {
             NavRow(route: .sura(n)) {
                 Text("\(n)").font(.subheadline.weight(.bold).monospacedDigit()).foregroundStyle(Palette.accent)
@@ -109,7 +109,7 @@ struct AllSurasList: View {
     @State private var q = ""
     @State private var juz30 = false
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         let list = c.quran.list.filter { m in
             (!juz30 || m.number >= 78) &&
             (q.isEmpty || String(m.number) == q.trimmingCharacters(in: .whitespaces) || m.latin.lowercased().contains(q.lowercased())
@@ -154,12 +154,12 @@ struct BookmarksList: View {
             VStack(spacing: 10) {
                 ForEach(items, id: \.self) { ref in
                     let p = ref.split(separator: ":").compactMap { Int($0) }
-                    if p.count == 2, let t = Content.shared.sura(p[0]), let ayah = t.ayat[safe: p[1] - 1] {
+                    if p.count == 2, let t = Catalog.shared.sura(p[0]), let ayah = t.ayat[safe: p[1] - 1] {
                         NavigationLink(value: Route.sura(p[0], ayah: p[1])) {
                             VStack(alignment: .trailing, spacing: 8) {
                                 HStack {
                                     Image(systemName: "star.fill").font(.caption).foregroundStyle(Palette.gold)
-                                    Text("\(Content.shared.suraTitle(p[0])) \(p[0]):\(p[1])").font(.caption).foregroundStyle(Palette.ink2)
+                                    Text("\(Catalog.shared.suraTitle(p[0])) \(p[0]):\(p[1])").font(.caption).foregroundStyle(Palette.ink2)
                                     Spacer()
                                 }
                                 ArabicText(text: ayah, size: 24, quran: true, align: .trailing).frame(maxWidth: .infinity, alignment: .trailing)
@@ -177,7 +177,7 @@ struct BookmarksList: View {
 
 struct QuranWordsList: View {
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Понимай Коран").font(.title3.weight(.bold))
@@ -276,7 +276,7 @@ struct SuraReaderView: View {
     }
 
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         let rec = Recitation.shared
         if let meta = c.suraMeta(n), let t = c.sura(n) {
             let marks = c.tjExamples(sura: n)

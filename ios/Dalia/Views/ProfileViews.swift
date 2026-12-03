@@ -33,8 +33,8 @@ struct ProfileView: View {
                 StatTile(value: "\(s.streak)", label: "дней подряд", icon: "flame.fill", iconTint: Palette.goldInk)
                 let mins = s.days.values.reduce(0) { $0 + $1.seconds } / 60
                 StatTile(value: "\(mins) мин", label: "время обучения", icon: "clock")
-                let done = Content.shared.allLessons.filter { s.isDone($0.id) }
-                StatTile(value: "\(done.count)/\(Content.shared.allLessons.count)", label: "уроков чтения", icon: "book")
+                let done = Catalog.shared.allLessons.filter { s.isDone($0.id) }
+                StatTile(value: "\(done.count)/\(Catalog.shared.allLessons.count)", label: "уроков чтения", icon: "book")
                 StatTile(value: "\(s.learnedLetters.count)/28", label: "букв", icon: "character.book.closed")
                 StatTile(value: "\(s.srs.filter { ($0.key.hasPrefix("W:") || $0.key.hasPrefix("R:")) && $0.value.isLearned }.count)", label: "слов выучено", icon: "text.book.closed")
                 let avg = done.isEmpty ? 0 : done.reduce(0) { $0 + (s.lessons[$1.id]?.best ?? 0) } / done.count
@@ -50,7 +50,7 @@ struct ProfileView: View {
 
             SectionTitle(title: "Модули")
             VStack(spacing: 12) {
-                ForEach(Content.shared.curriculum.units) { u in
+                ForEach(Catalog.shared.curriculum.units) { u in
                     let n = u.lessons.filter { s.isDone($0.id) }.count
                     VStack(alignment: .leading, spacing: 6) {
                         HStack { Text(u.title).font(.subheadline); Spacer(); Text("\(n)/\(u.lessons.count)").font(.caption).foregroundStyle(Palette.ink2) }
@@ -63,7 +63,7 @@ struct ProfileView: View {
             SectionTitle(title: "Буквы")
             let ll = Set(s.learnedLetters.map(\.char))
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
-                ForEach(Content.shared.letters) { l in
+                ForEach(Catalog.shared.letters) { l in
                     NavigationLink(value: Route.letter(l.id)) {
                         ArabicText(text: l.char, size: 24, color: ll.contains(l.char) ? Palette.ink : Palette.ink2.opacity(0.4))
                             .frame(maxWidth: .infinity, minHeight: 44)
@@ -377,7 +377,7 @@ struct RemindersView: View {
 
 struct AboutView: View {
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         Screen(title: "О Dália", large: false) {
             VStack(spacing: 8) {
                 Image("Logo").resizable().scaledToFit().frame(width: 80, height: 80)

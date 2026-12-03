@@ -39,7 +39,7 @@ struct ExCtx {
 }
 
 enum Exercises {
-    private static var c: Content { .shared }
+    private static var c: Catalog { .shared }
 
     /// Правильный вариант + до 3 уникальных неверных, перемешано.
     static func opts(_ correct: Option, _ wrong: [Option], _ r: inout RNG) -> ([Option], Int) {
@@ -347,7 +347,7 @@ enum Exercises {
 // MARK: - Курсы: грамматика, таджвид, Коран
 
 enum Courses {
-    private static var c: Content { .shared }
+    private static var c: Catalog { .shared }
 
     static func grammarQuiz(_ l: GrLesson, _ r: inout RNG) -> [Exercise] {
         l.quiz.indices.compactMap { grammarQ(l, $0, &r) }

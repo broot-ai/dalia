@@ -22,7 +22,7 @@ struct LessonView: View {
     @State private var started = Date()
     @State private var built = false
 
-    private var lesson: Lesson? { Content.shared.lessonById[id] }
+    private var lesson: Lesson? { Catalog.shared.lessonById[id] }
     private var steps: [Step] { steps0 + extra }
 
     var body: some View {
@@ -50,7 +50,7 @@ struct LessonView: View {
     }
 
     static func buildSteps(_ l: Lesson, tts: Bool) -> [Step] {
-        let c = Content.shared
+        let c = Catalog.shared
         var steps: [Step] = []
         var r = RNG()
         // Короткое повторение прошлого: 2 элемента с ошибками или «пора повторить»
@@ -62,16 +62,16 @@ struct LessonView: View {
             for k in pool { if let e = Exercises.forKey(k, &r) { warm.append(e) }; if warm.count == 2 { break } }
             if !warm.isEmpty {
                 steps.append(.card(Card(title: "Сначала — короткое повторение", text: "Два вопроса по прошлым урокам, чтобы освежить память.", ar: nil)))
-                steps += warm.map { .ex($0, retry: false) }
+                steps += warm.map { Step.ex($0, retry: false) }
             }
         }
-        steps += (l.cards ?? []).map { .card($0) }
+        steps += (l.cards ?? []).map { Step.card($0) }
         for ch in l.letters ?? [] {
             if let L = c.letterByChar[ch] { steps.append(.letter(L)) } else if ch == "ء" { steps.append(.hamza) }
         }
-        steps += (l.vowels ?? []).map { .mark($0) }
+        steps += (l.vowels ?? []).map { Step.mark($0) }
         if l.kind == "long" { steps.append(.long) }
-        steps += (l.rules ?? []).map { .rule($0) }
+        steps += (l.rules ?? []).map { Step.rule($0) }
         if l.kind == "makharij" { steps.append(.zones) }
         if !(l.reading ?? []).isEmpty { steps.append(.reading) }
 
@@ -86,7 +86,7 @@ struct LessonView: View {
         } else {
             exs = Exercises.forLesson(l, n: l.kind == "makharij" ? 8 : 10, tts: tts, rng: r)
         }
-        steps += exs.map { .ex($0, retry: false) }
+        steps += exs.map { Step.ex($0, retry: false) }
         return steps
     }
 
@@ -129,7 +129,7 @@ struct LessonView: View {
                         dismiss()
                     }
                     HStack(spacing: 4) {
-                        Text(Content.shared.unitOfLesson[l.id]?.title ?? "").foregroundStyle(Palette.accent)
+                        Text(Catalog.shared.unitOfLesson[l.id]?.title ?? "").foregroundStyle(Palette.accent)
                         Text("·").foregroundStyle(Palette.ink2)
                         RichText(l.title).foregroundStyle(Palette.ink2)
                     }
@@ -166,7 +166,7 @@ struct LessonView: View {
 
     @ViewBuilder private func summary(_ l: Lesson) -> some View {
         let score = total > 0 ? Int((Double(right) / Double(total) * 100).rounded()) : 100
-        let nxt = Content.shared.nextLesson(after: l.id)
+        let nxt = Catalog.shared.nextLesson(after: l.id)
         ScrollView {
             VStack(spacing: 18) {
                 Image(systemName: score >= 90 ? "star.circle.fill" : score >= 70 ? "sparkles" : "leaf.circle.fill")
@@ -209,7 +209,7 @@ struct StepCard: View {
     @State private var zone = "throat"
 
     var body: some View {
-        let c = Content.shared
+        let c = Catalog.shared
         switch step {
         case .card(let card):
             VStack(alignment: .leading, spacing: 12) {
@@ -381,7 +381,7 @@ struct LetterIntroCard: View {
 
 struct HamzaCard: View {
     var body: some View {
-        let h = Content.shared.alphabet.hamza
+        let h = Catalog.shared.alphabet.hamza
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Text(h.nameRu).font(.title2.weight(.bold))

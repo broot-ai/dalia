@@ -66,7 +66,7 @@ enum SettingsBridge {
             if let v = changed["dailyGoal"] as? NSNumber { s.dailyGoal = v.intValue }
             if let v = changed["speechRate"] as? NSNumber { s.rate = v.doubleValue }
             if let v = changed["arScale"] as? NSNumber { s.arScale = v.doubleValue }
-            if let v = changed["reciter"] as? String, Content.shared.reciters.contains(where: { $0.id == v }) { s.reciter = v }
+            if let v = changed["reciter"] as? String, Catalog.shared.reciters.contains(where: { $0.id == v }) { s.reciter = v }
             if let v = changed["quranRate"] as? NSNumber { s.quranRate = v.doubleValue }
             if let v = changed["showTranslation"] as? Bool { s.showTranslation = v }
             if let v = changed["theme"] as? String { s.theme = v }
@@ -116,7 +116,7 @@ enum Reminders {
     }
 
     private static func dailyText(_ s: AppState) -> String {
-        if let p = s.openLessonPos, let l = Content.shared.lessonById[p.id] { return "Продолжим урок «\(Rich.plain(l.title))» с шага \(p.step + 1). Пять минут — и цель ближе." }
+        if let p = s.openLessonPos, let l = Catalog.shared.lessonById[p.id] { return "Продолжим урок «\(Rich.plain(l.title))» с шага \(p.step + 1). Пять минут — и цель ближе." }
         if s.dueCount > 0 { return "Пора повторить: \(s.dueCount) \(plural(s.dueCount, "элемент", "элемента", "элементов")). Это пара минут." }
         if let n = s.nextLesson { return "Следующий урок: «\(Rich.plain(n.title))», около \(n.minutes) мин." }
         return "Почитайте Коран с чтецом или повторите слова."
@@ -142,7 +142,7 @@ enum GoalActivity {
     /// Показать/обновить цель дня на острове (только пока приложение открыто — так требует iOS).
     static func sync(_ s: AppState) {
         guard Prefs.liveActivities, ActivityAuthorizationInfo().areActivitiesEnabled else { endAll(); return }
-        let target = s.openLessonPos.flatMap { Content.shared.lessonById[$0.id] } ?? s.nextLesson
+        let target = s.openLessonPos.flatMap { Catalog.shared.lessonById[$0.id] } ?? s.nextLesson
         let state = DailyGoalAttributes.ContentState(xp: s.todayXp, goal: s.settings.dailyGoal, streak: s.streak,
                                                      nextTitle: target.map { Rich.plain($0.title) } ?? "Повторение")
         let midnight = Calendar.current.startOfDay(for: Date()).addingTimeInterval(86_400)

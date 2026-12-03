@@ -3,7 +3,7 @@ import SwiftUI
 struct LearnView: View {
     var body: some View {
         let s = Store.shared.state
-        let c = Content.shared
+        let c = Catalog.shared
         let nl = s.nextLesson
         Screen(title: "Учёба") {
             PageIntro(ar: "رِحْلَة التَّعَلُّم", sub: "Шесть уровней: от первой буквы до чтения Корана. Всё открыто — рекомендуем идти по порядку.")
