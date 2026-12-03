@@ -263,7 +263,7 @@ enum Route: Hashable {
     case lesson(String)
     case practice, review(ReviewMode), flashcards, speak
     case dictionary, word(String)
-    case quran, sura(Int, ayah: Int? = nil, mode: ReaderMode? = nil), quranStage(String), shortSuras
+    case quran, sura(Int, ayah: Int? = nil, mode: ReaderMode? = nil), quranStage(String), shortSuras, juz(Int)
     case tajweed, tajweedLesson(String), grammar, grammarLesson(String)
     case progress, settings, account, iconPicker, about, reminders
 }

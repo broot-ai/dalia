@@ -28,7 +28,11 @@ final class Recitation: NSObject {
     private(set) var error: String?
     private(set) var rate: Double = 1
 
-    struct Options { var from = 1; var to: Int? = nil; var single = false; var repeatAyah = 1; var rangeRepeat = 1; var rate = 1.0; var autoNext = false }
+    struct Options { var from = 1; var to: Int? = nil; var single = false; var repeatAyah = 1; var rangeRepeat = 1; var rate = 1.0; var autoNext = false
+        /// Остановиться на этом аяте (для джуза: сура, аят).
+        var stopAt: (s: Int, a: Int)? = nil }
+    /// Какой джуз звучит (для подписи).
+    private(set) var juz: Int?
 
     @ObservationIgnored private let player = AVQueuePlayer()
     @ObservationIgnored private var items: [(url: URL, ayah: Int?)] = []
@@ -74,6 +78,12 @@ final class Recitation: NSObject {
 
     // MARK: Управление
 
+    /// Слушать джуз целиком: от первого до последнего аята, суры подряд.
+    func playJuz(_ j: Juz, reciter id: String, rate: Double, repeatAyah: Int = 1) {
+        play(reciter: id, sura: j.start.s, .init(from: j.start.a, to: nil, single: false, repeatAyah: repeatAyah, rangeRepeat: 1, rate: rate, autoNext: true, stopAt: (j.end.s, j.end.a)))
+        juz = j.n
+    }
+
     func play(reciter id: String, sura s: Int, _ o: Options) {
         let r = Catalog.shared.reciter(id)
         let total = Catalog.shared.ayahCount(s)
@@ -81,8 +91,10 @@ final class Recitation: NSObject {
         Speech.shared.stop()
         AudioSessionManager.activate()
         opts = o
+        if o.stopAt == nil { juz = nil }
         let f = max(1, min(o.from, total))
-        let t = o.single ? f : max(f, min(o.to ?? total, total))
+        var t = o.single ? f : max(f, min(o.to ?? total, total))
+        if let stop = o.stopAt, stop.s == s { t = min(t, stop.a) }
         if r.byAyah {
             items = []
             if f == 1 && Self.needsBasmala(s) && !o.single { items.append((Self.ayahURL(r, 1, 1), 0)) }
@@ -169,7 +181,7 @@ final class Recitation: NSObject {
             return
         }
         // Диапазон закончился
-        if opts.autoNext && !opts.single, let s = sura, s < 114, let r = reciterId {
+        if opts.autoNext && !opts.single, let s = sura, s < 114, let r = reciterId, (opts.stopAt.map { s < $0.s } ?? true) {
             var o = opts; o.from = 1; o.to = nil
             play(reciter: r, sura: s + 1, o)
             return
@@ -212,7 +224,7 @@ final class Recitation: NSObject {
         player.pause()
         player.removeAllItems()
         current = nil; queued = nil; next = nil
-        status = .idle; ayah = nil; sura = nil; reciterId = nil; error = nil
+        status = .idle; ayah = nil; sura = nil; reciterId = nil; error = nil; juz = nil
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
         endActivity()
     }

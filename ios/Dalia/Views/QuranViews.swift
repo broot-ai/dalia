@@ -107,29 +107,45 @@ struct SuraRow: View {
 
 struct AllSurasList: View {
     @State private var q = ""
-    @State private var juz30 = false
+    @State private var juz: Int? = nil
     var body: some View {
         let c = Catalog.shared
+        let j = juz.map { Juz.all[$0 - 1] }
         let list = c.quran.list.filter { m in
-            (!juz30 || m.number >= 78) &&
+            (j == nil || (j!.start.s...j!.end.s).contains(m.number)) &&
             (q.isEmpty || String(m.number) == q.trimmingCharacters(in: .whitespaces) || m.latin.lowercased().contains(q.lowercased())
              || m.arabic.contains(q) || c.suraTitle(m.number).lowercased().contains(q.lowercased()))
         }
         VStack(alignment: .leading, spacing: 10) {
             Text("Все 114 сур, 6236 аятов — текст Tanzil (Усмани) и перевод смыслов Саблукова. У \(c.quran.suras.count) сур пути к Корану есть учебная транслитерация.")
                 .font(.footnote).foregroundStyle(Palette.ink2)
-            HStack(spacing: 8) {
-                HStack {
-                    Image(systemName: "magnifyingglass").foregroundStyle(Palette.ink2)
-                    TextField("Номер или название суры", text: $q).textInputAutocapitalization(.never)
-                }
-                .padding(.horizontal, 14).frame(height: 44)
-                .glassCapsule()
-                Button { withAnimation { juz30.toggle() } } label: {
-                    Text("30-й джуз").font(.subheadline.weight(.semibold)).foregroundStyle(juz30 ? .white : Palette.accent)
-                        .padding(.horizontal, 14).frame(height: 44)
-                        .background { if juz30 { Capsule().fill(Palette.green) } }
-                        .glassCapsule(tint: juz30 ? Palette.green : nil, interactive: true)
+            HStack {
+                Image(systemName: "magnifyingglass").foregroundStyle(Palette.ink2)
+                TextField("Номер или название суры", text: $q).textInputAutocapitalization(.never)
+                if !q.isEmpty { Button { q = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.ink2) }.accessibilityLabel("Очистить") }
+            }
+            .padding(.horizontal, 14).frame(height: 44)
+            .glassCapsule()
+
+            HStack {
+                Text("Джузы").font(.headline)
+                Spacer()
+                if juz != nil { Button("Все суры") { withAnimation { juz = nil } }.font(.subheadline.weight(.semibold)) }
+            }
+            JuzPicker(selected: $juz)
+            if let j {
+                NavigationLink(value: Route.juz(j.n)) {
+                    HStack(spacing: 12) {
+                        JuzBadge(n: j.n, on: true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Джуз \(j.n) целиком").font(.headline).foregroundStyle(Palette.ink)
+                            Text("\(c.suraTitle(j.start.s)) \(j.start.s):\(j.start.a) — \(c.suraTitle(j.end.s)) \(j.end.s):\(j.end.a) · \(j.ayahCount) аятов")
+                                .font(.caption).foregroundStyle(Palette.ink2)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(Palette.ink2.opacity(0.6))
+                    }
+                    .glassCard(20, interactive: true, padding: 12)
                 }
                 .buttonStyle(.plain)
             }
@@ -140,7 +156,123 @@ struct AllSurasList: View {
                 }
             }
             .glassCard(20, padding: 0)
+            if list.isEmpty { Notice(text: "Ничего не нашлось.") }
         }
+    }
+}
+
+/// Номер джуза в ромбе.
+struct JuzBadge: View {
+    let n: Int
+    var on = false
+    var body: some View {
+        Text("\(n)").font(.subheadline.weight(.bold).monospacedDigit())
+            .foregroundStyle(on ? .white : Palette.accent)
+            .frame(width: 40, height: 40)
+            .background(RoundedRectangle(cornerRadius: 11).fill(on ? Palette.green : Palette.mintSoft).rotationEffect(.degrees(45)).scaleEffect(0.78))
+    }
+}
+
+/// Лента из 30 джузов: нажатие фильтрует суры.
+struct JuzPicker: View {
+    @Binding var selected: Int?
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(1...30, id: \.self) { n in
+                        Button {
+                            Haptic.tap()
+                            withAnimation(.snappy) { selected = selected == n ? nil : n }
+                        } label: {
+                            Text("\(n)").font(.subheadline.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(selected == n ? .white : Palette.ink)
+                                .frame(width: 44, height: 44)
+                                .background { if selected == n { Circle().fill(Palette.green) } }
+                                .glassCapsule(tint: selected == n ? Palette.green : nil, interactive: true)
+                        }
+                        .buttonStyle(.plain)
+                        .id(n)
+                        .accessibilityLabel("Джуз \(n)")
+                        .accessibilityAddTraits(selected == n ? [.isButton, .isSelected] : .isButton)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            .scrollIndicators(.hidden)
+            .onAppear { if let s = selected { proxy.scrollTo(s, anchor: .center) } }
+        }
+    }
+}
+
+/// Джуз: состав, слушать целиком, читать по сурам.
+struct JuzView: View {
+    let n: Int
+    var body: some View {
+        let c = Catalog.shared
+        let j = Juz.all[max(0, min(29, n - 1))]
+        let rec = Recitation.shared
+        let st = Store.shared.state.settings
+        let playingThis = rec.juz == j.n && rec.status != .idle
+        Screen(title: "Джуз \(j.n)", large: false) {
+            VStack(spacing: 6) {
+                Text("الْجُزْءُ \(arabicDigits(j.n))").font(Fonts.quran(30)).foregroundStyle(Palette.ink)
+                Text("\(j.ayahCount) аятов · \(j.segments.count) \(plural(j.segments.count, "сура", "суры", "сур"))").font(.footnote).foregroundStyle(Palette.ink2)
+            }
+            .frame(maxWidth: .infinity)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 10) {
+                    Button {
+                        Haptic.tap()
+                        if playingThis { rec.toggle() } else { rec.playJuz(j, reciter: st.reciter, rate: st.quranRate, repeatAyah: st.ayahRepeat) }
+                    } label: {
+                        HStack(spacing: 8) {
+                            if playingThis && rec.status == .loading { ProgressView().tint(.white) }
+                            else { Image(systemName: playingThis && rec.status == .playing ? "pause.fill" : "play.fill") }
+                            Text(playingThis ? (rec.status == .playing ? "Пауза" : "Продолжить") : "Слушать джуз")
+                        }
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .accessibilityIdentifier("play-juz")
+                    if playingThis { GlassIconButton(icon: "stop.fill", size: 48) { rec.stop() }.accessibilityLabel("Остановить") }
+                }
+                if playingThis, let s = rec.sura {
+                    Label("\(c.suraTitle(s)) · \(rec.ayahLabel)", systemImage: "waveform").font(.footnote).foregroundStyle(Palette.accent)
+                }
+                Text("Чтец: \(c.reciter(st.reciter).ru). Суры звучат подряд до конца джуза.").font(.caption).foregroundStyle(Palette.ink2)
+            }
+            .glassCard(24)
+
+            SectionTitle(title: "Состав")
+            VStack(spacing: 0) {
+                ForEach(Array(j.segments.enumerated()), id: \.offset) { i, seg in
+                    if i > 0 { ListRowDivider() }
+                    NavRow(route: .sura(seg.s, ayah: seg.from > 1 ? seg.from : nil)) {
+                        Text("\(seg.s)").font(.subheadline.weight(.bold).monospacedDigit()).foregroundStyle(Palette.accent).frame(width: 34)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(c.suraTitle(seg.s)).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink)
+                            let full = seg.from == 1 && seg.to == c.ayahCount(seg.s)
+                            Text(full ? "вся сура · \(seg.to) \(plural(seg.to, "аят", "аята", "аятов"))" : "аяты \(seg.from)–\(seg.to)")
+                                .font(.caption).foregroundStyle(Palette.ink2)
+                        }
+                        Spacer(minLength: 6)
+                        Text((c.suraMeta(seg.s)?.arabic ?? "").replacingOccurrences(of: "سُورَةُ ", with: "")).font(Fonts.quran(18)).foregroundStyle(Palette.ink)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 10)
+                }
+            }
+            .glassCard(20, padding: 0)
+
+            HStack {
+                if n > 1 { NavigationLink(value: Route.juz(n - 1)) { Label("Джуз \(n - 1)", systemImage: "chevron.left") }.buttonStyle(SecondaryButtonStyle(full: false)) }
+                Spacer()
+                if n < 30 { NavigationLink(value: Route.juz(n + 1)) { Text("Джуз \(n + 1) ›") }.buttonStyle(SecondaryButtonStyle(full: false)) }
+            }
+        }
+    }
+    private func arabicDigits(_ n: Int) -> String {
+        String(String(n).map { Character(UnicodeScalar(0x0660 + Int(String($0))!)!) })
     }
 }
 
@@ -290,7 +422,7 @@ struct SuraReaderView: View {
                         // Шапка
                         VStack(spacing: 6) {
                             Text(meta.arabic).font(Fonts.quran(30)).foregroundStyle(Palette.ink)
-                            Text("Сура \(n) · \(meta.ayahs) \(plural(meta.ayahs, "аят", "аята", "аятов")) · \(meta.meccan ? "мекканская" : "мединская")")
+                            Text("Сура \(n) · \(meta.ayahs) \(plural(meta.ayahs, "аят", "аята", "аятов")) · \(meta.meccan ? "мекканская" : "мединская") · джуз \(Self.juzLabel(n))")
                                 .font(.footnote).foregroundStyle(Palette.ink2)
                         }
                         .frame(maxWidth: .infinity)
@@ -383,6 +515,11 @@ struct SuraReaderView: View {
         }
     }
 
+    static func juzLabel(_ s: Int) -> String {
+        let a = Juz.of(s, 1), b = Juz.of(s, Catalog.shared.ayahCount(s))
+        return a == b ? "\(a)" : "\(a)–\(b)"
+    }
+
     private func hint(_ s: String) -> String { Store.shared.state.settings.translit == "ru" ? Arabic.latToRu(s) : s }
 
     private func toggle(_ t: String, _ b: Binding<Bool>) -> some View {
@@ -416,6 +553,7 @@ struct AyahRow: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 AyahNumber(n: num, active: sounding)
+                if let jz = Juz.startsAt(sura, num) { Chip(text: "Джуз \(jz)", icon: "bookmark", tone: .gold) }
                 Spacer()
                 Button { Haptic.tap(); Store.shared.toggleBookmark(ref) } label: {
                     Image(systemName: bm ? "star.fill" : "star").foregroundStyle(bm ? Palette.gold : Palette.ink2)

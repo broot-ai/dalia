@@ -100,7 +100,7 @@ final class Router {
     func tab(for r: Route) -> AppTab {
         switch r {
         case .practice, .review, .flashcards, .speak: return .practice
-        case .quran, .sura, .quranStage, .shortSuras: return .quran
+        case .quran, .sura, .quranStage, .shortSuras, .juz: return .quran
         case .progress, .settings, .account, .iconPicker, .about, .reminders: return .profile
         default: return tab == .home ? .home : .learn
         }

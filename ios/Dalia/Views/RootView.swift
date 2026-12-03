@@ -61,6 +61,7 @@ struct RouteView: View {
         case let .sura(n, a, m): SuraReaderView(n: n, focusAyah: a, mode: m).id("\(n)-\(a ?? 0)-\(m?.rawValue ?? "")")
         case .quranStage(let id): QuranStageView(id: id)
         case .shortSuras: ShortSurasView()
+        case .juz(let n): JuzView(n: n)
         case .tajweed: TajweedIndexView()
         case .tajweedLesson(let id): TajweedLessonView(id: id).id(id)
         case .grammar: GrammarIndexView()

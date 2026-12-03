@@ -139,4 +139,105 @@ final class DaliaUITests: XCTestCase {
         XCTAssertEqual(b.frame.midX, screenMid, accuracy: 3, "кнопка Telegram по центру")
         shot("account")
     }
+
+    // MARK: - Кнопки по всем разделам
+
+    private func tapAny(_ app: XCUIApplication, _ label: String, _ swipes: Int = 6) -> Bool {
+        let el = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+        var n = 0
+        while !(el.exists && el.isHittable) && n < swipes { app.swipeUp(); n += 1 }
+        guard el.exists else { return false }
+        el.tap(); return true
+    }
+    private func back(_ app: XCUIApplication) {
+        let b = app.navigationBars.buttons.element(boundBy: 0)
+        if b.waitForExistence(timeout: 3) { b.tap() }
+        sleep(1)
+    }
+    private func expectNav(_ app: XCUIApplication, _ title: String, _ what: String) {
+        XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 6), what)
+    }
+
+    func testButtonsHome() {
+        let app = launch("home")
+        XCTAssertTrue(tapAny(app, "Продолжить"), "кнопка «Продолжить»")
+        XCTAssertTrue(app.buttons["xmark"].waitForExistence(timeout: 6) || app.buttons["Закрыть"].exists || app.otherElements["option-0"].exists || app.buttons["Дальше"].exists, "открылся урок")
+        shot("btn-home-lesson")
+        let close = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Закрыть' OR label == 'xmark' OR label == 'Close'")).firstMatch
+        if close.exists { close.tap() } else { back(app) }
+        sleep(1)
+        XCTAssertTrue(tapAny(app, "Слово дня"), "карточка «Слово дня»")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'избранное' OR label CONTAINS 'избранном'")).firstMatch.waitForExistence(timeout: 6), "открылась страница слова")
+        shot("btn-word")
+        back(app)
+        XCTAssertTrue(tapAny(app, "Все уроки"), "ссылка «Все уроки»")
+        expectNav(app, "Учёба", "«Все уроки» открывает «Учёбу»")
+    }
+
+    func testButtonsLearn() {
+        let app = launch("learn")
+        for (tile, title) in [("28 букв", "Алфавит"), ("огласовки и артикль", "Правила чтения"), ("где рождается звук", "Махрадж"), ("уроков · примеры из аятов", "Таджвид")] {
+            XCTAssertTrue(tapAny(app, tile), "плитка «\(title)»")
+            expectNav(app, title, "открылся «\(title)»")
+            back(app)
+            app.swipeDown(); app.swipeDown(); app.swipeDown()
+        }
+        XCTAssertTrue(tapAny(app, "Грамматика"), "уровень «Грамматика»")
+        expectNav(app, "Грамматика", "уровень 5 открывает грамматику")
+        shot("btn-grammar")
+    }
+
+    func testButtonsMakhraj() {
+        let app = launch("makharij")
+        XCTAssertTrue(tapAny(app, "Анфас"), "переключатель «Анфас»")
+        XCTAssertTrue(tapAny(app, "Язык"), "подпись «Язык» на схеме")
+        XCTAssertTrue(app.staticTexts["Язык"].waitForExistence(timeout: 4), "карточка зоны «Язык»")
+        XCTAssertTrue(tapAny(app, "Подробнее"), "«Подробнее»")
+        XCTAssertTrue(app.buttons["Готово"].waitForExistence(timeout: 5), "открылось «Подробнее»")
+        shot("btn-makhraj-more")
+        app.buttons["Готово"].tap()
+        XCTAssertTrue(tapAny(app, "Карусель"), "вид «Карусель»")
+        expectNav(app, "Карусель (слайдер)", "открылась карусель")
+        shot("btn-makhraj-carousel")
+    }
+
+    func testButtonsQuranJuz() {
+        let app = launch("quran")
+        let all = app.buttons["Все суры"]
+        XCTAssertTrue(all.waitForExistence(timeout: 8)); all.tap()
+        let j = app.buttons["Джуз 2"]
+        XCTAssertTrue(j.waitForExistence(timeout: 5), "лента джузов")
+        j.tap()
+        XCTAssertTrue(tapAny(app, "Джуз 2 целиком"), "переход к джузу")
+        expectNav(app, "Джуз 2", "открылся джуз 2")
+        let play = app.buttons["play-juz"]
+        XCTAssertTrue(play.waitForExistence(timeout: 5)); play.tap()
+        let pause = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Пауза'")).firstMatch
+        XCTAssertTrue(pause.waitForExistence(timeout: 25), "джуз заиграл с первого нажатия")
+        shot("btn-juz-playing")
+        app.buttons["Остановить"].firstMatch.tap()
+        XCTAssertTrue(tapAny(app, "Аль-Бакара"), "сура из состава джуза")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Джуз 2'")).firstMatch.waitForExistence(timeout: 8), "метка начала джуза в суре")
+        shot("btn-juz-sura")
+    }
+
+    func testButtonsPracticeProfile() {
+        let app = launch("practice")
+        XCTAssertTrue(tapAny(app, "Буквы"), "режим «Буквы»")
+        XCTAssertTrue(app.buttons["option-0"].waitForExistence(timeout: 6), "повторение открылось")
+        back(app)
+        XCTAssertTrue(tapAny(app, "Карточки"), "«Карточки»")
+        XCTAssertTrue(app.buttons["Показать ответ"].waitForExistence(timeout: 6), "карточки открылись")
+        app.buttons["Показать ответ"].tap()
+        XCTAssertTrue(app.buttons["Помню"].waitForExistence(timeout: 3), "оценка карточки")
+        app.buttons["Помню"].tap()
+        let p = launch("profile")
+        XCTAssertTrue(tapAny(p, "Настройки, напоминания"), "вход в настройки")
+        expectNav(p, "Настройки", "настройки открылись")
+        XCTAssertTrue(tapAny(p, "Оформление"), "«Оформление»")
+        expectNav(p, "Оформление", "оформление открылось")
+        XCTAssertTrue(tapAny(p, "Тема Песок", 2), "выбор темы")
+        shot("btn-theme-sand")
+        _ = tapAny(p, "Тема Изумруд", 2)
+    }
 }
