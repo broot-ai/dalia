@@ -60,3 +60,15 @@ describe('Позиция в уроке', () => {
     expect(getState().lessonPos).toBe(null);
   });
 });
+
+describe('Карточки уровней ведут на урок', () => {
+  it('Основы и Правила открывают первый непройденный урок', () => {
+    const s = blank();
+    const j = journey(s);
+    expect(j[0].to).toBe('/lesson/intro');
+    expect(j[1].to).toBe('/lesson/l-sukun');
+    s.lessons['intro'] = { done: true, best: 100, attempts: 1 };
+    expect(journey(s)[0].to).toBe('/lesson/l-bt');
+    expect(j.every((l) => l.to !== '/learn')).toBe(true);
+  });
+});

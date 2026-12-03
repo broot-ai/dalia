@@ -20,6 +20,11 @@ export interface JourneyLevel {
 }
 
 const lessonsOfUnits = (ids: string[]) => curriculum.units.filter((u) => ids.includes(u.id)).flatMap((u) => u.lessons.map((l) => l.id));
+/** Первый непройденный урок уровня — туда и ведёт карточка уровня. */
+const firstOpen = (s: State, ids: string[], fallback: string) => {
+  const id = ids.find((x) => !s.lessons[x]?.done);
+  return id ? '/lesson/' + id : fallback;
+};
 const count = (s: State, ids: string[]) => ids.filter((id) => s.lessons[id]?.done).length;
 const learnedKeys = (s: State, prefix: string) => Object.entries(s.srs).filter(([k, v]) => k.startsWith(prefix) && v.reps >= DONE_REPS).length;
 
@@ -35,9 +40,9 @@ export function journey(s: State): JourneyLevel[] {
   const tj = tajweed.lessons.map((l) => l.id);
   const readLearned = learnedKeys(s, 'R:') + learnedKeys(s, 'S:');
   return [
-    { n: 1, id: 'base', title: 'Основы', subtitle: 'Алфавит, звуки, формы и соединение букв', to: '/learn', done: count(s, LEVEL_DEFS.base), total: LEVEL_DEFS.base.length, unit: 'уроков' },
-    { n: 2, id: 'rules', title: 'Правила чтения', subtitle: 'Сукун, долгота, шадда, танвин, артикль, хамза', to: '/learn', done: count(s, LEVEL_DEFS.rules), total: LEVEL_DEFS.rules.length, unit: 'уроков' },
-    { n: 3, id: 'reading', title: 'Практика чтения', subtitle: 'Слоги и слова до автоматизма', to: '/practice',
+    { n: 1, id: 'base', title: 'Основы', subtitle: 'Алфавит, звуки, формы и соединение букв', to: firstOpen(s, LEVEL_DEFS.base, '/alphabet'), done: count(s, LEVEL_DEFS.base), total: LEVEL_DEFS.base.length, unit: 'уроков' },
+    { n: 2, id: 'rules', title: 'Правила чтения', subtitle: 'Сукун, долгота, шадда, танвин, артикль, хамза', to: firstOpen(s, LEVEL_DEFS.rules, '/rules'), done: count(s, LEVEL_DEFS.rules), total: LEVEL_DEFS.rules.length, unit: 'уроков' },
+    { n: 3, id: 'reading', title: 'Практика чтения', subtitle: 'Слоги и слова до автоматизма', to: s.lessons['l-words1']?.done ? '/practice' : '/lesson/l-words1',
       done: Math.min(READING_TARGET, readLearned + (s.lessons['l-words1']?.done ? 5 : 0)), total: READING_TARGET, unit: 'слогов и слов' },
     { n: 4, id: 'vocab', title: 'Словарный запас', subtitle: 'Выражения, семья, числа, еда, глаголы…', to: '/dictionary', done: learnedKeys(s, 'W:'), total: words.length, unit: 'слов' },
     { n: 5, id: 'grammar', title: 'Грамматика', subtitle: 'Род, число, определённость, предложение, глагол', to: '/grammar', done: count(s, gr), total: gr.length, unit: 'уроков' },
