@@ -116,36 +116,140 @@ struct MakharijIllustration: View {
     }
 }
 
+/// Подписи на картинках из макета (доли ширины и высоты картинки) → зона махраджа.
+struct MakhrajHotspot { let zone: String; let x: CGFloat; let y: CGFloat; let w: CGFloat }
+
+enum MakhrajPhoto: Int, CaseIterable {
+    case side, front
+    var title: String { self == .side ? "Профиль" : "Анфас" }
+    var asset: String { self == .side ? "MakhrajSide" : "MakhrajFront" }
+    var ratio: CGFloat { self == .side ? 500 / 430 : 476 / 446 }
+    var spots: [MakhrajHotspot] {
+        switch self {
+        case .side: return [
+            .init(zone: "jawf", x: 0.484, y: 0.150, w: 0.17), .init(zone: "nasal", x: 0.852, y: 0.215, w: 0.15),
+            .init(zone: "lips", x: 0.098, y: 0.488, w: 0.17), .init(zone: "tongue", x: 0.430, y: 0.592, w: 0.18),
+            .init(zone: "throat", x: 0.853, y: 0.662, w: 0.18),
+        ]
+        case .front: return [
+            .init(zone: "nasal", x: 0.503, y: 0.170, w: 0.18), .init(zone: "tongue", x: 0.500, y: 0.480, w: 0.20),
+            .init(zone: "lips", x: 0.105, y: 0.505, w: 0.10), .init(zone: "throat", x: 0.868, y: 0.610, w: 0.12),
+        ]
+        }
+    }
+}
+
+/// Картинка из макета с нажимаемыми подписями: выбранная зона обводится и «дышит».
+struct MakhrajPhotoView: View {
+    let photo: MakhrajPhoto
+    @Binding var active: String
+    @State private var pulse = false
+    var body: some View {
+        Image(photo.asset).resizable().aspectRatio(photo.ratio, contentMode: .fit)
+            .overlay {
+                GeometryReader { g in
+                    ForEach(photo.spots, id: \.zone) { sp in
+                        let on = active == sp.zone
+                        let w = max(56, sp.w * g.size.width)
+                        Button { Haptic.tap(); withAnimation(.spring(response: 0.35)) { active = sp.zone } } label: {
+                            Capsule()
+                                .strokeBorder(on ? Color.white : .clear, lineWidth: 2.5)
+                                .background(Capsule().fill(on ? MakhrajZoneStyle.of(sp.zone).color.opacity(0.18) : .clear))
+                                .shadow(color: on ? MakhrajZoneStyle.of(sp.zone).color : .clear, radius: pulse ? 12 : 4)
+                                .frame(width: w + 8, height: 44)
+                                .contentShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .position(x: sp.x * g.size.width, y: sp.y * g.size.height)
+                        .accessibilityLabel(Catalog.shared.makharij.zones.first { $0.id == sp.zone }?.nameRu ?? sp.zone)
+                        .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+                    }
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.6), lineWidth: 1))
+            .shadow(color: Palette.green.opacity(0.12), radius: 16, y: 8)
+            .onAppear { withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) { pulse = true } }
+    }
+}
+
+/// Карточка выбранной зоны с «Подробнее».
+struct MakhrajZoneCard: View {
+    let zoneId: String
+    var onMore: () -> Void
+    var body: some View {
+        if let z = Catalog.shared.makharij.zones.first(where: { $0.id == zoneId }) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(z.nameRu).font(.title2.weight(.bold)).foregroundStyle(Palette.ink)
+                    Spacer()
+                    Text(z.nameAr).font(Fonts.ar(24)).foregroundStyle(Palette.accent)
+                }
+                RichText(z.explain).font(.body).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
+                Button(action: onMore) {
+                    HStack(spacing: 4) { Text("Подробнее"); Image(systemName: "arrow.right") }
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.accent)
+                }
+                .buttonStyle(.plain)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassCard(24, padding: 18)
+            .id(z.id)
+            .transition(.opacity)
+        }
+    }
+}
+
+struct MakhrajKind {
+    let n: Int, title: String, sub: String
+    static let all: [MakhrajKind] = [
+        .init(n: 1, title: "Классический", sub: "Горло, язык, губы и другие основные точки."),
+        .init(n: 2, title: "Вертикальный список", sub: "Глубокая часть, середина и ближняя часть."),
+        .init(n: 3, title: "Минималистичный", sub: "Упрощённый вариант для быстрого изучения."),
+        .init(n: 4, title: "Расширенный", sub: "Подробная схема с дополнительными точками."),
+        .init(n: 5, title: "Карусель (слайдер)", sub: "Интерактивный вид с переключением зон."),
+    ]
+}
+
 struct MakharijView: View {
     @State private var zone = "throat"
+    @AppStorage("makhrajPhoto") private var photoRaw = "side"
     @State private var showDetail = false
+    private var photo: Binding<MakhrajPhoto> {
+        Binding(get: { photoRaw == "front" ? .front : .side }, set: { photoRaw = $0 == .front ? "front" : "side" })
+    }
 
     var body: some View {
         let c = Catalog.shared
         Screen(title: "Махрадж") {
-            PageIntro(ar: "مَخَارِج الْحُرُوف", sub: "Места выхода звуков — точки, где образуется каждая буква. Нажмите на подпись или на зону.")
-            MakharijIllustration(active: $zone)
-                .shadow(color: Palette.green.opacity(0.10), radius: 16, y: 8)
-            if let z = c.makharij.zones.first(where: { $0.id == zone }) {
-                let st = MakhrajZoneStyle.of(z.id)
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Circle().fill(st.color).frame(width: 12, height: 12)
-                        Text(z.nameRu).font(.title2.weight(.bold)).foregroundStyle(Palette.ink)
-                        Spacer()
-                        Text(z.nameAr).font(Fonts.ar(24)).foregroundStyle(Palette.accent)
-                    }
-                    RichText(z.explain).font(.body).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
-                    Button { showDetail = true } label: {
-                        HStack(spacing: 4) { Text("Подробнее"); Image(systemName: "arrow.right") }
-                            .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.accent)
+            PageIntro(ar: "مَخَارِج الْحُرُوف", sub: "Места выхода звуков, или точки на области схождения звуков на букву.")
+            Picker("Вид схемы", selection: photo) {
+                ForEach(MakhrajPhoto.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            MakhrajPhotoView(photo: photo.wrappedValue, active: $zone).id(photoRaw)
+            Text("Нажмите на подпись на схеме").font(.caption).foregroundStyle(Palette.ink2).frame(maxWidth: .infinity)
+            MakhrajZoneCard(zoneId: zone) { showDetail = true }
+
+            SectionTitle(title: "Виды махраджа")
+            VStack(spacing: 12) {
+                ForEach(MakhrajKind.all, id: \.n) { k in
+                    NavigationLink(value: Route.makhrajView(k.n)) {
+                        HStack(spacing: 14) {
+                            Image("MakhrajThumb\(k.n)").resizable().scaledToFill()
+                                .frame(width: 92, height: 96).clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Вид \(k.n). \(k.title)").font(.headline).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+                                Text(k.sub).font(.subheadline).foregroundStyle(Palette.ink2).multilineTextAlignment(.leading)
+                            }
+                            Spacer(minLength: 4)
+                            Image(systemName: "chevron.right").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink)
+                                .frame(width: 40, height: 40).glassCapsule(interactive: true)
+                        }
+                        .glassCard(24, interactive: true, padding: 10)
                     }
                     .buttonStyle(.plain)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .glassCard(24, padding: 18)
-                .id(z.id)
-                .transition(.opacity)
             }
 
             VStack(alignment: .leading, spacing: 8) {
@@ -159,6 +263,144 @@ struct MakharijView: View {
         .sheet(isPresented: $showDetail) {
             MakhrajDetailSheet(zoneId: zone).presentationDetents([.medium, .large])
         }
+    }
+}
+
+// MARK: - Пять видов
+
+struct MakhrajVariantView: View {
+    let kind: Int
+    @State private var zone = "throat"
+    @State private var open: Set<String> = ["throat"]
+    @State private var page = "throat"
+    @State private var showDetail = false
+    private let order = ["jawf", "throat", "tongue", "lips", "nasal"]
+
+    var body: some View {
+        let c = Catalog.shared
+        let k = MakhrajKind.all.first { $0.n == kind } ?? MakhrajKind.all[0]
+        let zones = order.compactMap { id in c.makharij.zones.first { $0.id == id } }
+        Screen(title: k.title, large: false) {
+            Text(k.sub).font(.subheadline).foregroundStyle(Palette.ink2)
+            switch kind {
+            case 1:
+                MakharijIllustration(active: $zone)
+                MakhrajZoneCard(zoneId: zone) { showDetail = true }
+            case 2:
+                VStack(spacing: 0) {
+                    ForEach(Array(zones.enumerated()), id: \.element.id) { i, z in
+                        if i > 0 { ListRowDivider() }
+                        DisclosureGroup(isExpanded: Binding(get: { open.contains(z.id) }, set: { v in withAnimation { if v { open.insert(z.id) } else { open.remove(z.id) } } })) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                RichText(z.explain).font(.footnote).foregroundStyle(Palette.ink2)
+                                ForEach(Array((z.sub ?? [Zone.Sub(ru: "Буквы", letters: z.letters)]).enumerated()), id: \.offset) { _, g in
+                                    HStack(alignment: .center) {
+                                        Text(g.ru).font(.caption.weight(.semibold)).foregroundStyle(Palette.ink2)
+                                        Spacer()
+                                        letterRow(g.letters, size: 26)
+                                    }
+                                }
+                            }
+                            .padding(.top, 8)
+                        } label: {
+                            zoneLabel(z)
+                        }
+                        .tint(Palette.accent)
+                        .padding(.horizontal, 14).padding(.vertical, 12)
+                    }
+                }
+                .glassCard(22, padding: 0)
+            case 3:
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    ForEach(zones) { z in
+                        VStack(alignment: .leading, spacing: 8) {
+                            zoneLabel(z)
+                            ArabicText(text: z.letters.joined(separator: " "), size: 24, align: .trailing)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
+                        .glassCard(20, padding: 14)
+                    }
+                }
+            case 4:
+                MakharijIllustration(active: $zone)
+                ForEach(zones) { z in
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack { zoneLabel(z); Spacer(); Text(z.nameAr).font(Fonts.ar(20)).foregroundStyle(Palette.accent) }
+                        RichText(z.explain).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                        ForEach(Array((z.sub ?? [Zone.Sub(ru: "Буквы", letters: z.letters)]).enumerated()), id: \.offset) { _, g in
+                            Text(g.ru).font(.caption.weight(.semibold)).foregroundStyle(Palette.ink2)
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                                ForEach(g.letters, id: \.self) { ch in
+                                    VStack(spacing: 4) {
+                                        ArabicText(text: ch, size: 28)
+                                        SpeakButton(text: c.letterByChar[ch].map { "\($0.nameAr)، \(ch)\u{064E}" } ?? ch, size: 30)
+                                    }
+                                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+                                    .background(RoundedRectangle(cornerRadius: 14).fill(MakhrajZoneStyle.of(z.id).color.opacity(0.18)))
+                                }
+                            }
+                            .environment(\.layoutDirection, .rightToLeft)
+                        }
+                    }
+                    .glassCard(22, tint: zone == z.id ? MakhrajZoneStyle.of(z.id).color.opacity(0.25) : nil)
+                    .onTapGesture { withAnimation { zone = z.id } }
+                }
+            default:
+                TabView(selection: $page) {
+                    ForEach(zones) { z in
+                        VStack(alignment: .leading, spacing: 12) {
+                            MakharijIllustration(active: .constant(z.id)).allowsHitTesting(false)
+                            HStack { zoneLabel(z); Spacer(); Text(z.nameAr).font(Fonts.ar(22)).foregroundStyle(Palette.accent) }
+                            RichText(z.explain).font(.subheadline).lineLimit(4)
+                            letterRow(z.letters, size: 26).frame(maxWidth: .infinity, alignment: .trailing)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(14)
+                        .glassCard(26, padding: 0)
+                        .padding(.horizontal, 2)
+                        .tag(z.id)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .frame(height: 560)
+                HStack(spacing: 14) {
+                    GlassIconButton(icon: "chevron.left", size: 44) { step(-1) }
+                    Spacer()
+                    HStack(spacing: 8) {
+                        ForEach(order, id: \.self) { id in
+                            Circle().fill(id == page ? Palette.green : Palette.mint).frame(width: 8, height: 8)
+                        }
+                    }
+                    Spacer()
+                    GlassIconButton(icon: "chevron.right", size: 44) { step(1) }
+                }
+            }
+        }
+        .sheet(isPresented: $showDetail) { MakhrajDetailSheet(zoneId: zone).presentationDetents([.medium, .large]) }
+    }
+
+    private func step(_ d: Int) {
+        guard let i = order.firstIndex(of: page) else { return }
+        withAnimation { page = order[(i + d + order.count) % order.count] }
+    }
+    private func zoneLabel(_ z: Zone) -> some View {
+        HStack(spacing: 8) {
+            Circle().fill(MakhrajZoneStyle.of(z.id).color).frame(width: 12, height: 12)
+            Text(z.nameRu).font(.headline).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+        }
+    }
+    private func letterRow(_ letters: [String], size: CGFloat) -> some View {
+        HStack(spacing: 6) {
+            ForEach(letters, id: \.self) { ch in
+                if let l = Catalog.shared.letterByChar[ch] {
+                    NavigationLink(value: Route.letter(l.id)) { ArabicText(text: ch, size: size).frame(minWidth: 30) }.buttonStyle(.plain)
+                } else {
+                    ArabicText(text: ch, size: size).frame(minWidth: 30)
+                }
+            }
+        }
+        .environment(\.layoutDirection, .rightToLeft)
     }
 }
 

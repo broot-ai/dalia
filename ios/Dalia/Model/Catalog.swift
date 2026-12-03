@@ -258,7 +258,7 @@ final class Catalog {
 
 /// Экраны приложения (для навигации и ссылок).
 enum Route: Hashable {
-    case learn, alphabet, rules, makharij
+    case learn, alphabet, rules, makharij, makhrajView(Int)
     case letter(String), hamza
     case lesson(String)
     case practice, review(ReviewMode), flashcards, speak

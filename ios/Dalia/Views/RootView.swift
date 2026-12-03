@@ -47,6 +47,7 @@ struct RouteView: View {
         case .alphabet: AlphabetView()
         case .rules: RulesView()
         case .makharij: MakharijView()
+        case .makhrajView(let k): MakhrajVariantView(kind: k)
         case .letter(let id): LetterView(id: id)
         case .hamza: Screen(title: "Хамза") { HamzaCard() }
         case .lesson(let id): LessonView(id: id).id(id)
