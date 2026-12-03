@@ -140,6 +140,7 @@ struct ExerciseView: View {
                 .font(.subheadline).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
             Button("Дальше") { onNext() }.buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("next-button")
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier(ok ? "feedback-ok" : "feedback-wrong")
         .glassCard(22, tint: ok ? Palette.mint.opacity(0.35) : Palette.wrongSoft)
         .transition(.move(edge: .bottom).combined(with: .opacity))
