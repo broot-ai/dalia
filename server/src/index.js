@@ -241,7 +241,6 @@ async function auth(req, env) {
   return row.user_id;
 }
 
-export const _test = { botUpdate, webhookSecret, ensureWebhook };
 
 export default {
   async fetch(req, env) {

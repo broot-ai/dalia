@@ -121,47 +121,48 @@ struct LessonView: View {
     }
 
     @ViewBuilder private func content(_ l: Lesson) -> some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Color.clear.frame(height: 0).id("top")
-                    SessionTopBar(value: steps.isEmpty ? 0 : Double(i) / Double(steps.count), counter: "\(min(i + 1, max(1, steps.count)))/\(steps.count)") {
-                        dismiss()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 4) {
+                    Text(Catalog.shared.unitOfLesson[l.id]?.title ?? "").foregroundStyle(Palette.accent)
+                    Text("·").foregroundStyle(Palette.ink2)
+                    RichText(l.title).foregroundStyle(Palette.ink2)
+                }
+                .font(.footnote).lineLimit(1)
+                if resumed > 0 && i == resumed {
+                    HStack {
+                        Text("Продолжаем с шага \(resumed + 1).").font(.footnote)
+                        Spacer()
+                        Button("Начать сначала") { Store.shared.setLessonPos(l.id, step: 0, total: steps0.count); resumed = 0; i = 0 }
+                            .font(.footnote.weight(.semibold))
                     }
-                    HStack(spacing: 4) {
-                        Text(Catalog.shared.unitOfLesson[l.id]?.title ?? "").foregroundStyle(Palette.accent)
-                        Text("·").foregroundStyle(Palette.ink2)
-                        RichText(l.title).foregroundStyle(Palette.ink2)
-                    }
-                    .font(.footnote).lineLimit(1)
-                    if resumed > 0 && i == resumed {
-                        HStack {
-                            Text("Продолжаем с шага \(resumed + 1).").font(.footnote)
-                            Spacer()
-                            Button("Начать сначала") { Store.shared.setLessonPos(l.id, step: 0, total: steps0.count); resumed = 0; i = 0 }
-                                .font(.footnote.weight(.semibold))
-                        }
-                        .padding(12).background(RoundedRectangle(cornerRadius: 14).fill(Palette.mintSoft))
-                    }
-                    if i < steps.count {
-                        switch steps[i] {
-                        case let .ex(ex, retry):
-                            if retry { Chip(text: "Повтор ошибки", icon: "arrow.uturn.backward", tone: .gold) }
-                            ExerciseView(ex: ex, onAnswer: { record(ex, ok: $0, retry: retry) }, onNext: next)
-                                .id("ex-\(i)")
-                        default:
-                            StepCard(step: steps[i], lesson: l).id("step-\(i)")
-                            Button("Дальше", action: next).buttonStyle(PrimaryButtonStyle())
-                        }
+                    .padding(12).background(RoundedRectangle(cornerRadius: 14).fill(Palette.mintSoft))
+                }
+                if i < steps.count {
+                    switch steps[i] {
+                    case let .ex(ex, retry):
+                        if retry { Chip(text: "Повтор ошибки", icon: "arrow.uturn.backward", tone: .gold) }
+                        ExerciseView(ex: ex, onAnswer: { record(ex, ok: $0, retry: retry) }, onNext: next)
+                    default:
+                        StepCard(step: steps[i], lesson: l)
+                        Button("Дальше", action: next).buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("next-button")
                     }
                 }
-                .padding(16)
-                .padding(.bottom, 24)
             }
-            .scrollIndicators(.hidden)
-            .background(AppBackground())
-            .onChange(of: i) { _, _ in withAnimation { proxy.scrollTo("top", anchor: .top) } }
+            .padding(16)
+            .padding(.bottom, 24)
         }
+        // Новый шаг — новая прокрутка с самого верха
+        .id(i)
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            SessionTopBar(value: steps.isEmpty ? 0 : Double(i) / Double(steps.count), counter: "\(min(i + 1, max(1, steps.count)))/\(steps.count)") {
+                dismiss()
+            }
+            .padding(.horizontal, 16).padding(.vertical, 8)
+        }
+        .background(AppBackground())
+        .toolbar(.hidden, for: .navigationBar)
     }
 
     @ViewBuilder private func summary(_ l: Lesson) -> some View {

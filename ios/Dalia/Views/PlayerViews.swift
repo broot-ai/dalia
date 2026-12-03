@@ -36,6 +36,7 @@ struct QuranPlayerPanel: View {
                         }
                     }
                     .buttonStyle(PrimaryButtonStyle())
+                    .accessibilityIdentifier("play-sura")
                     if reciter.byAyah {
                         GlassIconButton(icon: "forward.end.fill", size: 44) { here ? rec.step(1) : play(from: start + 1) }
                             .accessibilityLabel("Следующий аят")
@@ -51,6 +52,9 @@ struct QuranPlayerPanel: View {
                     if s.rangeRepeat > 1 { Text("· круг \(rec.lap + 1)/\(s.rangeRepeat)") }
                 }
                 .font(.footnote).foregroundStyle(Palette.accent)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("player-status")
+                .accessibilityValue(rec.status == .playing ? "playing" : rec.status == .loading ? "loading" : "paused")
             }
             if rec.status == .error && rec.sura == sura, let e = rec.error {
                 Notice(text: e, icon: "wifi.exclamationmark", tone: .wrong)

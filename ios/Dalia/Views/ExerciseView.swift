@@ -49,6 +49,7 @@ struct ExerciseView: View {
                             Haptic.tap()
                             sel = i
                         }
+                        .accessibilityIdentifier("option-\(i)")
                     }
                 }
             case let .build(_, hint, tiles):
@@ -85,6 +86,7 @@ struct ExerciseView: View {
             } else {
                 Button("Проверить") { check() }
                     .buttonStyle(PrimaryButtonStyle())
+                    .accessibilityIdentifier("check-button")
                     .disabled(!canCheck)
                     .opacity(canCheck ? 1 : 0.5)
                     .padding(.top, 4)
@@ -136,8 +138,9 @@ struct ExerciseView: View {
             }
             RichText(ex.explain + (ok ? "" : " Мы вернёмся к этому в повторении."))
                 .font(.subheadline).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
-            Button("Дальше") { onNext() }.buttonStyle(PrimaryButtonStyle())
+            Button("Дальше") { onNext() }.buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("next-button")
         }
+        .accessibilityIdentifier(ok ? "feedback-ok" : "feedback-wrong")
         .glassCard(22, tint: ok ? Palette.mint.opacity(0.35) : Palette.wrongSoft)
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }

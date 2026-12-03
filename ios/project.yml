@@ -81,3 +81,29 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: ai.broot.dalia.widgets
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SKIP_INSTALL: YES
+  DaliaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DaliaUITests
+    dependencies:
+      - target: Dalia
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.broot.dalia.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Dalia
+schemes:
+  Dalia:
+    build:
+      targets:
+        Dalia: all
+        DaliaUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - DaliaUITests
+    run:
+      config: Debug
+    archive:
+      config: Release

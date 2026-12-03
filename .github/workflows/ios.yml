@@ -125,6 +125,7 @@ jobs:
             sleep ${2:-5}
             xcrun simctl io $UDID screenshot "shots/$1.png" > /dev/null 2>&1
           }
+          for r in home sura; do shot $r; mv shots/$r.png shots/light-$r.png; done
           for r in home learn lesson lesson-letter lesson-ex practice review flashcards quran sura sura-memorize stage alphabet letter makharij dictionary word grammar tajweed profile account settings icons reminders; do shot $r; done
           # Dynamic Island: приложение открыто → уходим в «Настройки»
           xcrun simctl launch $UDID ai.broot.dalia -screenshotRoute home -demo YES > /dev/null; sleep 5
@@ -133,7 +134,12 @@ jobs:
           xcrun simctl ui $UDID appearance dark
           shot home; mv shots/home.png shots/dark-home.png
           shot sura; mv shots/sura.png shots/dark-sura.png
-          shot home 4
+          # Автотесты интерфейса: нажатия, урок, чтец с первого нажатия
+          xcrun simctl ui $UDID appearance light
+          TEST_RUNNER_SHOTS_DIR="$PWD/shots" xcodebuild test -project Dalia.xcodeproj -scheme Dalia -destination "id=$UDID" \
+            -derivedDataPath build-test CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > shots/uitests.log 2>&1 || echo "UI-тесты: есть ошибки"
+          grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed" shots/uitests.log | tail -40 > shots/uitests.txt || true
+          cat shots/uitests.txt
           for f in shots/*.png; do sips -Z 1000 "$f" > /dev/null; done
           ls -la shots
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i dalia > shots/crashes.txt || echo "нет падений" > shots/crashes.txt
