@@ -37,9 +37,15 @@ export function Dictionary() {
             <option value="all">Все темы</option>
             {Object.entries(vocab.categories).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
-          <button className={'btn' + (onlyFav ? ' btn-primary' : '')} onClick={() => setOnlyFav((x) => !x)}><Icon name="heart" size={18} /> Избранное</button>
+          <button className={'btn' + (onlyFav ? ' btn-primary' : '')} onClick={() => setOnlyFav((x) => !x)}><Icon name="star" size={18} fill={onlyFav} /> Избранное</button>
         </div>
       </div>
+      {onlyFav && s.fav.length > 0 && (
+        <div className="notice row" style={{ marginTop: 10 }}>
+          <span>Мой словарь: {s.fav.length}.</span><span className="spacer" />
+          <Link to="/review/favorites" className="btn small btn-primary">Учить карточками</Link>
+        </div>
+      )}
       <p className="small muted" style={{ marginTop: 10 }}>{vocab.note}</p>
       <div className="card" style={{ padding: 6, marginTop: 8 }}>
         {list.length === 0 && <div className="empty">Ничего не найдено.</div>}
@@ -49,7 +55,7 @@ export function Dictionary() {
               <div style={{ fontWeight: 600 }}>{w.ru}</div>
               <div className="small muted">{vocab.pos[w.pos]} · {vocab.categories[w.cat]}</div>
             </div>
-            {s.fav.includes(w.id) && <Icon name="heart" size={16} fill />}
+            {s.fav.includes(w.id) && <Icon name="star" size={16} fill />}
             <Ar ar={w.ar} tr={w.tr} size="sm" />
           </Link>
         ))}
@@ -78,7 +84,7 @@ export function WordPage({ id }: { id: string }) {
         <Ar ar={w.ar} tr={w.tr} size="xl" />
         <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
           <AudioButton text={w.ar} size="lg" />
-          <button className={'btn' + (fav ? ' btn-primary' : '')} onClick={() => toggleFavorite(id)}><Icon name="heart" size={18} fill={fav} /> {fav ? 'В избранном' : 'В избранное'}</button>
+          <button className={'btn' + (fav ? ' btn-primary' : '')} onClick={() => toggleFavorite(id)}><Icon name="star" size={18} fill={fav} /> {fav ? 'В избранном' : 'В избранное'}</button>
         </div>
       </div>
       <div className="card"><table className="t"><tbody>{rows.map(([k, v]) => <tr key={k}><th style={{ width: '40%' }}>{k}</th><td>{v}</td></tr>)}</tbody></table></div>

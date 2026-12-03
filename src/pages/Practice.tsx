@@ -46,7 +46,7 @@ export function Practice() {
     { mode: 'mistakes', icon: 'x', sub: 'последние ошибки' },
     { mode: 'hard', icon: 'flame', sub: 'часто путаете' },
     { mode: 'forgotten', icon: 'eye', sub: 'были выучены, но забылись' },
-    { mode: 'favorites', icon: 'heart', sub: 'слова со звёздочкой' },
+    { mode: 'favorites', icon: 'star', sub: 'слова со звёздочкой' },
     { mode: 'learned', icon: 'check', sub: 'закрепить выученное' },
     { mode: 'new', icon: 'star', sub: '10 слов из словаря' },
     { mode: 'letters', icon: 'alphabet', sub: 'изученные буквы' },
@@ -197,7 +197,7 @@ export function Speak() {
       </div>
       <div className="stack" style={{ marginTop: 16 }}>
         {rec === 'unsupported' && <p className="notice">Этот браузер не поддерживает запись звука.</p>}
-        {rec === 'denied' && <p className="notice">Нет доступа к микрофону. Разрешите его в настройках браузера. Во встроенном просмотрщике Claude микрофон недоступен — откройте установленную версию DALIA.</p>}
+        {rec === 'denied' && <p className="notice">Нет доступа к микрофону. Разрешите его в настройках браузера. Во встроенном просмотрщике Claude микрофон недоступен — откройте установленную версию Dália.</p>}
         {rec !== 'rec' && rec !== 'unsupported' && <button className="btn btn-primary" onClick={start}><Icon name="mic" /> {url ? 'Записать заново' : 'Записать себя'}</button>}
         {rec === 'rec' && <button className="btn btn-danger" onClick={stopRec}><Icon name="stop" /> Остановить запись</button>}
         {url && (

@@ -3,7 +3,6 @@ import { usePath, match, Link } from './lib/router';
 import { useStore } from './lib/store';
 import { configureAudio } from './lib/audio';
 import { Layout } from './components/Layout';
-import { AudioError } from './components/Audio';
 import { Home } from './pages/Home';
 import { Learn } from './pages/Learn';
 import { LessonPage } from './pages/LessonPage';
@@ -68,7 +67,6 @@ export function App() {
   return (
     <Layout bare={bare}>
       {page ?? <div className="empty">Страница не найдена. <Link to="/">На главную</Link></div>}
-      <AudioError />
     </Layout>
   );
 }

@@ -39,6 +39,8 @@ export interface State {
   bookmarks: string[];      // «сура:аят»
   favAyat: string[];
   lastRead: { s: number; a: number; at: number } | null;
+  /** Где ученик остановился внутри урока (чтобы продолжить с того же шага). */
+  lessonPos: { id: string; step: number; total: number; at: number } | null;
   savedAt: number;          // время последнего изменения (для синхронизации)
 }
 
@@ -50,7 +52,7 @@ export const defaultSettings: Settings = {
 };
 const fresh = (): State => ({
   v: 1, createdAt: Date.now(), name: '', settings: { ...defaultSettings }, lessons: {}, srs: {},
-  favorites: [], mistakes: [], xp: 0, days: {}, history: [], bookmarks: [], favAyat: [], lastRead: null, savedAt: 0,
+  favorites: [], mistakes: [], xp: 0, days: {}, history: [], bookmarks: [], favAyat: [], lastRead: null, lessonPos: null, savedAt: 0,
 });
 
 function load(): State {
@@ -74,11 +76,26 @@ let state: State = (() => { try { return load(); } catch { return fresh(); } })(
 const subs = new Set<() => void>();
 let saveTimer: any = null;
 
+function writeNow() {
+  clearTimeout(saveTimer); saveTimer = null;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* хранилище недоступно (приватный режим) */ }
+}
 function persist() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* хранилище недоступно (приватный режим) */ }
-  }, 150);
+  saveTimer = setTimeout(writeNow, 150);
+}
+if (typeof window !== 'undefined') {
+  // Защита от потери данных: при закрытии/сворачивании вкладки сохраняем сразу, без задержки.
+  window.addEventListener('pagehide', () => { if (saveTimer) writeNow(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveTimer) writeNow(); });
+  // Две вкладки Dália: берём более свежий прогресс из другой вкладки, а не затираем его своим.
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY || !e.newValue) return;
+    try {
+      const other = migrate(JSON.parse(e.newValue));
+      if ((other.savedAt || 0) > (state.savedAt || 0)) { state = other; subs.forEach((f) => f()); }
+    } catch { /* повреждённые данные другой вкладки игнорируем */ }
+  });
 }
 export function setState(fn: (s: State) => State, opts: { remote?: boolean } = {}) {
   const next = fn(state);
@@ -122,6 +139,9 @@ export function grade(key: string, q: number, label?: string, lessonId?: string)
     return { ...s, srs, mistakes };
   });
 }
+export function setLessonPos(id: string, step: number, total: number) {
+  setState((s) => ({ ...s, lessonPos: step > 0 ? { id, step, total, at: Date.now() } : s.lessonPos?.id === id ? null : s.lessonPos }));
+}
 export function completeLesson(lessonId: string, score: number) {
   setState((s) => {
     const prev = s.lessons[lessonId] || { done: false, best: 0, attempts: 0 };
@@ -129,6 +149,7 @@ export function completeLesson(lessonId: string, score: number) {
       ...s,
       lessons: { ...s.lessons, [lessonId]: { done: true, best: Math.max(prev.best, score), attempts: prev.attempts + 1, completedAt: Date.now() } },
       history: [{ lessonId, at: Date.now(), score }, ...s.history].slice(0, 50),
+      lessonPos: s.lessonPos?.id === lessonId ? null : s.lessonPos,
     };
   });
 }
@@ -154,8 +175,8 @@ export function exportData(): string {
 export function importData(json: string): { ok: boolean; error?: string } {
   try {
     const parsed = JSON.parse(json);
-    const data = parsed?.app === 'DALIA' ? parsed.data : parsed;
-    if (!data || data.v !== 1 || typeof data.lessons !== 'object') return { ok: false, error: 'Файл не похож на резервную копию DALIA.' };
+    const data = parsed?.app === 'DALIA' || parsed?.app === 'Dália' ? parsed.data : parsed;
+    if (!data || data.v !== 1 || typeof data.lessons !== 'object') return { ok: false, error: 'Файл не похож на резервную копию Dália.' };
     setState(() => migrate(data));
     return { ok: true };
   } catch {

@@ -119,3 +119,14 @@ export const grById: Record<string, GrLesson> = Object.fromEntries(grammar.lesso
 
 export interface QWord { id: string; ar: string; s: number; a: number; tr: string; root: string; ru: string }
 export const qwords = qwordsJson as unknown as { note: string; words: QWord[] };
+
+/** Ссылка и название для любого пройденного занятия: урок чтения, грамматика, таджвид, «Мой путь к Корану». */
+export function activityLink(id: string): { to: string; title: string } {
+  if (lessonById[id]) return { to: '/lesson/' + id, title: lessonById[id].title };
+  const g = grammar.lessons.find((l) => l.id === id);
+  if (g) return { to: '/grammar/' + id, title: 'Грамматика: ' + g.title };
+  const t = tajweed.lessons.find((l) => l.id === id);
+  if (t) return { to: '/tajweed/' + id, title: 'Таджвид: ' + t.title };
+  if (/^qp-\d$/.test(id)) return { to: '/quran/path/' + id, title: 'Мой путь к Корану, шаг ' + id.slice(3) };
+  return { to: '/learn', title: id };
+}

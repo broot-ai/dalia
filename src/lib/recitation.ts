@@ -150,7 +150,7 @@ function playItem(id: number, rep: number) {
     set({
       status: 'error', failedUrl: item.url,
       error: embeddedFrame
-        ? 'На превью-ссылке claude.ai браузер не даёт проигрывать записи с других сайтов. На собственном адресе DALIA плеер работает полностью.'
+        ? 'На превью-ссылке claude.ai браузер не даёт проигрывать записи с других сайтов. На собственном адресе Dália плеер работает полностью.'
         : 'Запись не загрузилась. Проверьте интернет; если не помогло — у этого чтеца может не быть записи этой суры.',
     });
   };
@@ -248,7 +248,7 @@ function mediaMeta() {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: `${suraTitle(st.sura)} · ${st.ayah ? 'аят ' + st.ayah : st.ayah === 0 ? 'басмала' : 'сура ' + st.sura}`,
       artist: reciter.ru,
-      album: 'DALIA — Коран',
+      album: 'Dália — Коран',
       artwork: [{ src: './icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
     });
     navigator.mediaSession.setActionHandler('play', resumeRecitation);

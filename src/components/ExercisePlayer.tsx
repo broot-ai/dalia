@@ -105,8 +105,13 @@ export function ExercisePlayer({ ex, onAnswer, onNext }: { ex: Exercise; onAnswe
             <span className="spacer" />
             {ex.audio && <AudioButton text={ex.audio} size="sm" />}
           </div>
+          {!result && ex.kind === 'choice' && sel !== null && (
+            <p className="small" style={{ margin: '8px 0 0' }}>
+              Ваш ответ: {ex.options[sel].ar ? <span className="ar ar-sm" lang="ar">{ex.options[sel].label}</span> : <b>{ex.options[sel].label}</b>}
+            </p>
+          )}
           {!result && ex.kind === 'choice' && (
-            <p style={{ margin: '8px 0 4px' }}>
+            <p style={{ margin: '4px 0 4px' }}>
               Правильный ответ: {ex.options[ex.answer].ar ? <span className="ar ar-sm" lang="ar">{ex.options[ex.answer].label}</span> : <b>{ex.options[ex.answer].label}</b>}
             </p>
           )}

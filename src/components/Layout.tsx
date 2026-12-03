@@ -37,12 +37,13 @@ export function Layout({ children, bare }: { children: ReactNode; bare?: boolean
   const isActive = (to: string, also: string[] = []) => (to === '/' ? path === '/' : path.startsWith(to) || also.some((a) => path.startsWith(a)));
   return (
     <div className="app">
+      <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>К содержимому</a>
       <nav className="sidebar" aria-label="Разделы">
         <Logo />
         {SIDE.map((l) => (
           <div key={l.to}>
             {l.sep && <div className="side-sep" />}
-            <Link to={l.to} className={'side-link' + (isActive(l.to) ? ' active' : '')}>
+            <Link to={l.to} className={'side-link' + (isActive(l.to) ? ' active' : '')} aria-current={isActive(l.to) ? 'page' : undefined}>
               <Icon name={l.icon} size={20} /> {t(l.key)}
             </Link>
           </div>
@@ -52,7 +53,7 @@ export function Layout({ children, bare }: { children: ReactNode; bare?: boolean
           <span className="row" style={{ gap: 6 }}><Icon name="flame" size={16} /> {streak(s)} дн. · {s.xp} XP</span>
         </div>
       </nav>
-      <main className="main">
+      <main className="main" id="main" tabIndex={-1}>
         <div className="container">
           {!bare && (
             <div className="topbar">
@@ -67,7 +68,7 @@ export function Layout({ children, bare }: { children: ReactNode; bare?: boolean
       <AudioError />
       <nav className="bottom-nav" aria-label="Навигация">
         {BOTTOM.map((l) => (
-          <Link key={l.to} to={l.to} className={isActive(l.to, l.also) ? 'active' : ''}>
+          <Link key={l.to} to={l.to} className={isActive(l.to, l.also) ? 'active' : ''} aria-current={isActive(l.to, l.also) ? 'page' : undefined}>
             <Icon name={l.icon} size={22} />
             {t(l.key)}
           </Link>

@@ -8,6 +8,7 @@ import { Link } from '../lib/router';
 import { PageHead, Progress as Bar } from '../components/Layout';
 import { Icon } from '../components/Icon';
 import { learnedLetters } from './Home';
+import { RankCard, Achievements } from '../components/Journey';
 import licenses from '../data/licenses.json';
 import { AccountPanel } from '../components/AccountPanel';
 import { ReciterSelect } from '../components/QuranPlayer';
@@ -61,6 +62,7 @@ export function ProgressPage() {
         </div>
         <Link to="/settings" className="btn"><Icon name="settings" size={18} /> Настройки и аккаунт</Link>
       </div>
+      <div className="section"><RankCard /></div>
       <div className="grid grid-4 section">
         <div className="card stat"><b>{s.xp}</b><span>XP всего</span></div>
         <div className="card stat"><b>{streak(s)}</b><span>дней подряд</span></div>
@@ -71,6 +73,7 @@ export function ProgressPage() {
         <div className="card stat"><b>{avg}%</b><span>средняя точность</span></div>
         <div className="card stat"><b>{s.mistakes.length}</b><span>в «Моих ошибках»</span></div>
       </div>
+      <Achievements />
       <div className="card section">
         <h3>Активность за 2 недели</h3>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 110 }} role="img" aria-label="XP по дням">
@@ -265,8 +268,8 @@ export function About() {
       </div>
       <div className="card">
         <h3>Статус проверки контента</h3>
-        <p className="small">Каждый материал имеет статус: <b>черновик</b> → <b>проверено автоматически</b> → <b>требуется проверка специалистом</b> → <b>проверено специалистом</b>. Сейчас контент DALIA проверен автоматически: в упражнениях только изученные буквы; текст Корана и перевод совпадают с источником по контрольным суммам; каждый пример таджвида и каждое слово «Понимай Коран» найдены в указанном аяте. Но <b>специалистом контент ещё не проверен</b>. Слов в словаре: {words.length}.</p>
-        <p className="notice">DALIA помогает изучать чтение и таджвид, но не заменяет проверку произношения квалифицированным преподавателем.</p>
+        <p className="small">Каждый материал имеет статус: <b>черновик</b> → <b>проверено автоматически</b> → <b>требуется проверка специалистом</b> → <b>проверено специалистом</b>. Сейчас контент Dália проверен автоматически: в упражнениях только изученные буквы; текст Корана и перевод совпадают с источником по контрольным суммам; каждый пример таджвида и каждое слово «Понимай Коран» найдены в указанном аяте. Но <b>специалистом контент ещё не проверен</b>. Слов в словаре: {words.length}.</p>
+        <p className="notice">Dália помогает изучать чтение и таджвид, но не заменяет проверку произношения квалифицированным преподавателем.</p>
       </div>
     </div>
   );

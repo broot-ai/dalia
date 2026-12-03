@@ -1,11 +1,11 @@
-// Векторная адаптация знака DALIA (восьмиконечная розетта).
+// Векторная адаптация знака Dália (восьмиконечная розетта).
 // Оригинальный растровый логотип хранится в public/brand/logo-original.jpg как референс.
 // Акварельное пятно оригинала заменено плоскими шалфейными лепестками:
 // так знак остаётся чистым в любом размере и на тёмной теме.
 
 const R8 = [0, 45, 90, 135, 180, 225, 270, 315];
 
-export function LogoMark({ size = 40, withHalo = true, title = 'DALIA' }: { size?: number; withHalo?: boolean; title?: string }) {
+export function LogoMark({ size = 40, withHalo = true, title = 'Dália' }: { size?: number; withHalo?: boolean; title?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label={title}>
       {withHalo && (
@@ -47,7 +47,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
     <div className="logo">
       <LogoMark size={compact ? 32 : 40} />
       <div className="logo-text">
-        <span className="logo-word">DALIA</span>
+        <span className="logo-word">Dália</span>
         {!compact && <span className="logo-ar" lang="ar" dir="rtl">داليا</span>}
       </div>
     </div>

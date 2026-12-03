@@ -149,12 +149,12 @@ export function QuranPlayer({ sura, start, ayahTotal }: { sura: number; start: n
         <div className="notice qplayer-err">
           {rec.error}{' '}
           {embeddedFrame
-            ? <a href={`${SITE}#/quran/${sura}`} target="_blank" rel="noreferrer">Открыть DALIA с плеером ↗</a>
+            ? <a href={`${SITE}#/quran/${sura}`} target="_blank" rel="noreferrer">Открыть Dália с плеером ↗</a>
             : rec.failedUrl && <a href={rec.failedUrl} target="_blank" rel="noreferrer">Открыть запись ↗</a>}
         </div>
       )}
       {embeddedFrame && !(mine && rec.status === 'error') && (
-        <p className="notice qplayer-note">Здесь превью: звук чтецов на этой странице запрещён. <a href={`${SITE}#/quran/${sura}`} target="_blank" rel="noreferrer">Открыть DALIA с плеером ↗</a></p>
+        <p className="notice qplayer-note">Здесь превью: звук чтецов на этой странице запрещён. <a href={`${SITE}#/quran/${sura}`} target="_blank" rel="noreferrer">Открыть Dália с плеером ↗</a></p>
       )}
     </div>
   );

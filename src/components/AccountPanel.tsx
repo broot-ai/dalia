@@ -74,7 +74,7 @@ export function AccountPanel() {
       {c.claude.available && (
         <div className="explain" style={{ marginBottom: 12 }}>
           <b>Через аккаунт Claude</b>
-          <p className="small" style={{ margin: '4px 0 10px' }}>Вы уже вошли в Claude{c.claude.name ? ` как ${c.claude.name}` : ''}. Пароль не нужен: прогресс сохранится в личном разделе, который не видит никто, даже автор DALIA.</p>
+          <p className="small" style={{ margin: '4px 0 10px' }}>Вы уже вошли в Claude{c.claude.name ? ` как ${c.claude.name}` : ''}. Пароль не нужен: прогресс сохранится в личном разделе, который не видит никто, даже автор Dália.</p>
           <button className="btn btn-primary" onClick={() => connectClaude()}>Сохранять прогресс в аккаунте Claude</button>
         </div>
       )}
@@ -93,9 +93,9 @@ export function AccountPanel() {
           <p className="small muted" style={{ margin: 0 }}>Пароль хранится на сервере только в виде стойкого хеша (PBKDF2). Прогресс с этого устройства перенесётся в аккаунт.</p>
         </form>
       ) : !c.claude.available ? (
-        <p className="small">Вход по email появится, когда к этой версии DALIA будет подключён сервер аккаунтов. Пока используйте «Экспорт прогресса» ниже, чтобы перенести прогресс вручную.</p>
+        <p className="small">Вход по email появится, когда к этой версии Dália будет подключён сервер аккаунтов. Пока используйте «Экспорт прогресса» ниже, чтобы перенести прогресс вручную.</p>
       ) : (
-        <p className="small muted" style={{ margin: 0 }}>Вход по email доступен в установленной версии DALIA с подключённым сервером аккаунтов.</p>
+        <p className="small muted" style={{ margin: 0 }}>Вход по email доступен в установленной версии Dália с подключённым сервером аккаунтов.</p>
       )}
     </div>
   );

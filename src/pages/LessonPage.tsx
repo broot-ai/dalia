@@ -8,7 +8,7 @@ import {
 } from '../lib/content';
 import { generateForLesson, wordToMeaning, meaningToWord, exerciseForKey, type Exercise } from '../engine/exercises';
 import { useAudio } from '../lib/audio';
-import { completeLesson, grade, addXp, addTime, getState } from '../lib/store';
+import { completeLesson, grade, addXp, addTime, getState, setLessonPos } from '../lib/store';
 import { letterForms, shuffle, sample } from '../lib/arabic';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { AudioButton, AudioNote } from '../components/Audio';
@@ -83,7 +83,13 @@ export function LessonPage({ id }: { id: string }) {
   const started = useRef(Date.now());
   const answered = useRef<Set<Exercise>>(new Set());
 
-  useEffect(() => { setI(0); setExtra([]); setStats({ right: 0, total: 0 }); setDone(false); started.current = Date.now(); answered.current = new Set(); }, [id, seed]);
+  const [resumed, setResumed] = useState(0);
+  useEffect(() => {
+    // Продолжаем с того шага, где ученик остановился (если урок тот же и ещё не закончен).
+    const pos = seed === 0 ? getState().lessonPos : null;
+    const start = pos && pos.id === id && pos.step > 0 && pos.step < steps0.length ? pos.step : 0;
+    setI(start); setResumed(start); setExtra([]); setStats({ right: 0, total: 0 }); setDone(false); started.current = Date.now(); answered.current = new Set();
+  }, [id, seed, steps0.length]);
 
   if (!lesson) return <div className="empty">Урок не найден. <Link to="/learn">К программе</Link></div>;
   if (!audio.ready) return <div className="empty">Загрузка…</div>;
@@ -92,7 +98,7 @@ export function LessonPage({ id }: { id: string }) {
   const step = steps[i];
 
   const next = () => {
-    if (i + 1 < steps.length) { setI(i + 1); window.scrollTo({ top: 0 }); return; }
+    if (i + 1 < steps.length) { setI(i + 1); if (i + 1 < steps0.length) setLessonPos(lesson.id, i + 1, steps0.length); window.scrollTo({ top: 0 }); return; }
     finish();
   };
   const finish = () => {
@@ -121,6 +127,12 @@ export function LessonPage({ id }: { id: string }) {
         <span className="small muted">{i + 1}/{steps.length}</span>
       </div>
       <div className="small muted" style={{ marginBottom: 10 }}>{unitOfLesson[lesson.id]?.title} · <Rich>{lesson.title}</Rich></div>
+      {resumed > 0 && i === resumed && (
+        <div className="notice row" style={{ marginBottom: 12 }}>
+          <span>Продолжаем с шага {resumed + 1}.</span><span className="spacer" />
+          <button className="btn small" onClick={() => { setLessonPos(lesson.id, 0, steps0.length); setResumed(0); setI(0); }}>Начать сначала</button>
+        </div>
+      )}
       {step?.kind === 'ex' ? (
         <>
           {step.retry && <div className="chip chip-gold" style={{ marginBottom: 10 }}>Повтор ошибки</div>}
