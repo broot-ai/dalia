@@ -65,6 +65,57 @@ final class DaliaUITests: XCTestCase {
         sleep(1)
         XCTAssertEqual(status.value as? String, "paused", "пауза с одного нажатия")
         shot("sura-paused")
+        // Аудит: на экране этой суры мини-плеер не дублирует панель чтеца…
+        XCTAssertFalse(app.buttons["Закрыть плеер"].exists, "мини-плеер скрыт на экране той же суры")
+        // …а после возврата назад он появляется
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["Закрыть плеер"].waitForExistence(timeout: 5), "назад работает, мини-плеер виден на списке")
+        shot("quran-miniplayer")
+    }
+
+    /// Аудит: «Учёба» — справочник открывается, «назад» возвращает, уроки на месте.
+    func testLearnNavigation() {
+        let app = launch("learn")
+        let alphabet = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Алфавит'")).firstMatch
+        XCTAssertTrue(alphabet.waitForExistence(timeout: 10), "плитка «Алфавит»")
+        alphabet.tap()
+        XCTAssertTrue(app.navigationBars["Алфавит"].waitForExistence(timeout: 5), "открылся алфавит")
+        shot("alphabet")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.navigationBars["Учёба"].waitForExistence(timeout: 5), "назад на «Учёбу»")
+        // Уровень «Словарный запас» по-прежнему ведёт в словарь
+        let vocab = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Словарный запас'")).firstMatch
+        for _ in 0..<4 where !vocab.isHittable { app.swipeUp() }
+        vocab.tap()
+        XCTAssertTrue(app.navigationBars["Словарь"].waitForExistence(timeout: 5), "уровень 4 открывает словарь")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // Уроки чтения доступны
+        let lesson = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Буквы'")).firstMatch
+        for _ in 0..<8 where !lesson.exists { app.swipeUp() }
+        XCTAssertTrue(lesson.exists, "уроки чтения на месте")
+        shot("learn-lessons")
+    }
+
+    /// Аудит: озвучка буквы на месте, профиль и настройки открываются.
+    func testLetterSpeechAndProfile() {
+        let app = launch("letter")
+        let speak = app.buttons["Слушать"].firstMatch
+        XCTAssertTrue(speak.waitForExistence(timeout: 10), "кнопка озвучки буквы")
+        speak.tap()
+        shot("letter")
+        let p = launch("profile")
+        let settings = p.buttons.matching(NSPredicate(format: "label CONTAINS 'Настройки, напоминания'")).firstMatch
+        for _ in 0..<8 where !settings.exists { p.swipeUp() }
+        XCTAssertTrue(settings.exists, "вход в настройки")
+        shot("profile-bottom")
+        settings.tap()
+        XCTAssertTrue(p.navigationBars["Настройки"].waitForExistence(timeout: 5))
+        let rem = p.buttons.matching(NSPredicate(format: "label CONTAINS 'Напоминания'")).firstMatch
+        XCTAssertTrue(rem.waitForExistence(timeout: 5), "напоминания доступны в настройках")
+        let icon = p.buttons.matching(NSPredicate(format: "label CONTAINS 'Иконка'")).firstMatch
+        for _ in 0..<6 where !icon.exists { p.swipeUp() }
+        XCTAssertTrue(icon.exists, "выбор иконки доступен в настройках")
+        shot("settings")
     }
 
     /// Все вкладки открываются.

@@ -5,7 +5,7 @@ name: iOS
 
 on:
   push:
-    branches: [main]
+    branches: [main, ui-audit]
     paths: ['ios/**', 'src/data/**', '.github/workflows/ios.yml']
   workflow_dispatch:
 
@@ -74,7 +74,7 @@ jobs:
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-logs
 
       - name: Релиз
-        if: steps.build.outputs.code == '0'
+        if: steps.build.outputs.code == '0' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -126,7 +126,7 @@ jobs:
             xcrun simctl io $UDID screenshot "shots/$1.png" > /dev/null 2>&1
           }
           for r in home sura; do shot $r; mv shots/$r.png shots/light-$r.png; done
-          for r in makharij makhraj-v2 makhraj-v4 makhraj-v5 makhraj-front home learn lesson lesson-letter lesson-ex practice review flashcards quran sura sura-memorize stage alphabet letter makharij dictionary word grammar tajweed profile account settings icons reminders; do shot $r; done
+          for r in makharij home learn lesson lesson-letter lesson-ex practice review flashcards quran sura sura-memorize stage alphabet letter makharij dictionary word grammar tajweed profile account settings icons reminders; do shot $r; done
           # Dynamic Island: приложение открыто → уходим в «Настройки»
           xcrun simctl launch $UDID ai.broot.dalia -screenshotRoute home -demo YES > /dev/null; sleep 5
           xcrun simctl launch $UDID com.apple.Preferences > /dev/null; sleep 4
