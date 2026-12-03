@@ -1,0 +1,86 @@
+# Сборка Dália для iPhone на Mac-машине GitHub.
+# Результат: Dalia.ipa (без подписи) в разделе Releases → «iOS — последняя сборка».
+# Подписать и установить: Sideloadly / AltStore (бесплатный Apple ID) или Xcode с вашим аккаунтом разработчика.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'src/data/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Данные и проект
+        run: |
+          sh ios/scripts/sync-data.sh
+          brew install xcodegen >/dev/null
+          cd ios && xcodegen generate
+
+      - name: Сборка
+        id: build
+        run: |
+          cd ios
+          set +e
+          xcodebuild -project Dalia.xcodeproj -scheme Dalia -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > build.log 2>&1
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" build.log | grep -v "^ld: warning" | sort -u | head -300 > errors.txt
+          tail -40 build.log
+          exit 0
+
+      - name: IPA
+        if: steps.build.outputs.code == '0'
+        run: |
+          cd ios
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qry Dalia.ipa Payload
+          ls -la Dalia.ipa
+
+      - name: Отчёт для разработки (ветка ci-logs)
+        if: always()
+        run: |
+          cd ios
+          mkdir -p /tmp/report && cp build.log errors.txt /tmp/report/ 2>/dev/null || true
+          echo "${{ github.sha }} code=${{ steps.build.outputs.code }} $(date -u)" > /tmp/report/status.txt
+          xcodebuild -version >> /tmp/report/status.txt
+          cd /tmp/report && tail -c 900000 build.log > build-tail.log && rm -f build.log
+          git init -q && git checkout -q -b ci-logs && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "iOS build ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-logs
+
+      - name: Релиз
+        if: steps.build.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete ios-latest -y --cleanup-tag || true
+          gh release create ios-latest ios/Dalia.ipa --title "iOS — последняя сборка" \
+            --notes "Сборка ${GITHUB_SHA::7}. Файл без подписи: установите через Sideloadly или AltStore (бесплатный Apple ID), либо подпишите в Xcode своим аккаунтом разработчика." --prerelease
+
+      - name: Итог
+        run: test "${{ steps.build.outputs.code }}" = "0"
