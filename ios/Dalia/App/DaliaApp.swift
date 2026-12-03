@@ -1,23 +1,153 @@
 import SwiftUI
+import UserNotifications
 
-// Временная проверка инструментов сборки (заменяется полным приложением).
 @main
 struct DaliaApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @Environment(\.scenePhase) private var phase
+    @State private var router = Router.shared
+    private let store = Store.shared
+
+    init() {
+        Prefs.register()
+        Speech.shared.rate = Store.shared.state.settings.rate
+        SettingsBridge.export(Store.shared.state.settings)
+        var lastSettings = Store.shared.state.settings
+        var lastSchedule = Date.distantPast
+        Store.shared.listeners.append { _ in
+            let s = Store.shared.state
+            if s.settings != lastSettings {
+                lastSettings = s.settings
+                Speech.shared.rate = s.settings.rate
+                SettingsBridge.export(s.settings)
+            }
+            GoalActivity.sync(s)
+            if Date().timeIntervalSince(lastSchedule) > 30 {
+                lastSchedule = Date()
+                Reminders.reschedule(s)
+            }
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
-            Text("Dália").font(.largeTitle).padding(24).modifier(ProbeGlass())
+            RootView()
+                .environment(router)
+                .tint(Palette.accent)
+                .preferredColorScheme(scheme)
+                .onOpenURL { router.handle($0) }
+                .task { await Cloud.shared.start() }
+        }
+        .onChange(of: phase) { _, p in
+            switch p {
+            case .active:
+                SettingsBridge.importChanges(into: store)
+                GoalActivity.sync(store.state)
+                Reminders.reschedule(store.state)
+                store.refreshWidgets()
+                Task { await TelegramLogin.shared.checkOnce() }
+                if Cloud.shared.signedIn && Cloud.shared.phase != .conflict { Task { await Cloud.shared.reconcile() } }
+            case .background:
+                store.saveNow()
+                Cloud.shared.flush()
+            default: break
+            }
+        }
+    }
+
+    private var scheme: ColorScheme? {
+        switch store.state.settings.theme {
+        case "light", "sepia": return .light
+        case "dark": return .dark
+        default: return nil
         }
     }
 }
 
-struct ProbeGlass: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
-            GlassEffectContainer {
-                content.glassEffect(.regular.tint(Palette.mint.opacity(0.3)).interactive(), in: .rect(cornerRadius: 24))
-            }
-        } else {
-            content.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24))
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    func application(_ app: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        _ = Recitation.shared
+        return true
+    }
+    func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse) async {
+        if let s = r.notification.request.content.userInfo["link"] as? String, let u = URL(string: s) {
+            await MainActor.run { Router.shared.handle(u) }
+        }
+    }
+    func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions {
+        [.banner, .sound]
+    }
+}
+
+// MARK: - Навигация
+
+enum Tab: Hashable { case home, learn, practice, quran, profile }
+
+@Observable
+final class Router {
+    static let shared = Router()
+    var tab: Tab = .home
+    var home = NavigationPath()
+    var learn = NavigationPath()
+    var practice = NavigationPath()
+    var quran = NavigationPath()
+    var profile = NavigationPath()
+
+    func tab(for r: Route) -> Tab {
+        switch r {
+        case .practice, .review, .flashcards, .speak: return .practice
+        case .quran, .sura, .quranStage, .shortSuras: return .quran
+        case .progress, .settings, .account, .iconPicker, .about, .reminders: return .profile
+        default: return tab == .home ? .home : .learn
+        }
+    }
+
+    /// Открыть экран: на своей вкладке, поверх уже открытых.
+    func open(_ r: Route, onTab t: Tab? = nil) {
+        let target = t ?? tab(for: r)
+        tab = target
+        switch target {
+        case .home: home.append(r)
+        case .learn: learn.append(r)
+        case .practice: practice.append(r)
+        case .quran: quran.append(r)
+        case .profile: profile.append(r)
+        }
+    }
+    func popToRoot(_ t: Tab) {
+        switch t {
+        case .home: home = NavigationPath()
+        case .learn: learn = NavigationPath()
+        case .practice: practice = NavigationPath()
+        case .quran: quran = NavigationPath()
+        case .profile: profile = NavigationPath()
+        }
+    }
+
+    /// Ссылки dalia://… из виджетов, уведомлений, Dynamic Island и бота.
+    func handle(_ url: URL) {
+        guard url.scheme == "dalia" else { return }
+        let host = url.host ?? ""
+        let s = Store.shared.state
+        switch host {
+        case "continue":
+            popToRoot(.home); tab = .home
+            if let p = s.openLessonPos { home.append(Route.lesson(p.id)) }
+            else if let n = s.nextLesson { home.append(Route.lesson(n.id)) }
+        case "review":
+            popToRoot(.practice); tab = .practice
+            if s.dueCount > 0 { practice.append(Route.review(.due)) }
+        case "quran":
+            popToRoot(.quran); tab = .quran
+            if let n = Int(url.lastPathComponent), (1...114).contains(n) { quran.append(Route.sura(n)) }
+        case "word-of-day":
+            popToRoot(.home); tab = .home
+            home.append(Route.word(WordOfDay.word().id))
+        case "auth-return":
+            Task { await TelegramLogin.shared.checkOnce() }
+        default:
+            tab = .home
         }
     }
 }

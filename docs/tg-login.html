@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Вход в Dália через Telegram</title>
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; height: 100%; font: 16px -apple-system, system-ui, sans-serif; background: #F6F4EC; color: #1B332B; }
+  @media (prefers-color-scheme: dark) { html, body { background: #101A16; color: #EAF1EC; } }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; text-align: center; }
+  h1 { font-size: 22px; margin: 0; }
+  p { margin: 0; max-width: 320px; opacity: .75; line-height: 1.45; }
+  #w { min-height: 48px; display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Вход через Telegram</h1>
+  <p>Нажмите кнопку и подтвердите вход в Telegram. Пароль не нужен.</p>
+  <div id="w"></div>
+  <p id="msg"></p>
+</main>
+<script>
+  // Страница для приложения Dália на iPhone (запасной способ входа, если вход через бота недоступен).
+  // Данные Telegram передаются только приложению; проверяет их сервер Dália по подписи Telegram.
+  function onTg(user) {
+    var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.dalia;
+    if (h) { h.postMessage(JSON.stringify(user)); document.getElementById('msg').textContent = 'Готово, возвращаемся в приложение…'; }
+    else document.getElementById('msg').textContent = 'Откройте эту страницу из приложения Dália.';
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://telegram.org/js/telegram-widget.js?22';
+  s.setAttribute('data-telegram-login', 'DaliaArabicBot');
+  s.setAttribute('data-size', 'large');
+  s.setAttribute('data-radius', '14');
+  s.setAttribute('data-request-access', 'write');
+  s.setAttribute('data-onauth', 'onTg(user)');
+  document.getElementById('w').appendChild(s);
+</script>
+</body>
+</html>

@@ -10,6 +10,9 @@
 //   POST   /auth/telegram  {…поля виджета, hash} → {token, name}
 //   POST   /auth/telegram-webapp {initData}       → {token, name}
 //   POST   /auth/google    {credential}           → {token, name}
+//   POST   /auth/bot/start                         → {nonce, secret, link, expiresIn}   (вход через бота, Telegram Bot API)
+//   POST   /auth/bot/poll  {nonce, secret}         → {status: 'pending'|'ok', token?, name?}
+//   POST   /tg/webhook     (только Telegram, с секретным заголовком) — сообщения боту
 //   POST   /auth/logout    (Bearer)                → {ok}
 //   GET    /progress       (Bearer)                → {data, savedAt}  (data: null, если прогресса ещё нет)
 //   PUT    /progress       (Bearer) {data, savedAt} → {ok, savedAt}
@@ -107,6 +110,87 @@ async function verifyGoogle(credential, clientId, fetchImpl = fetch, now = Math.
 }
 
 
+
+// ---------- Вход через бота (Telegram Bot API) ----------
+// Приложение получает одноразовый nonce и секрет, открывает t.me/<бот>?start=login_<nonce>.
+// Бот спрашивает «Войти в Dália?»; после нажатия «Да» приложение по секрету получает сессию.
+// Секрет знает только приложение, поэтому чужая ссылка не даст войти в ваш аккаунт.
+const BOT_LOGIN_TTL = 10 * 60_000;
+let schemaReady = false;
+async function ensureBotSchema(env) {
+  if (schemaReady) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS bot_logins (nonce TEXT PRIMARY KEY, secret_hash TEXT NOT NULL, created_at INTEGER NOT NULL, tg_id TEXT, tg_name TEXT, confirmed_at INTEGER, used INTEGER NOT NULL DEFAULT 0)').run();
+  schemaReady = true;
+}
+const randId = (n) => b64(crypto.getRandomValues(new Uint8Array(n))).replace(/[+/=]/g, (c) => ({ '+': '-', '/': '_', '=': '' })[c]);
+async function webhookSecret(token) { return hex(await hmac(enc.encode(token), 'dalia-webhook')).slice(0, 48); }
+async function tg(env, method, body, fetchImpl = fetch) {
+  const r = await fetchImpl(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  return r.json().catch(() => ({ ok: false }));
+}
+let webhookChecked = false;
+/** Подключить вебхук бота к этому серверу (один раз; повторно — только если адрес другой). */
+async function ensureWebhook(env, origin, fetchImpl = fetch) {
+  if (webhookChecked || !env.TELEGRAM_BOT_TOKEN) return;
+  const url = origin + '/tg/webhook';
+  const info = await tg(env, 'getWebhookInfo', {}, fetchImpl);
+  if (!info.ok || info.result?.url !== url) {
+    await tg(env, 'setWebhook', { url, secret_token: await webhookSecret(env.TELEGRAM_BOT_TOKEN), allowed_updates: ['message', 'callback_query'] }, fetchImpl);
+  }
+  webhookChecked = true;
+}
+const tgName = (u) => [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || 'Telegram';
+const SITE = 'https://broot-ai.github.io/dalia/';
+
+async function botUpdate(env, upd, fetchImpl = fetch) {
+  const msg = upd.message;
+  if (msg && typeof msg.text === 'string' && msg.chat?.type === 'private') {
+    const m = msg.text.match(/^\/start(?:@\w+)?\s+login_([A-Za-z0-9_-]{16,64})$/);
+    if (m) {
+      const row = await env.DB.prepare('SELECT created_at, used, confirmed_at FROM bot_logins WHERE nonce = ?').bind(m[1]).first();
+      if (!row || row.used || Date.now() - row.created_at > BOT_LOGIN_TTL) {
+        await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: 'Ссылка для входа устарела. Нажмите «Войти через Telegram» в приложении ещё раз.' }, fetchImpl);
+        return;
+      }
+      await tg(env, 'sendMessage', {
+        chat_id: msg.chat.id,
+        text: 'Войти в Dália под этим аккаунтом Telegram?\n\nПрогресс будет сохраняться в аккаунте и открываться на других устройствах. Если вы не нажимали «Войти» в приложении — просто проигнорируйте это сообщение.',
+        reply_markup: { inline_keyboard: [[{ text: '✅ Да, войти', callback_data: 'ok:' + m[1] }, { text: 'Отмена', callback_data: 'no:' + m[1] }]] },
+      }, fetchImpl);
+      return;
+    }
+    if (/^\/start\b/.test(msg.text)) {
+      await tg(env, 'sendMessage', {
+        chat_id: msg.chat.id,
+        text: 'Ас-саляму алейкум! Это бот Dália — бесплатной платформы для изучения арабского языка.\n\nЧерез меня вы входите в аккаунт, чтобы прогресс сохранялся на всех устройствах.',
+        reply_markup: { inline_keyboard: [[{ text: 'Открыть Dália', url: SITE }]] },
+      }, fetchImpl);
+    }
+    return;
+  }
+  const cq = upd.callback_query;
+  if (cq && typeof cq.data === 'string') {
+    const m = cq.data.match(/^(ok|no):([A-Za-z0-9_-]{16,64})$/);
+    if (!m) return;
+    const row = await env.DB.prepare('SELECT created_at, used FROM bot_logins WHERE nonce = ?').bind(m[2]).first();
+    const alive = row && !row.used && Date.now() - row.created_at <= BOT_LOGIN_TTL;
+    let text;
+    if (!alive) text = 'Ссылка для входа устарела. Начните вход в приложении заново.';
+    else if (m[1] === 'no') {
+      await env.DB.prepare('UPDATE bot_logins SET used = 1 WHERE nonce = ?').bind(m[2]).run();
+      text = 'Вход отменён.';
+    } else {
+      await env.DB.prepare('UPDATE bot_logins SET tg_id = ?, tg_name = ?, confirmed_at = ? WHERE nonce = ? AND used = 0')
+        .bind(String(cq.from.id), tgName(cq.from).slice(0, 80), Date.now(), m[2]).run();
+      text = '✅ Готово! Вернитесь в приложение Dália — вход выполнен.';
+    }
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id }, fetchImpl);
+    if (cq.message) await tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text }, fetchImpl);
+  }
+}
+
 // ---------- Общее ----------
 function cors(req, env) {
   const origin = req.headers.get('origin') || '';
@@ -157,6 +241,8 @@ async function auth(req, env) {
   return row.user_id;
 }
 
+export const _test = { botUpdate, webhookSecret, ensureWebhook };
+
 export default {
   async fetch(req, env) {
     const h = cors(req, env);
@@ -165,7 +251,39 @@ export default {
     const ip = req.headers.get('cf-connecting-ip') || 'unknown';
     try {
       if (req.method === 'GET' && (path === '/config' || path === '/')) {
-        return json({ app: 'Dália accounts', telegramBot: env.TELEGRAM_BOT || '', googleClientId: env.GOOGLE_CLIENT_ID || '' }, 200, { ...h, 'cache-control': 'max-age=300' });
+        return json({ app: 'Dália accounts', telegramBot: env.TELEGRAM_BOT || '', googleClientId: env.GOOGLE_CLIENT_ID || '', botLogin: !!(env.TELEGRAM_BOT && env.TELEGRAM_BOT_TOKEN) }, 200, { ...h, 'cache-control': 'max-age=300' });
+      }
+
+      if (req.method === 'POST' && path === '/tg/webhook') {
+        const want = env.TELEGRAM_BOT_TOKEN ? await webhookSecret(env.TELEGRAM_BOT_TOKEN) : '';
+        if (!want || !safeEqual(req.headers.get('x-telegram-bot-api-secret-token') || '', want)) return json({ error: 'forbidden' }, 403, h);
+        await ensureBotSchema(env);
+        await botUpdate(env, await req.json().catch(() => ({})), env.FETCH || fetch);
+        return json({ ok: true }, 200, h);
+      }
+      if (req.method === 'POST' && path === '/auth/bot/start') {
+        if (!env.TELEGRAM_BOT || !env.TELEGRAM_BOT_TOKEN) return json({ error: 'Вход через бота не настроен.' }, 404, h);
+        if (!(await rateLimit(env, 'ip:' + ip, 30, 15 * 60_000))) return json({ error: 'Слишком много попыток. Подождите 15 минут.' }, 429, h);
+        await ensureBotSchema(env);
+        await ensureWebhook(env, new URL(req.url).origin, env.FETCH || fetch);
+        const nonce = randId(18), secret = randId(32);
+        await env.DB.prepare('DELETE FROM bot_logins WHERE created_at < ?').bind(Date.now() - 24 * 3600_000).run();
+        await env.DB.prepare('INSERT INTO bot_logins (nonce, secret_hash, created_at) VALUES (?, ?, ?)').bind(nonce, await sha256b64(secret), Date.now()).run();
+        return json({ nonce, secret, bot: env.TELEGRAM_BOT, link: `https://t.me/${env.TELEGRAM_BOT}?start=login_${nonce}`, expiresIn: BOT_LOGIN_TTL / 1000 }, 200, h);
+      }
+      if (req.method === 'POST' && path === '/auth/bot/poll') {
+        await ensureBotSchema(env);
+        const body = await req.json().catch(() => ({}));
+        if (typeof body.nonce !== 'string' || typeof body.secret !== 'string') return json({ error: 'Неверный запрос.' }, 400, h);
+        const row = await env.DB.prepare('SELECT secret_hash, created_at, tg_id, tg_name, confirmed_at, used FROM bot_logins WHERE nonce = ?').bind(body.nonce).first();
+        if (!row || !safeEqual(row.secret_hash, await sha256b64(body.secret))) return json({ error: 'Вход не найден.' }, 404, h);
+        if (row.used) return json({ status: 'expired' }, 200, h);
+        if (Date.now() - row.created_at > BOT_LOGIN_TTL) return json({ status: 'expired' }, 200, h);
+        if (!row.confirmed_at || !row.tg_id) return json({ status: 'pending' }, 200, h);
+        const upd = await env.DB.prepare('UPDATE bot_logins SET used = 1 WHERE nonce = ? AND used = 0').bind(body.nonce).run();
+        if (upd.meta && upd.meta.changes === 0) return json({ status: 'expired' }, 200, h);
+        const id = await userFor(env, 'telegram', { subject: row.tg_id, name: row.tg_name || 'Telegram' });
+        return json({ status: 'ok', token: await newSession(env, id), name: row.tg_name, provider: 'telegram' }, 200, h);
       }
 
       if (req.method === 'POST' && path.startsWith('/auth/') && path !== '/auth/logout') {

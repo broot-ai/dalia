@@ -6,10 +6,12 @@ import { createHmac, createHash, generateKeyPairSync, createSign } from 'node:cr
 const { default: worker } = await import('../src/index.js');
 const sql = new DatabaseSync(':memory:');
 sql.exec(fs.readFileSync(new URL('../schema.sql', import.meta.url), 'utf8'));
-const stmt = (q, args = []) => ({ bind: (...v) => stmt(q, v), first: async () => sql.prepare(q).get(...args) ?? null, run: async () => sql.prepare(q).run(...args) });
+const stmt = (q, args = []) => ({ bind: (...v) => stmt(q, v), first: async () => sql.prepare(q).get(...args) ?? null, run: async () => { const x = sql.prepare(q).run(...args); return { meta: { changes: Number(x.changes) } }; } });
 const BOT_TOKEN = '123456:TEST-token-for-unit-tests-only';
 const CLIENT_ID = 'test-client.apps.googleusercontent.com';
-const env = { DB: { prepare: (q) => stmt(q), batch: async (l) => { for (const s of l) await s.run(); } }, ALLOWED_ORIGINS: 'https://broot-ai.github.io', TELEGRAM_BOT: 'dalia_test_bot', TELEGRAM_BOT_TOKEN: BOT_TOKEN, GOOGLE_CLIENT_ID: CLIENT_ID };
+const sent = [];
+const fakeTg = async (url, init) => { const m = url.split('/').pop(); const b = JSON.parse(init.body); sent.push({ m, b }); return new Response(JSON.stringify(m === 'getWebhookInfo' ? { ok: true, result: { url: '' } } : { ok: true, result: true })); };
+const env = { FETCH: fakeTg, DB: { prepare: (q) => stmt(q), batch: async (l) => { for (const s of l) await s.run(); } }, ALLOWED_ORIGINS: 'https://broot-ai.github.io', TELEGRAM_BOT: 'dalia_test_bot', TELEGRAM_BOT_TOKEN: BOT_TOKEN, GOOGLE_CLIENT_ID: CLIENT_ID };
 const call = async (method, path, body, token, origin = 'https://broot-ai.github.io', ip = '1.2.3.4') => {
   const res = await worker.fetch(new Request('https://api.test' + path, { method, body: body ? JSON.stringify(body) : undefined,
     headers: { 'content-type': 'application/json', origin, 'cf-connecting-ip': ip, ...(token ? { authorization: 'Bearer ' + token } : {}) } }), env);
@@ -85,5 +87,29 @@ for (let i = 0; i < 35; i++) { const x = await call('POST', '/auth/telegram', { 
 ok(limited, 'ограничение попыток входа');
 ok((await call('DELETE', '/account', null, tg)).status === 200 && sql.prepare("SELECT count(*) n FROM users WHERE provider='google'").get().n === 0, 'удаление аккаунта');
 ok(!(await call('GET', '/config', null, null, 'https://evil.example')).cors, 'нет CORS для чужого сайта');
+
+// --- Вход через бота (Telegram Bot API)
+r = await call('GET', '/config');
+ok(r.body.botLogin === true, '/config сообщает, что вход через бота включён');
+r = await call('POST', '/auth/bot/start', {}, null, undefined, '5.5.5.5');
+ok(r.status === 200 && /^https:\/\/t\.me\/dalia_test_bot\?start=login_[A-Za-z0-9_-]+$/.test(r.body.link) && r.body.secret, 'старт входа через бота: ссылка и секрет');
+ok(sent.some((x) => x.m === 'setWebhook' && x.b.url === 'https://api.test/tg/webhook' && x.b.secret_token), 'вебхук бота подключается автоматически');
+const { nonce, secret } = r.body;
+const hook = async (upd, secretTok) => (await worker.fetch(new Request('https://api.test/tg/webhook', { method: 'POST', body: JSON.stringify(upd), headers: { 'content-type': 'application/json', ...(secretTok ? { 'x-telegram-bot-api-secret-token': secretTok } : {}) } }), env)).status;
+const wsecret = sent.find((x) => x.m === 'setWebhook').b.secret_token;
+ok((await hook({ message: { text: '/start login_' + nonce, chat: { id: 7, type: 'private' }, from: { id: 7 } } })) === 403, 'вебхук без секрета отклонён');
+ok((await call('POST', '/auth/bot/poll', { nonce, secret })).body.status === 'pending', 'до подтверждения — ожидание');
+ok((await hook({ message: { text: '/start login_' + nonce, chat: { id: 6254951831, type: 'private' }, from: { id: 6254951831 } } }, wsecret)) === 200
+  && sent.some((x) => x.m === 'sendMessage' && x.b.reply_markup?.inline_keyboard?.[0]?.[0]?.callback_data === 'ok:' + nonce), 'бот спрашивает подтверждение');
+ok((await call('POST', '/auth/bot/poll', { nonce, secret: 'wrong' })).status === 404, 'чужой секрет не даёт войти');
+await hook({ callback_query: { id: 'q1', data: 'ok:' + nonce, from: { id: 6254951831, first_name: 'Rayana' }, message: { chat: { id: 6254951831 }, message_id: 3 } } }, wsecret);
+r = await call('POST', '/auth/bot/poll', { nonce, secret });
+ok(r.body.status === 'ok' && r.body.token && r.body.name === 'Rayana', 'после «Да, войти» приложение получает вход');
+ok(sql.prepare("SELECT count(*) n FROM users WHERE provider='telegram' AND subject='6254951831'").get().n === 1, 'тот же аккаунт, что и при входе через виджет на сайте');
+ok((await call('POST', '/auth/bot/poll', { nonce, secret })).body.status === 'expired', 'ссылка одноразовая');
+ok((await call('GET', '/progress', null, r.body.token)).status === 200, 'сессия из бота работает для прогресса');
+const r2 = await call('POST', '/auth/bot/start', {}, null, undefined, '5.5.5.6');
+await hook({ callback_query: { id: 'q2', data: 'no:' + r2.body.nonce, from: { id: 1 }, message: { chat: { id: 1 }, message_id: 4 } } }, wsecret);
+ok((await call('POST', '/auth/bot/poll', { nonce: r2.body.nonce, secret: r2.body.secret })).body.status === 'expired', '«Отмена» закрывает вход');
 console.log(fails ? `\n${fails} FAILED` : '\nВсе проверки пройдены');
 process.exit(fails ? 1 : 0);

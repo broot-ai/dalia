@@ -39,6 +39,8 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         NSMicrophoneUsageDescription: Чтобы записать ваше произношение и сравнить его с образцом. Запись остаётся на телефоне.
         LSApplicationQueriesSchemes: [tg]
+        UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf, AmiriQuran.ttf]
+        UIRequiresFullScreen: true
         CFBundleURLTypes:
           - CFBundleURLName: ai.broot.dalia
             CFBundleURLSchemes: [dalia]
