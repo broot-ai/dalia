@@ -56,6 +56,7 @@ struct DaliaApp: App {
     }
 
     private var scheme: ColorScheme? {
+        if ThemeStore.shared.current.alwaysDark { return .dark }
         switch store.state.settings.theme {
         case "light", "sepia": return .light
         case "dark": return .dark

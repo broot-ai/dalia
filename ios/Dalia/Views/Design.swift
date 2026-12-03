@@ -104,7 +104,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .padding(.vertical, 15).padding(.horizontal, 22)
             .frame(maxWidth: full ? .infinity : nil)
             .background {
-                Capsule().fill(LinearGradient(colors: [Palette.green, Color(hex: 0x264F42)], startPoint: .top, endPoint: .bottom))
+                Capsule().fill(LinearGradient(colors: [Palette.green, Palette.theme.primary.mix(.black, 0.18).color], startPoint: .top, endPoint: .bottom))
             }
             .overlay(Capsule().strokeBorder(.white.opacity(0.18), lineWidth: 1))
             .modifier(GlassSheen())
@@ -202,7 +202,7 @@ struct ProgressBar: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Palette.mint.opacity(0.4))
                 Capsule()
-                    .fill(gold ? AnyShapeStyle(LinearGradient(colors: [Palette.gold, Color(hex: 0xD9AE5C)], startPoint: .leading, endPoint: .trailing))
+                    .fill(gold ? AnyShapeStyle(LinearGradient(colors: [Palette.gold, Palette.theme.highlight.mix(.black, 0.1).color], startPoint: .leading, endPoint: .trailing))
                                : AnyShapeStyle(Palette.green))
                     .frame(width: max(value > 0 ? height : 0, g.size.width * min(1, max(0, value))))
                     .animation(.spring(response: 0.5, dampingFraction: 0.85), value: value)

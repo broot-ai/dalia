@@ -126,7 +126,7 @@ jobs:
             xcrun simctl io $UDID screenshot "shots/$1.png" > /dev/null 2>&1
           }
           for r in home sura; do shot $r; mv shots/$r.png shots/light-$r.png; done
-          for r in makharij home learn lesson lesson-letter lesson-ex practice review flashcards quran sura sura-memorize stage alphabet letter makharij dictionary word grammar tajweed profile account settings icons reminders; do shot $r; done
+          for r in icons theme-sand theme-night theme-rose theme-emerald makharij home learn lesson lesson-letter lesson-ex practice review flashcards quran sura sura-memorize stage alphabet letter makharij dictionary word grammar tajweed profile account settings icons reminders; do shot $r; done
           # Dynamic Island: приложение открыто → уходим в «Настройки»
           xcrun simctl launch $UDID ai.broot.dalia -screenshotRoute home -demo YES > /dev/null; sleep 5
           xcrun simctl launch $UDID com.apple.Preferences > /dev/null; sleep 4

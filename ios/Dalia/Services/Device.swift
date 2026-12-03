@@ -182,6 +182,13 @@ struct AppIconOption: Identifiable, Hashable {
         .init(id: "Arch", title: "Арка", subtitle: "Свет внутри"),
         .init(id: "Cobalt", title: "Кобальт", subtitle: "Роспись по керамике"),
         .init(id: "Saffron", title: "Шафран", subtitle: "Тёплая терракота"),
+        .init(id: "Sage", title: "Шалфей", subtitle: "К теме «Шалфей»"),
+        .init(id: "Sand", title: "Песок", subtitle: "К теме «Песок»"),
+        .init(id: "Olive", title: "Олива", subtitle: "К теме «Олива»"),
+        .init(id: "Rose", title: "Роза пустыни", subtitle: "К теме «Роза пустыни»"),
+        .init(id: "Night", title: "Ночь", subtitle: "К теме «Ночь»"),
+        .init(id: "Crescent", title: "Полумесяц", subtitle: "Золото на изумруде"),
+        .init(id: "Calligraphy", title: "Каллиграфия", subtitle: "Имя «داليا» шрифтом Amiri"),
     ]
 }
 

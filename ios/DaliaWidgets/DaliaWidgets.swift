@@ -27,10 +27,12 @@ struct SnapEntry: TimelineEntry {
 struct SnapProvider: TimelineProvider {
     func placeholder(in context: Context) -> SnapEntry { SnapEntry(date: Date(), s: .preview) }
     func getSnapshot(in context: Context, completion: @escaping (SnapEntry) -> Void) {
+        ThemeStore.shared.reload()
         let s = WidgetSnapshot.load()
         completion(SnapEntry(date: Date(), s: context.isPreview && s.updatedAt == .distantPast ? .preview : s.at(Date())))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<SnapEntry>) -> Void) {
+        ThemeStore.shared.reload()
         let now = Date()
         let base = WidgetSnapshot.load()
         // Сейчас и в каждую из ближайших полуночей: XP обнуляется, слово дня меняется.

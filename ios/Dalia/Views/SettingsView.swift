@@ -66,7 +66,7 @@ struct SettingsView: View {
 
             Section("iPhone") {
                 NavigationLink(value: Route.reminders) { Label("Напоминания и Dynamic Island", systemImage: "bell.badge") }
-                NavigationLink(value: Route.iconPicker) { Label("Иконка приложения", systemImage: "app.badge") }
+                NavigationLink(value: Route.iconPicker) { Label("Оформление: тема и иконка", systemImage: "paintpalette") }
                 Toggle(isOn: Binding(get: { Prefs.haptics }, set: { Prefs.haptics = $0 })) { Label("Тактильный отклик", systemImage: "hand.tap") }.tint(Palette.green)
                 Button { openURL(URL(string: UIApplication.openSettingsURLString)!) } label: { Label("Открыть «Настройки iOS → Dália»", systemImage: "gear") }
             }

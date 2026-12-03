@@ -44,6 +44,8 @@ enum DebugHooks {
         case "account": router.open(.account, onTab: .profile)
         case "settings": router.open(.settings, onTab: .profile)
         case "icons": router.open(.iconPicker, onTab: .profile)
+        case "theme-sand", "theme-night", "theme-rose", "theme-emerald":
+            ThemeStore.shared.current = AppTheme.by(String(r.dropFirst(6)))
         case "reminders": router.open(.reminders, onTab: .profile)
         case "stage": router.open(.quranStage("qp-1"), onTab: .quran)
         default: break

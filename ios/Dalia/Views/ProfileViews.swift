@@ -74,7 +74,7 @@ struct ProfileView: View {
 
             SectionTitle(title: "Приложение")
             GlassList {
-                NavRow(route: .settings) { rowLabel("gearshape.fill", "Настройки, напоминания, иконка") }.padding(14)
+                NavRow(route: .settings) { rowLabel("gearshape.fill", "Настройки, напоминания, оформление") }.padding(14)
                 ListRowDivider()
                 NavRow(route: .about) { rowLabel("info.circle.fill", "О Dália и источники") }.padding(14)
             }
@@ -283,41 +283,107 @@ struct ConflictCard: View {
     }
 }
 
-// MARK: - Иконка приложения
+// MARK: - Оформление: тема и иконка
 
 struct IconPickerView: View {
     @State private var current = "AppIcon"
     @State private var error: String?
+    private var theme: AppTheme { ThemeStore.shared.current }
+
     var body: some View {
-        Screen(title: "Иконка", large: false) {
-            Text("Выберите, как Dália выглядит на экране «Домой». iOS покажет подтверждение смены иконки.").font(.footnote).foregroundStyle(Palette.ink2)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
-                ForEach(AppIconOption.all) { o in
+        Screen(title: "Оформление", large: false) {
+            SectionTitle(title: "Цветовая тема")
+            Text("Меняет цвета всего приложения и виджетов. Прогресс не затрагивается.").font(.footnote).foregroundStyle(Palette.ink2)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                ForEach(AppTheme.all) { t in
                     Button {
                         Haptic.tap()
-                        Task { @MainActor in
-                            error = await AppIcon.set(o)
-                            current = AppIcon.currentId
-                        }
-                    } label: {
-                        VStack(spacing: 10) {
-                            Image(o.preview).resizable().scaledToFit().frame(width: 96, height: 96)
-                                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                                .shadow(color: Palette.green.opacity(0.18), radius: 8, y: 4)
-                            Text(o.title).font(.headline).foregroundStyle(Palette.ink)
-                            Text(o.subtitle).font(.caption).foregroundStyle(Palette.ink2)
+                        withAnimation(.easeInOut(duration: 0.3)) { ThemeStore.shared.current = t }
+                        Store.shared.refreshWidgets()
+                    } label: { ThemeCard(t: t, selected: theme.id == t.id) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Тема \(t.name)")
+                    .accessibilityAddTraits(theme.id == t.id ? [.isButton, .isSelected] : .isButton)
+                }
+            }
+            if current != theme.icon, let o = AppIconOption.all.first(where: { $0.id == theme.icon }) {
+                Button { Task { @MainActor in await pick(o) } } label: {
+                    Label("Поставить иконку «\(o.title)» к теме", systemImage: "app.badge")
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            }
+
+            SectionTitle(title: "Иконка приложения")
+            Text("iOS покажет подтверждение смены иконки.").font(.footnote).foregroundStyle(Palette.ink2)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                ForEach(AppIconOption.all) { o in
+                    Button { Task { @MainActor in await pick(o) } } label: {
+                        VStack(spacing: 6) {
+                            Image(o.preview).resizable().scaledToFit().frame(width: 72, height: 72)
+                                .clipShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous).strokeBorder(current == o.id ? Palette.green : .clear, lineWidth: 3).padding(-4))
+                                .shadow(color: Palette.green.opacity(0.15), radius: 6, y: 3)
+                            Text(o.title).font(.caption.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(1).minimumScaleFactor(0.8)
                             Image(systemName: current == o.id ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(current == o.id ? Palette.green : Palette.ink2.opacity(0.4)).font(.title3)
+                                .foregroundStyle(current == o.id ? Palette.green : Palette.ink2.opacity(0.35)).font(.subheadline)
                         }
                         .frame(maxWidth: .infinity)
-                        .glassCard(24, tint: current == o.id ? Palette.mint.opacity(0.35) : nil, interactive: true, padding: 16)
+                        .padding(.vertical, 12)
+                        .glassCard(20, tint: current == o.id ? Palette.mint.opacity(0.3) : nil, interactive: true, padding: 0)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Иконка \(o.title). \(o.subtitle)")
                 }
             }
             if let error { Notice(text: error, tone: .gold) }
         }
         .onAppear { current = AppIcon.currentId }
+    }
+
+    @MainActor private func pick(_ o: AppIconOption) async {
+        Haptic.tap()
+        error = await AppIcon.set(o)
+        current = AppIcon.currentId
+    }
+}
+
+/// Мини-превью темы: фон, карточка, кнопка, плашка и звезда — в цветах темы.
+struct ThemeCard: View {
+    let t: AppTheme
+    let selected: Bool
+    var body: some View {
+        let bg = t.alwaysDark ? t.primary.mix(.night, 0.86) : RGB.paper.mix(t.secondary, 0.14)
+        let card = t.alwaysDark ? t.primary.mix(.night, 0.72) : RGB(0xFFFEFA)
+        VStack(alignment: .leading, spacing: 8) {
+            ZStack(alignment: .topLeading) {
+                RoundedRectangle(cornerRadius: 14).fill(bg.color)
+                Circle().fill(t.secondary.color.opacity(0.5)).frame(width: 60).blur(radius: 14).offset(x: -10, y: -10)
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 4) {
+                        Capsule().fill(t.highlight.mix(.white, 0.6).color).frame(width: 38, height: 10)
+                        Spacer()
+                        Image(systemName: "star.fill").font(.system(size: 10)).foregroundStyle(t.highlight.color)
+                    }
+                    RoundedRectangle(cornerRadius: 8).fill(card.color).frame(height: 26)
+                        .overlay(alignment: .leading) { Capsule().fill(t.secondary.color).frame(width: 46, height: 8).padding(.leading, 8) }
+                    Capsule().fill(t.primary.color).frame(height: 16)
+                }
+                .padding(10)
+            }
+            .frame(height: 96)
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(t.name).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink)
+                    Text(t.note).font(.caption2).foregroundStyle(Palette.ink2).lineLimit(1)
+                }
+                Spacer(minLength: 2)
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(selected ? Palette.green : Palette.ink2.opacity(0.35))
+            }
+        }
+        .padding(10)
+        .glassCard(20, tint: selected ? Palette.mint.opacity(0.3) : nil, interactive: true, padding: 0)
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(selected ? Palette.green : .clear, lineWidth: 2))
     }
 }
 
