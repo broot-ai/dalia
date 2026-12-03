@@ -78,7 +78,7 @@ export function achievements(s: State, streakDays: number): Achievement[] {
     a('letters7', 'Семь букв', 'Выучить 7 букв', lettersLearned >= 7, 'alphabet'),
     a('alphabet', 'Весь алфавит', 'Выучить все 28 букв', lettersLearned >= 28, 'alphabet'),
     a('rules', 'Читаю по правилам', 'Пройти уровень «Правила чтения»', count(s, LEVEL_DEFS.rules) === LEVEL_DEFS.rules.length, 'rules'),
-    a('perfect', 'Без ошибок', 'Пройти урок на 100 %', best >= 100, 'star'),
+    a('perfect', 'Без ошибок', 'Пройти урок на 100\u00a0%', best >= 100, 'star'),
     a('words50', '50 слов', 'Освоить 50 слов в повторении', wordsLearned >= 50, 'dictionary'),
     a('words150', '150 слов', 'Освоить 150 слов в повторении', wordsLearned >= 150, 'dictionary'),
     a('streak3', 'Три дня подряд', 'Заниматься 3 дня подряд', streakDays >= 3, 'flame'),
