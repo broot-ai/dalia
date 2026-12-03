@@ -25,7 +25,12 @@ final class DaliaUITests: XCTestCase {
     func testLessonExercise() {
         let app = launch("lesson-ex")
         let option = app.buttons["option-0"]
-        XCTAssertTrue(option.waitForExistence(timeout: 10), "варианты ответа на экране")
+        // Упражнение выбирается случайно: если выпала сборка слова (без вариантов), проверяем только наличие «Проверить»
+        if !option.waitForExistence(timeout: 10) {
+            XCTAssertTrue(app.buttons["check-button"].exists, "на экране упражнение")
+            shot("lesson-build")
+            return
+        }
         let check = app.buttons["check-button"]
         XCTAssertTrue(check.exists)
         XCTAssertFalse(check.isEnabled, "«Проверить» неактивна, пока ответ не выбран")

@@ -117,7 +117,7 @@ struct MakharijIllustration: View {
 }
 
 /// Подписи на картинках из макета (доли ширины и высоты картинки) → зона махраджа.
-struct MakhrajHotspot { let zone: String; let x: CGFloat; let y: CGFloat; let w: CGFloat }
+struct MakhrajHotspot { let zone: String; let x: CGFloat; let y: CGFloat; let w: CGFloat; var h: CGFloat? = nil }
 
 enum MakhrajPhoto: Int, CaseIterable {
     case side, front
@@ -133,7 +133,7 @@ enum MakhrajPhoto: Int, CaseIterable {
         ]
         case .front: return [
             .init(zone: "nasal", x: 0.503, y: 0.170, w: 0.18), .init(zone: "tongue", x: 0.500, y: 0.480, w: 0.20),
-            .init(zone: "lips", x: 0.105, y: 0.505, w: 0.10), .init(zone: "throat", x: 0.868, y: 0.610, w: 0.12),
+            .init(zone: "lips", x: 0.106, y: 0.505, w: 0.075, h: 0.21), .init(zone: "throat", x: 0.869, y: 0.612, w: 0.085, h: 0.24),
         ]
         }
     }
@@ -150,13 +150,14 @@ struct MakhrajPhotoView: View {
                 GeometryReader { g in
                     ForEach(photo.spots, id: \.zone) { sp in
                         let on = active == sp.zone
-                        let w = max(56, sp.w * g.size.width)
+                        let w = sp.h == nil ? max(56, sp.w * g.size.width) + 8 : max(30, sp.w * g.size.width)
+                        let h = sp.h.map { $0 * g.size.height } ?? 44
                         Button { Haptic.tap(); withAnimation(.spring(response: 0.35)) { active = sp.zone } } label: {
                             Capsule()
                                 .strokeBorder(on ? Color.white : .clear, lineWidth: 2.5)
                                 .background(Capsule().fill(on ? MakhrajZoneStyle.of(sp.zone).color.opacity(0.18) : .clear))
                                 .shadow(color: on ? MakhrajZoneStyle.of(sp.zone).color : .clear, radius: pulse ? 12 : 4)
-                                .frame(width: w + 8, height: 44)
+                                .frame(width: w, height: h)
                                 .contentShape(Capsule())
                         }
                         .buttonStyle(.plain)
@@ -323,7 +324,7 @@ struct MakhrajVariantView: View {
                     }
                 }
             case 4:
-                MakharijIllustration(active: $zone)
+                MakhrajPhotoView(photo: .side, active: $zone)
                 ForEach(zones) { z in
                     VStack(alignment: .leading, spacing: 10) {
                         HStack { zoneLabel(z); Spacer(); Text(z.nameAr).font(Fonts.ar(20)).foregroundStyle(Palette.accent) }
@@ -350,7 +351,7 @@ struct MakhrajVariantView: View {
                 TabView(selection: $page) {
                     ForEach(zones) { z in
                         VStack(alignment: .leading, spacing: 12) {
-                            MakharijIllustration(active: .constant(z.id)).allowsHitTesting(false)
+                            MakhrajPhotoView(photo: .side, active: .constant(z.id)).allowsHitTesting(false)
                             HStack { zoneLabel(z); Spacer(); Text(z.nameAr).font(Fonts.ar(22)).foregroundStyle(Palette.accent) }
                             RichText(z.explain).font(.subheadline).lineLimit(4)
                             letterRow(z.letters, size: 26).frame(maxWidth: .infinity, alignment: .trailing)
