@@ -270,6 +270,8 @@ struct JuzView: View {
                 if n < 30 { NavigationLink(value: Route.juz(n + 1)) { Text("Джуз \(n + 1) ›") }.buttonStyle(SecondaryButtonStyle(full: false)) }
             }
         }
+        .onAppear { Router.shared.readingJuz = n }
+        .onDisappear { if Router.shared.readingJuz == n { Router.shared.readingJuz = nil } }
     }
     private func arabicDigits(_ n: Int) -> String {
         String(String(n).map { Character(UnicodeScalar(0x0660 + Int(String($0))!)!) })

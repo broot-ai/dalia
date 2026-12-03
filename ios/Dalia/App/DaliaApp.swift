@@ -91,6 +91,8 @@ final class Router {
     var tab: AppTab = .home
     /// Сура, открытая сейчас на экране чтения (там своя панель чтеца — мини-плеер не нужен).
     var readingSura: Int?
+    /// Открытый экран джуза (там свои кнопки «Пауза/Стоп»).
+    var readingJuz: Int?
     var home = NavigationPath()
     var learn = NavigationPath()
     var practice = NavigationPath()

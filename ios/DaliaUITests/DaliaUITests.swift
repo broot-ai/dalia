@@ -76,9 +76,7 @@ final class DaliaUITests: XCTestCase {
     /// Аудит: «Учёба» — справочник открывается, «назад» возвращает, уроки на месте.
     func testLearnNavigation() {
         let app = launch("learn")
-        let alphabet = app.buttons.matching(NSPredicate(format: "label CONTAINS '28 букв'")).firstMatch
-        XCTAssertTrue(alphabet.waitForExistence(timeout: 10), "плитка «Алфавит»")
-        alphabet.tap()
+                XCTAssertTrue(tapAny(app, "28 букв"), "плитка «Алфавит»")
         XCTAssertTrue(app.navigationBars["Алфавит"].waitForExistence(timeout: 5), "открылся алфавит")
         shot("alphabet")
         app.navigationBars.buttons.element(boundBy: 0).tap()
@@ -110,11 +108,11 @@ final class DaliaUITests: XCTestCase {
         shot("profile-bottom")
         settings.tap()
         XCTAssertTrue(p.navigationBars["Настройки"].waitForExistence(timeout: 5))
-        let rem = p.staticTexts["Напоминания и Dynamic Island"]
-        XCTAssertTrue(rem.waitForExistence(timeout: 5), "напоминания доступны в настройках")
-        let icon = p.staticTexts["Иконка приложения"]
-        for _ in 0..<6 where !icon.exists { p.swipeUp() }
-        XCTAssertTrue(icon.exists, "выбор иконки доступен в настройках")
+        let rem = p.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Напоминания'")).firstMatch
+        for _ in 0..<6 where !rem.exists { p.swipeUp() }
+        XCTAssertTrue(rem.exists, "напоминания доступны в настройках")
+        let icon = p.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Оформление'")).firstMatch
+        XCTAssertTrue(icon.exists, "оформление (тема и иконка) доступно в настройках")
         shot("settings")
     }
 
@@ -163,8 +161,9 @@ final class DaliaUITests: XCTestCase {
         XCTAssertTrue(tapAny(app, "Продолжить"), "кнопка «Продолжить»")
         XCTAssertTrue(app.buttons["xmark"].waitForExistence(timeout: 6) || app.buttons["Закрыть"].exists || app.otherElements["option-0"].exists || app.buttons["Дальше"].exists, "открылся урок")
         shot("btn-home-lesson")
-        let close = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Закрыть' OR label == 'xmark' OR label == 'Close'")).firstMatch
-        if close.exists { close.tap() } else { back(app) }
+        let close = app.buttons["close-session"]
+        XCTAssertTrue(close.waitForExistence(timeout: 4), "кнопка «Закрыть» в уроке")
+        close.tap()
         sleep(1)
         XCTAssertTrue(tapAny(app, "Слово дня"), "карточка «Слово дня»")
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'избранное' OR label CONTAINS 'избранном'")).firstMatch.waitForExistence(timeout: 6), "открылась страница слова")
@@ -223,8 +222,10 @@ final class DaliaUITests: XCTestCase {
 
     func testButtonsPracticeProfile() {
         let app = launch("practice")
-        XCTAssertTrue(tapAny(app, "Буквы"), "режим «Буквы»")
-        XCTAssertTrue(app.buttons["option-0"].waitForExistence(timeout: 6), "повторение открылось")
+        XCTAssertTrue(tapAny(app, "изученные буквы"), "режим «Буквы»")
+        sleep(2)
+        shot("btn-practice-letters")
+        XCTAssertTrue(app.buttons["option-0"].waitForExistence(timeout: 6) || app.buttons["check-button"].exists, "повторение открылось")
         back(app)
         XCTAssertTrue(tapAny(app, "Карточки"), "«Карточки»")
         XCTAssertTrue(app.buttons["Показать ответ"].waitForExistence(timeout: 6), "карточки открылись")

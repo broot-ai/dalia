@@ -153,7 +153,12 @@ struct GlassIconButton: View {
                 .glassCapsule(tint: active ? Palette.green : nil, interactive: true)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Self.labels[icon] ?? icon)
     }
+    static let labels: [String: String] = [
+        "xmark": "Закрыть", "chevron.left": "Назад", "chevron.right": "Дальше", "stop.fill": "Остановить",
+        "backward.end.fill": "Предыдущий аят", "forward.end.fill": "Следующий аят", "slider.horizontal.3": "Настройки чтеца",
+    ]
 }
 
 // MARK: - Мелкие элементы

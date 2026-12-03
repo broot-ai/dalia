@@ -204,6 +204,8 @@ struct SessionTopBar: View {
     var body: some View {
         HStack(spacing: 12) {
             GlassIconButton(icon: "xmark", size: 36, action: onClose)
+                .accessibilityLabel("Закрыть")
+                .accessibilityIdentifier("close-session")
             ProgressBar(value: value, height: 10)
             Text(counter).font(.footnote.monospacedDigit()).foregroundStyle(Palette.ink2)
         }
