@@ -3,8 +3,8 @@
 // Два способа (провайдера):
 //  • «claude» — вход через аккаунт Claude. Работает, когда DALIA открыта как страница Claude:
 //    прогресс хранится в личном разделе data/users/<id>/ хранилища страницы. Его не видит даже владелец.
-//  • «email» — собственный аккаунт по email и паролю. Нужен сервер DALIA (папка server/, Cloudflare Worker + D1)
-//    и адрес API в переменной VITE_DALIA_API при сборке.
+//  • «telegram» / «google» — собственный аккаунт Dália без пароля. Сервер: папка server/ (Cloudflare Worker + D1),
+//    адрес — константа ACCOUNTS_API ниже.
 //
 // Правило слияния: побеждает более позднее сохранение (savedAt). Если на сервере и на устройстве
 // разный непустой прогресс, пользователь сам выбирает, какой оставить.
@@ -12,16 +12,16 @@
 import { useSyncExternalStore } from 'react';
 import { getState, subscribe, applyRemote, hasProgress, type State } from './store';
 
-export type Provider = 'claude' | 'email';
+export type Provider = 'claude' | 'telegram' | 'google';
 interface Remote { data: State; savedAt: number }
 interface Backend { pull(): Promise<Remote | null>; push(r: Remote): Promise<void>; wipe(): Promise<void> }
 
 export interface CloudStatus {
   ready: boolean;
   claude: { available: boolean; name: string };
-  email: { available: boolean; api: string };
+  server: { available: boolean; telegramBot: string; googleClientId: string };
   provider: Provider | null;
-  account: string;                 // email или имя в Claude
+  account: string;                 // имя в Telegram, Google или Claude
   phase: 'off' | 'syncing' | 'synced' | 'error' | 'conflict';
   message: string;
   lastSync: number;
@@ -29,20 +29,22 @@ export interface CloudStatus {
 }
 
 const ACC_KEY = 'dalia.account';
-const API: string = ((import.meta as any).env?.VITE_DALIA_API as string | undefined)?.replace(/\/$/, '') || '';
+/** Сервер аккаунтов Dália (Cloudflare Worker). */
+export const ACCOUNTS_API = 'https://dalia-accounts.SUBDOMAIN.workers.dev';
+const API: string = ((import.meta as any).env?.VITE_DALIA_API as string | undefined)?.replace(/\/$/, '') || ACCOUNTS_API;
 
 let st: CloudStatus = {
-  ready: false, claude: { available: false, name: '' }, email: { available: !!API, api: API },
+  ready: false, claude: { available: false, name: '' }, server: { available: false, telegramBot: '', googleClientId: '' },
   provider: null, account: '', phase: 'off', message: '', lastSync: 0, conflict: null,
 };
 const subs = new Set<() => void>();
 const set = (p: Partial<CloudStatus>) => { st = { ...st, ...p }; subs.forEach((f) => f()); };
 export const useCloud = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => st, () => st);
 
-function readAcc(): { provider?: Provider; token?: string; email?: string } {
+function readAcc(): { provider?: Provider; token?: string; name?: string } {
   try { return JSON.parse(localStorage.getItem(ACC_KEY) || '{}'); } catch { return {}; }
 }
-function writeAcc(a: { provider?: Provider; token?: string; email?: string }) {
+function writeAcc(a: { provider?: Provider; token?: string; name?: string }) {
   try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch { /* хранилище недоступно */ }
 }
 
@@ -78,7 +80,7 @@ async function initClaude() {
   } catch { /* недоступно в этом окне */ }
 }
 
-// ---------- Провайдер «email» ----------
+// ---------- Сервер Dália (Telegram / Google) ----------
 async function api(path: string, init: RequestInit = {}, token?: string) {
   const res = await fetch(API + path, {
     ...init,
@@ -88,13 +90,13 @@ async function api(path: string, init: RequestInit = {}, token?: string) {
   if (!res.ok) throw Object.assign(new Error(body.error || 'Ошибка сервера (' + res.status + ')'), { status: res.status });
   return body;
 }
-function emailBackend(token: string): Backend {
+function serverBackend(token: string): Backend {
   return {
     async pull() {
       try { const b = await api('/progress', {}, token); return b.data ? { data: b.data, savedAt: b.savedAt } : null; }
       catch (e: any) { if (e.status === 404) return null; throw e; }
     },
-    async push(r) { await api('/progress', { method: 'PUT', body: JSON.stringify(r) }, token); },
+    async push(r) { const body = JSON.stringify(r); await api('/progress', { method: 'PUT', body, keepalive: body.length < 60_000 }, token); },
     async wipe() { await api('/account', { method: 'DELETE' }, token); },
   };
 }
@@ -111,7 +113,8 @@ const setBase = (v: number) => { try { localStorage.setItem(BASE_KEY, String(v))
 function scheduledPush() {
   if (!backend || st.phase === 'conflict') return;
   clearTimeout(timer);
-  timer = setTimeout(pushNow, 2500);
+  // Не чаще раза в 20 секунд: бережём бесплатный лимит записей базы. При закрытии вкладки — сразу.
+  timer = setTimeout(pushNow, 20_000);
 }
 async function pushNow() {
   if (!backend || pushing || st.phase === 'conflict') return;
@@ -179,16 +182,26 @@ export async function connectClaude() {
   activate('claude', claudeBackend, st.claude.name || 'аккаунт Claude');
 }
 
-export async function registerEmail(email: string, password: string, mode: 'register' | 'login') {
-  if (!API) throw new Error('Сервер аккаунтов не подключён к этой версии DALIA.');
-  const b = await api('/auth/' + mode, { method: 'POST', body: JSON.stringify({ email, password }) });
-  writeAcc({ provider: 'email', token: b.token, email: b.email });
-  activate('email', emailBackend(b.token), b.email);
+async function finishLogin(provider: Provider, b: { token: string; name: string }) {
+  writeAcc({ provider, token: b.token, name: b.name });
+  activate(provider, serverBackend(b.token), b.name);
+}
+/** Данные Telegram Login Widget → вход. */
+export async function loginTelegram(user: Record<string, unknown>) {
+  await finishLogin('telegram', await api('/auth/telegram', { method: 'POST', body: JSON.stringify(user) }));
+}
+/** Telegram Mini App: вход по initData без нажатий. */
+export async function loginTelegramWebApp(initData: string) {
+  await finishLogin('telegram', await api('/auth/telegram-webapp', { method: 'POST', body: JSON.stringify({ initData }) }));
+}
+/** Google: ID-токен из кнопки «Войти через Google» → вход. */
+export async function loginGoogle(credential: string) {
+  await finishLogin('google', await api('/auth/google', { method: 'POST', body: JSON.stringify({ credential }) }));
 }
 
 export async function signOut() {
   const acc = readAcc();
-  if (acc.provider === 'email' && acc.token) { try { await api('/auth/logout', { method: 'POST' }, acc.token); } catch {} }
+  if ((acc.provider === 'telegram' || acc.provider === 'google') && acc.token) { try { await api('/auth/logout', { method: 'POST' }, acc.token); } catch {} }
   writeAcc({});
   backend = null;
   setBase(0);
@@ -203,11 +216,26 @@ export async function deleteRemote() {
 }
 
 /** Запуск: определить доступные способы и восстановить вход. */
+async function initServer() {
+  if (!API || API.includes('SUBDOMAIN')) return;
+  try {
+    const c = await api('/config');
+    set({ server: { available: !!(c.telegramBot || c.googleClientId), telegramBot: c.telegramBot || '', googleClientId: c.googleClientId || '' } });
+  } catch { /* сервер недоступен — работаем на устройстве */ }
+}
+
 export async function startCloud() {
-  await initClaude();
+  await Promise.all([initClaude(), initServer()]);
   const acc = readAcc();
   set({ ready: true });
   if (acc.provider === 'claude' && claudeBackend) activate('claude', claudeBackend, st.claude.name || 'аккаунт Claude');
-  else if (acc.provider === 'email' && acc.token && API) activate('email', emailBackend(acc.token), acc.email || '');
+  else if ((acc.provider === 'telegram' || acc.provider === 'google') && acc.token) activate(acc.provider, serverBackend(acc.token), acc.name || '');
   subscribe(scheduledPush);
+  // Сохранить в аккаунт сразу, когда вкладку сворачивают или закрывают.
+  const flush = () => { if (backend && getState().savedAt !== getBase()) { clearTimeout(timer); void pushNow(); } };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+  window.addEventListener('pagehide', flush);
+  // Telegram Mini App: вход без нажатий.
+  const tg = (window as any).Telegram?.WebApp;
+  if (!st.provider && tg?.initData && st.server.telegramBot) { try { await loginTelegramWebApp(tg.initData); } catch { /* покажем обычную кнопку */ } }
 }

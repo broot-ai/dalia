@@ -1,56 +1,20 @@
-# Сервер аккаунтов DALIA (Cloudflare Worker + D1)
+# Сервер аккаунтов Dália
 
-Нужен только полной версии DALIA (на Vercel, Cloudflare Pages и т. п.), чтобы пользователи могли
-создать аккаунт по email и паролю и не терять прогресс. Страница DALIA в Claude использует вход
-через аккаунт Claude, и сервер ей не нужен.
+Cloudflare Worker (`src/index.js`, обычный JavaScript) + база D1 `dalia-accounts`. Вход без паролей: Telegram и Google.
 
-Сервер работает бесплатно в рамках бесплатного тарифа Cloudflare (Workers + D1).
-
-## Развёртывание (один раз)
-
-```bash
-cd server
-npx wrangler login                       # вход в Cloudflare
-npx wrangler d1 create dalia             # создаст базу и покажет database_id
-# вставьте database_id в wrangler.toml, а в ALLOWED_ORIGINS — адрес своей DALIA
-npx wrangler d1 execute dalia --remote --file=schema.sql
-npx wrangler deploy                      # покажет адрес, например https://dalia-accounts.<имя>.workers.dev
-```
-
-Затем в проекте DALIA создайте файл `.env` (или переменную окружения в Vercel):
-
-```
-VITE_DALIA_API=https://dalia-accounts.<имя>.workers.dev
-```
-
-и пересоберите сайт (`npm run build`). В настройках DALIA появится «Создать аккаунт / Войти».
-
-## Что внутри
-
-| Метод | Путь | Что делает |
+## Настройки Worker
+| Имя | Тип | Значение |
 |---|---|---|
-| POST | /auth/register | регистрация `{email, password}` → `{token, email}` |
-| POST | /auth/login | вход → `{token, email}` |
-| POST | /auth/logout | выход (токен отзывается) |
-| GET | /progress | прогресс `{data, savedAt}` (`data: null`, если его ещё нет) |
-| PUT | /progress | сохранить прогресс |
-| DELETE | /account | удалить аккаунт и все данные |
+| `DB` | привязка D1 | `dalia-accounts` |
+| `ALLOWED_ORIGINS` | переменная | `https://broot-ai.github.io` |
+| `TELEGRAM_BOT` | переменная | имя бота без @ |
+| `TELEGRAM_BOT_TOKEN` | **секрет** | токен от @BotFather (вводит владелец, в код не попадает) |
+| `GOOGLE_CLIENT_ID` | переменная | OAuth Client ID (Web) из Google Cloud, можно позже |
 
-**Безопасность:**
-- пароли хранятся как хеш PBKDF2-SHA256 (100 000 итераций) со случайной солью;
-- сессии — случайный токен на 180 дней, в базе хранится только его SHA-256;
-- ограничение попыток: 10 попыток входа на email и 30 запросов на IP за 15 минут;
-- CORS разрешён только для адресов из `ALLOWED_ORIGINS`;
-- одинаковый ответ на «нет такого email» и «неверный пароль».
+В @BotFather для бота: `/setdomain` → `broot-ai.github.io`.
 
-**Пока нет:** подтверждения email и восстановления пароля. Для них нужен сервис отправки писем
-(например, Resend или Cloudflare Email). Это следующий шаг.
+## Тесты
+`node test/worker.test.mjs` — подписи Telegram (виджет и Mini App), Google JWT (RS256, aud, exp, подделка), прогресс, выход, лимит попыток, CORS.
 
-## Проверка
-
-```bash
-node --experimental-strip-types test/worker.test.mjs   # 19 проверок на настоящем коде с SQLite
-node --experimental-strip-types test/dev-server.mjs    # локальный сервер на http://localhost:8787
-```
-
-Для локальной разработки: `VITE_DALIA_API=http://localhost:8787 npm run dev`.
+## Бесплатный тариф (оценка)
+Сайт сохраняет прогресс не чаще раза в 20 секунд и при закрытии вкладки. D1 бесплатно: 100 000 записей в день — это несколько тысяч активных учеников в день.

@@ -1,12 +1,14 @@
 name = "dalia-accounts"
-main = "src/index.ts"
+main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Адреса, с которых разрешены запросы (через запятую). Замените на адрес вашей DALIA.
-ALLOWED_ORIGINS = "https://dalia.vercel.app,http://localhost:5173"
+ALLOWED_ORIGINS = "https://broot-ai.github.io"
+TELEGRAM_BOT = ""
+GOOGLE_CLIENT_ID = ""
+# Секрет TELEGRAM_BOT_TOKEN задаётся отдельно: npx wrangler secret put TELEGRAM_BOT_TOKEN
 
 [[d1_databases]]
 binding = "DB"
-database_name = "dalia"
-database_id = "ВСТАВЬТЕ_ID_ИЗ_wrangler_d1_create"
+database_name = "dalia-accounts"
+database_id = "0e5bf482-212a-416b-b74d-e7120644262b"

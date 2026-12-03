@@ -524,3 +524,5 @@ html, body { overflow-x: clip; }
 .skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; transition: top .15s; }
 .skip-link:focus { top: 12px; }
 main:focus { outline: none; }
+.login-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.tg-login, .google-login { min-height: 44px; display: flex; align-items: center; }
