@@ -170,6 +170,7 @@ final class DaliaUITests: XCTestCase {
         close.tap()
         sleep(1)
         shot("btn-home-after-close")
+        print("DIAG after close: close exists=\(app.buttons["close-session"].exists)\n\(app.debugDescription)")
         XCTAssertTrue(app.buttons["word-of-day"].waitForExistence(timeout: 4) || tapAny(app, "Слово дня"), "карточка «Слово дня»")
         if app.buttons["word-of-day"].exists { _ = tapAny(app, "Слово дня") }
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'избранное' OR label CONTAINS 'избранном'")).firstMatch.waitForExistence(timeout: 6), "открылась страница слова")
@@ -242,6 +243,7 @@ final class DaliaUITests: XCTestCase {
         XCTAssertTrue(tapAny(app, "изученные буквы"), "режим «Буквы»")
         sleep(2)
         shot("btn-practice-letters")
+        print("DIAG practice: \(app.debugDescription)")
         XCTAssertTrue(app.buttons["option-0"].waitForExistence(timeout: 6) || app.buttons["check-button"].exists, "повторение открылось")
         back(app)
         XCTAssertTrue(tapAny(app, "Карточки"), "«Карточки»")

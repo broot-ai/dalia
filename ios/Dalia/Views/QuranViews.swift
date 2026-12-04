@@ -398,7 +398,6 @@ struct QuranStageView: View {
                 Text(st.text).font(.footnote).foregroundStyle(Palette.ink2)
                 QuizRunner(make: { var r = RNG(); return Courses.stageExercises(id, &r) }, lessonId: id) { closeScreen(dismiss) }
             }
-            .toolbar(.hidden, for: .tabBar)
         } else {
             Screen(title: "Этап") { Notice(text: "Этап не найден.") }
         }

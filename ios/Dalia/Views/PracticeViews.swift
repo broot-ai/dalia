@@ -108,7 +108,6 @@ struct ReviewSessionView: View {
             .padding(16)
         }
         .background(AppBackground())
-        .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(ready && !exs.isEmpty && i < exs.count)
         .navigationTitle(i >= exs.count || exs.isEmpty ? mode.title : "")
         .navigationBarTitleDisplayMode(.inline)
@@ -166,7 +165,6 @@ struct FlashcardsView: View {
         }
         .padding(16)
         .background(AppBackground())
-        .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(i < deck.count)
         .onAppear {
             guard deck.isEmpty else { return }

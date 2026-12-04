@@ -33,7 +33,6 @@ struct LessonView: View {
                 Screen(title: "Урок") { Notice(text: "Урок не найден.") }
             }
         }
-        .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(!done)
         .onAppear { if !built { build() } }
     }
