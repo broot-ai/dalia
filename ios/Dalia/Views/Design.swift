@@ -52,13 +52,15 @@ extension View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         let content = self.padding(padding ?? 0)
         if #available(iOS 26.0, *) {
-            content.glassEffect(glass(tint, interactive), in: shape)
+            // contentShape: нажатие засчитывается по всей стеклянной карточке, а не только по тексту и иконкам
+            content.contentShape(shape).glassEffect(glass(tint, interactive), in: shape)
         } else {
             content
                 .background(shape.fill(.regularMaterial))
                 .background(shape.fill((tint ?? Palette.surface).opacity(tint == nil ? 0.55 : 0.35)))
                 .overlay(shape.strokeBorder(Palette.line.opacity(0.7), lineWidth: 0.5))
                 .shadow(color: Palette.green.opacity(0.06), radius: 12, y: 6)
+                .contentShape(shape)
         }
     }
 
@@ -66,10 +68,11 @@ extension View {
     @ViewBuilder
     func glassCapsule(tint: Color? = nil, interactive: Bool = false) -> some View {
         if #available(iOS 26.0, *) {
-            self.glassEffect(glass(tint, interactive), in: Capsule())
+            self.contentShape(Capsule()).glassEffect(glass(tint, interactive), in: Capsule())
         } else {
             self.background(Capsule().fill(.thinMaterial)).background(Capsule().fill((tint ?? Palette.surface).opacity(0.4)))
                 .overlay(Capsule().strokeBorder(Palette.line.opacity(0.7), lineWidth: 0.5))
+                .contentShape(Capsule())
         }
     }
 }
