@@ -4,8 +4,13 @@ struct RootView: View {
     @Environment(Router.self) private var router
 
     var body: some View {
+        // Повторное нажатие на текущую вкладку возвращает к её началу
+        let sel = Binding<AppTab>(get: { router.tab }, set: { t in
+            if t == router.tab { withAnimation { router.popToRoot(t) } }
+            router.tab = t
+        })
         @Bindable var r = router
-        TabView(selection: $r.tab) {
+        TabView(selection: sel) {
             stack($r.home) { HomeView() }
                 .tabItem { Label("Главная", systemImage: "house.fill") }.tag(AppTab.home)
             stack($r.learn) { LearnView() }

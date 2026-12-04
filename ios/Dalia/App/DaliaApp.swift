@@ -156,3 +156,14 @@ final class Router {
         }
     }
 }
+
+/// Свайп от левого края «назад» работает везде — и на экранах без панели навигации (урок, повторение).
+extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
+    override open func viewDidLoad() {
+        super.viewDidLoad()
+        interactivePopGestureRecognizer?.delegate = self
+    }
+    public func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+        viewControllers.count > 1
+    }
+}
