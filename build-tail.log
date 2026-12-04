@@ -1,0 +1,813 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Dalia.xcodeproj -scheme Dalia -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos26.5
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'Dalia' in project 'Dalia'
+        ➜ Explicit dependency on target 'DaliaWidgets' in project 'Dalia'
+    Target 'DaliaWidgets' in project 'Dalia' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 80940d6d34b1191f5bd8bbdedcb7cb6a
+Build description path: /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/XCBuildData/80940d6d34b1191f5bd8bbdedcb7cb6a.xcbuilddata
+CreateBuildDirectory /Users/runner/work/dalia/dalia/ios/build/Build/Products
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    builtin-create-build-directory /Users/runner/work/dalia/dalia/ios/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    builtin-create-build-directory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia-dc73a3d2ff9483d4ddf9efd4a1e253b6-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia-dc73a3d2ff9483d4ddf9efd4a1e253b6-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    builtin-create-build-directory /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    builtin-create-build-directory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    builtin-create-build-directory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/dalia/dalia/ios/Dalia.xcodeproj
+    builtin-create-build-directory /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_const_extract_protocols.json (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftFileList (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftConstValuesFileList (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.LinkFileList (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-OutputFileMap.json (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.hmap (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.DependencyStaticMetadataFileList (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.DependencyMetadataFileList (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-project-headers.hmap (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-own-target-headers.hmap (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-generated-files.hmap (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-all-target-headers.hmap (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-all-non-framework-target-headers.hmap (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /bin/mkdir -p /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_const_extract_protocols.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftFileList (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftConstValuesFileList (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.LinkFileList (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-OutputFileMap.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.hmap (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.DependencyStaticMetadataFileList (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.DependencyMetadataFileList (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-project-headers.hmap (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-own-target-headers.hmap (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-generated-files.hmap (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-all-target-headers.hmap (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-all-non-framework-target-headers.hmap (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    write-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /bin/mkdir -p /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns
+
+MkDir /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /bin/mkdir -p /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+MkDir /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/thinned (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /bin/mkdir -p /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/unthinned (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /bin/mkdir -p /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/dalia/dalia/ios/DaliaWidgets/Assets.xcassets (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/dalia/dalia/ios/DaliaWidgets/Assets.xcassets --compile /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_generated_info.plist --accent-color AccentColor --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --development-region ru --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier ai.broot.dalia.widgets --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex /Users/runner/work/dalia/dalia/ios/DaliaWidgets/Assets.xcassets (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/dalia/dalia/ios/DaliaWidgets/Assets.xcassets --compile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_generated_info.plist_thinned --accent-color AccentColor --compress-pngs --enable-on-demand-resources NO --standalone-icon-behavior all --development-region ru --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver DaliaWidgets normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DaliaWidgets -O -whole-module-optimization @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-generated-files.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-own-target-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-project-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-Swift.h -working-directory /Users/runner/work/dalia/dalia/ios -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation DaliaWidgets normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DaliaWidgets -O -whole-module-optimization @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-generated-files.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-own-target-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-project-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-Swift.h -working-directory /Users/runner/work/dalia/dalia/ios -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdarg-AZPMMU97B2QSFW3NF7403JSMU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdbool-D2IVG0FAV2AX8R55568QNKKRC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftShims-CFQKKFTJP44HJCJT87U7PEYWS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_float-B433IAZR4S8TRNZ55ZW4JELPK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrcheck-CDW6WJN6E7Q1R6DS941EQXME0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DeveloperToolsSupport-3CP797UQWLN9VV56B5JR1ADK2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ActivityKit-8PZYKUGK7Y0O43278UYENQN2W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_AvailabilityInternal-7A6BP56QKAX5Y40D3S3R86TRC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-ER22YIOCLDMSEC8JA2ZUIN4VH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrauth-DDBDV978E9I5O6BTGKO194F08.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stddef-BXWWTQXFP4Y43N5YYZK3SKVDP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation1-AW7YVWF92JQGFMC73QKXPV0H3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ExtensionFoundation-66FX08L9FF52B3L7V64HBUS90.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation2-9W77440O5L62R02T7BLNLKIX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_limits-68I5K5EMA8DI22Q5V9HDCZXDT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdint-46DQQY1D7YG2WP87316GERR6X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_tgmath-2INJE2Q0PZKSYT13OE9DQMURH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/sys_types-65VMIURXQ4QC5907KBKDT6EF5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation3-2W58K9ZN7ZVJ5WTN9OIXD0XB0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_intrinsics-A2I9ZJ8DBE40CIC5R9G5U665K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdatomic-18KLJHHJWE2708OD1F1PZ2MSI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_inttypes-7L32AYBE1OZNHLNCJ7AEXW5AM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Darwin-AAMA9K3483JS94B98LLSIEBGI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/simd-3RD329KKRECLOIE74NJB0CGWU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ObjectiveC-CGQLLRSBXQPBR3489R5HHGCSN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MachO-8FHKDOSBCZRTKM39Z0J1Q0RFM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_object-1Q144BXOC5TVSOZ4X6P1O9U73.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Spatial-AORAAXYD078SG33EIZ9FU5FK8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_workgroup-28HFRXW306BNOMZ4JOT76DFG9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Dispatch-CB2ZQQ1VTHFNI040KSZ3405T2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/dnssd-287WTZN6EAZBQQHZW6GZ3TA40.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/XPC-BOIDCLE2ZVGRZF0B9MONY3SB8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreFoundation-96QX6WISLZ0IJFWWXS52298O4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os-EEOJ769LUHBZ81TLLTX90U0MQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreGraphics-ES8BWBOY9LDX0JWAP80I380WC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CFNetwork-2LETUB64A9WGE9GGKIPWBF877.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Security-4Y6BXK6BLNXYZ9CQS2M1QS7S4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ImageIO-823SN6UKHR0F827UB5U6LBC1F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreText-1W0GE9JPEUHZW0HXXR9Y4LZSR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Foundation-377Y10G0V6TO6RTV53YO2UR7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreData-N9YMYAOXXPDPGAXAUSAVKE36.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/IOSurface-CYFMA8T8LAJNRPRZSJ51H47WY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Network-EYUTRVZD04HPGH8MC2NVSODPL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OpenGLES-CXCNESVXSKFJGZ9R7WEP7GKRQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Accessibility-4ESI0U63C52KU0KFFUUQGBQ7D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UserNotifications-A9KQ0RFJKL4ZQM2TJMWYCS1YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OSLog-3IMBXN2QP5M4AVFMQVGIHPJ3Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-3N3C9UR2JULNCQNK3QB8QGWCD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Symbols-4YUEN8PISV2NS3N65YOC11A0L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/FileProvider-DL17TYAWVEDOL5U77OLVMZLRC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreSpotlight-BHI0KOPAO6NG40SOR6BOO9PYU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/WidgetKit-820FRT5VH7RIVXHEF9QMJ70R2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AppIntents-3192VFG6C5SNPOX7O5EDORBO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIUtilities-EM04EGVAXD4LD75WZDQU6ZFDG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/RelevanceKit-BK4YMJPJXJ7TT35PV7GWGCUAS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DataDetection-28YEGLEF710LITUKFHOQKQ7RO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Metal-9UH9ASBDGVT0RDJ656T73FPZH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreTransferable-7CEAR2XH7JNVLAH4MCI8W3AZ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_LocationEssentials-3M7GRW9MOUL29Q5W6SYFTO38L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreVideo-7G0WFK69K7KPSECAGM7W6B0VL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreLocation-4PQBDIYDH3160PPLN1MSRLYL0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Intents-CRXQGKQ99MHL5OYRSRLLYA3FM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreImage-2TZC3SEPMNWX78DPRVL7701TQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/QuartzCore-B80ECU2MTKJ3786QNP0AR8XU2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUICore-8GJDPXGD1S7P1J4U38HC1RI1E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIKit-CO42XZI9D1OCTNMSYA1ZGNIYH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUI-HU7P0RSPZ0O2Q78OG6NW50EL.pcm
+
+SwiftCompile normal arm64 Compiling\ DaliaWidgets.swift,\ LiveActivities.swift,\ Palette.swift,\ SharedData.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/dalia/dalia/ios/DaliaWidgets/DaliaWidgets.swift /Users/runner/work/dalia/dalia/ios/Shared/LiveActivities.swift /Users/runner/work/dalia/dalia/ios/Shared/Palette.swift /Users/runner/work/dalia/dalia/ios/Shared/SharedData.swift /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WidgetKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Intents.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/RelevanceKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LightweightCodeRequirements.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_AppIntents_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ActivityKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreSpotlight.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AppIntents.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ExtensionFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/FileProvider-DL17TYAWVEDOL5U77OLVMZLRC.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_limits-68I5K5EMA8DI22Q5V9HDCZXDT.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftShims-CFQKKFTJP44HJCJT87U7PEYWS.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/dnssd-287WTZN6EAZBQQHZW6GZ3TA40.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreFoundation-96QX6WISLZ0IJFWWXS52298O4.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-3N3C9UR2JULNCQNK3QB8QGWCD.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/XPC-BOIDCLE2ZVGRZF0B9MONY3SB8.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Network-EYUTRVZD04HPGH8MC2NVSODPL.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os-EEOJ769LUHBZ81TLLTX90U0MQ.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreText-1W0GE9JPEUHZW0HXXR9Y4LZSR.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_tgmath-2INJE2Q0PZKSYT13OE9DQMURH.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MachO-8FHKDOSBCZRTKM39Z0J1Q0RFM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Darwin-AAMA9K3483JS94B98LLSIEBGI.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Accessibility-4ESI0U63C52KU0KFFUUQGBQ7D.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Security-4Y6BXK6BLNXYZ9CQS2M1QS7S4.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DeveloperToolsSupport-3CP797UQWLN9VV56B5JR1ADK2.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreImage-2TZC3SEPMNWX78DPRVL7701TQ.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUI-HU7P0RSPZ0O2Q78OG6NW50EL.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreVideo-7G0WFK69K7KPSECAGM7W6B0VL.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIUtilities-EM04EGVAXD4LD75WZDQU6ZFDG.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreLocation-4PQBDIYDH3160PPLN1MSRLYL0.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdint-46DQQY1D7YG2WP87316GERR6X.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/WidgetKit-820FRT5VH7RIVXHEF9QMJ70R2.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_AvailabilityInternal-7A6BP56QKAX5Y40D3S3R86TRC.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUICore-8GJDPXGD1S7P1J4U38HC1RI1E.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreData-N9YMYAOXXPDPGAXAUSAVKE36.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AppIntents-3192VFG6C5SNPOX7O5EDORBO.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stddef-BXWWTQXFP4Y43N5YYZK3SKVDP.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_inttypes-7L32AYBE1OZNHLNCJ7AEXW5AM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrauth-DDBDV978E9I5O6BTGKO194F08.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdbool-D2IVG0FAV2AX8R55568QNKKRC.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_LocationEssentials-3M7GRW9MOUL29Q5W6SYFTO38L.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdatomic-18KLJHHJWE2708OD1F1PZ2MSI.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrcheck-CDW6WJN6E7Q1R6DS941EQXME0.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_object-1Q144BXOC5TVSOZ4X6P1O9U73.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_intrinsics-A2I9ZJ8DBE40CIC5R9G5U665K.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Intents-CRXQGKQ99MHL5OYRSRLLYA3FM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Metal-9UH9ASBDGVT0RDJ656T73FPZH.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIKit-CO42XZI9D1OCTNMSYA1ZGNIYH.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/simd-3RD329KKRECLOIE74NJB0CGWU.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DataDetection-28YEGLEF710LITUKFHOQKQ7RO.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_float-B433IAZR4S8TRNZ55ZW4JELPK.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Foundation-377Y10G0V6TO6RTV53YO2UR7.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/RelevanceKit-BK4YMJPJXJ7TT35PV7GWGCUAS.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreGraphics-ES8BWBOY9LDX0JWAP80I380WC.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UserNotifications-A9KQ0RFJKL4ZQM2TJMWYCS1YT.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/IOSurface-CYFMA8T8LAJNRPRZSJ51H47WY.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/sys_types-65VMIURXQ4QC5907KBKDT6EF5.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreSpotlight-BHI0KOPAO6NG40SOR6BOO9PYU.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OpenGLES-CXCNESVXSKFJGZ9R7WEP7GKRQ.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation1-AW7YVWF92JQGFMC73QKXPV0H3.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation2-9W77440O5L62R02T7BLNLKIX.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-ER22YIOCLDMSEC8JA2ZUIN4VH.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OSLog-3IMBXN2QP5M4AVFMQVGIHPJ3Q.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CFNetwork-2LETUB64A9WGE9GGKIPWBF877.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdarg-AZPMMU97B2QSFW3NF7403JSMU.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ActivityKit-8PZYKUGK7Y0O43278UYENQN2W.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Spatial-AORAAXYD078SG33EIZ9FU5FK8.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreTransferable-7CEAR2XH7JNVLAH4MCI8W3AZ1.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ExtensionFoundation-66FX08L9FF52B3L7V64HBUS90.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_workgroup-28HFRXW306BNOMZ4JOT76DFG9.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Symbols-4YUEN8PISV2NS3N65YOC11A0L.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Dispatch-CB2ZQQ1VTHFNI040KSZ3405T2.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation3-2W58K9ZN7ZVJ5WTN9OIXD0XB0.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/QuartzCore-B80ECU2MTKJ3786QNP0AR8XU2.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ObjectiveC-CGQLLRSBXQPBR3489R5HHGCSN.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ImageIO-823SN6UKHR0F827UB5U6LBC1F.pcm /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-dependencies-1.json (in target 'DaliaWidgets' from project 'Dalia')
+
+CompileSwift normal arm64 (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling DaliaWidgets.swift, LiveActivities.swift, Palette.swift, SharedData.swift, GeneratedAssetSymbols.swift (in target 'DaliaWidgets' from project 'Dalia')
+
+SwiftDriver\ Compilation\ Requirements DaliaWidgets normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DaliaWidgets -O -whole-module-optimization @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-generated-files.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-own-target-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets-project-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-Swift.h -working-directory /Users/runner/work/dalia/dalia/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/DaliaWidgets-Swift.h /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-Swift.h (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-Swift.h -o /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DerivedSources/DaliaWidgets-Swift.h
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftmodule (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftmodule /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftdoc (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftdoc /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.abi.json (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.abi.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftsourceinfo (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftsourceinfo /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/DaliaWidgets normal (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_dependency_info.dat -e _NSExtensionMain -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.swiftmodule @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets-linker-args.resp -o /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/DaliaWidgets
+
+MkDir /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/unthinned (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /bin/mkdir -p /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/thinned (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /bin/mkdir -p /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Assets.xcassets (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Assets.xcassets --compile /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_generated_info.plist --app-icon AppIcon --include-all-app-icons --alternate-app-icon Enamel --alternate-app-icon Arch --alternate-app-icon Cobalt --alternate-app-icon Saffron --alternate-app-icon Sage --alternate-app-icon Sand --alternate-app-icon Rose --alternate-app-icon Olive --alternate-app-icon Night --alternate-app-icon Crescent --alternate-app-icon Calligraphy --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region ru --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier ai.broot.dalia --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Assets.xcassets (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Assets.xcassets --compile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --include-all-app-icons --alternate-app-icon Enamel --alternate-app-icon Arch --alternate-app-icon Cobalt --alternate-app-icon Saffron --alternate-app-icon Sage --alternate-app-icon Sand --alternate-app-icon Rose --alternate-app-icon Olive --alternate-app-icon Night --alternate-app-icon Crescent --alternate-app-icon Calligraphy --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region ru --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Dalia normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Dalia -O -whole-module-optimization @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-generated-files.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-own-target-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-project-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-Swift.h -working-directory /Users/runner/work/dalia/dalia/ios -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation Dalia normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Dalia -O -whole-module-optimization @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-generated-files.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-own-target-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-project-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-Swift.h -working-directory /Users/runner/work/dalia/dalia/ios -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdbool-7O6AJLAWL5TBLZF5RHJGH4WR1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ActivityKit-AZ4USAQZG0YCWITGRHOVIO5QL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DeveloperToolsSupport-C8RC82LWX1ZLAAQTEEGV3B7Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrauth-7AGTOHV70ICGB0LBH0BRLZXCA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftShims-AGECLX6WHCHUY5MDNOWR1PHRT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stddef-24CG7FMI1BHHTZBWXBOU21SEX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_AvailabilityInternal-3INZC2L73VJ5WAGKR46S3QID1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_float-8AWX8UW3VU0MRX42GGZ6DNIUU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdarg-ENSG3H9GI98UA1WEPPEI17JWD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-L3X0MYTQ2UUZ8BUOQTVMOVZV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrcheck-5X8KU3HF0C1RXGPD8T512TRJM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation1-1B7E94EMAY6ORZ8SKXRLSD20E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation2-9XZZVLMFUH177I2NS00PIYWBE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ExtensionFoundation-ED84UHA4DP9VNXYP23S8E3UMM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_tgmath-55UKC8PYYZO3X2K3064I8RD89.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/sys_types-8I05REH3HBYKGS5JJ03I4EJ3L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_limits-6Q1PVNE4YUKOFM72ORJBXA8CK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdint-12K72RDVKJJYEY56W43672U9T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation3-9O42PDXV3ASURV03OYVYDP7XW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdatomic-7GWHQLUMNPZKUWRH5XZI81FBO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_inttypes-678T7Q5XJVLCYSX1BBCT6IHUA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_intrinsics-DF0ES5BLGI7ITYUI74U1D8H5O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Darwin-90OQH3HG85CA22XGF27BNLHCT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/simd-N6PF9PLRHL74M9TPU6SRZT02.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MachO-36AN97ASGILR066HZ19DWGYI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Spatial-4CLZ9T3374UN9KU8C6FFOQKXN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ObjectiveC-4HPILC46QGXZRY91O2YBIS2AM.pcm
+
+LinkAssetCatalog /Users/runner/work/dalia/dalia/ios/DaliaWidgets/Assets.xcassets (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex --plist-output /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/Assets.car (in target 'DaliaWidgets' from project 'Dalia')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_object-30085DUF4MG0E9KG6ZUGCJ6Q7.pcm
+
+ProcessInfoPlistFile /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/Info.plist /Users/runner/work/dalia/dalia/ios/DaliaWidgets/Info.plist (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-infoPlistUtility /Users/runner/work/dalia/dalia/ios/DaliaWidgets/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_workgroup-581EVRINQX292334L6Q7AQQER.pcm
+
+GenerateDSYMFile /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex.dSYM /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/DaliaWidgets (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/DaliaWidgets -o /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex.dSYM
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Dispatch-BWPMEH83ENE7JRKW4K2016JGF.pcm
+
+ExtractAppIntentsMetadata (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.kQl4oM/Metal.xctoolchain --module-name DaliaWidgets --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier ai.broot.dalia.widgets --output /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/DaliaWidgets --dependency-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets_dependency_info.dat --stringsdata-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftFileList --metadata-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/Objects-normal/arm64/DaliaWidgets.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-04 02:59:17.208 appintentsmetadataprocessor[1888:9172] Starting appintentsmetadataprocessor export
+2026-12-04 02:59:17.248 appintentsmetadataprocessor[1888:9172] Writing Metadata.appintents
+2026-12-04 02:59:17.248 appintentsmetadataprocessor[1888:9172] Metadata root: /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/Metadata.appintents
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreFoundation-BR8UAJ02BHB8JVVV6N8HL3NSI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/dnssd-AT6D33PL9OMPPIVIB2JI982CM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/XPC-7BHR9PP6O7GLA5CG0H8GFXRNA.pcm
+
+AppIntentsSSUTraining (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/Info.plist --temp-dir-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/ssu --bundle-id ai.broot.dalia.widgets --product-path /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex --extracted-metadata-path /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/Metadata.appintents --metadata-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/DaliaWidgets.build/DaliaWidgets.DependencyMetadataFileList --source-file /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex/Info.plist --archive-ssu-assets
+2026-12-04 02:59:17.454 appintentsnltrainingprocessor[1918:9245] Parsing options for appintentsnltrainingprocessor
+2026-12-04 02:59:17.455 appintentsnltrainingprocessor[1918:9245] Starting AppIntents SSU YAML Generation
+2026-12-04 02:59:17.470 appintentsnltrainingprocessor[1918:9245] No AppShortcuts found - Skipping.
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os-9A59E86EFEXI8Q9POJTUXR8TM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Security-A8LL6XXYNDEO30HJCAY66J5XM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CFNetwork-7ER7ZE8LISNHGVG7HHS8T8NZ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreGraphics-B4EXYH27UZL4RR4MYYLCRYW1U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreAudioTypes-7MEPP5KRB0TS0SV7FURBQRESA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Foundation-77O06RMU1SWB79MPS0EDQDEAH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreText-A67SQE9PMWH592RQ8HOIFSFQ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ImageIO-AAVRF74T706TSP3P5HJJ5LIRX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreAudio-91BU7KRZMGNXTW28GQEXTCDY7.pcm
+
+LinkAssetCatalog /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Assets.xcassets (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app --plist-output /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Assets.car (in target 'Dalia' from project 'Dalia')
+note: Emplaced /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/AppIcon76x76@2x~ipad.png (in target 'Dalia' from project 'Dalia')
+note: Emplaced /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/AppIcon60x60@2x.png (in target 'Dalia' from project 'Dalia')
+
+RegisterExecutionPolicyException /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex
+
+Touch /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex (in target 'DaliaWidgets' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /usr/bin/touch -c /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/vowels.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/vowels.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/vowels.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/vocabulary.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/vocabulary.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/vocabulary.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/tajweed.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/tajweed.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/tajweed.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/sura-names-ru.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/sura-names-ru.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/sura-names-ru.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/sources.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/sources.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/sources.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/reciters.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/reciters.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/reciters.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/reading-rules.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/reading-rules.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/reading-rules.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/quranic-vocabulary.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/quranic-vocabulary.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/quranic-vocabulary.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/quran.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/quran.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/quran.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/quran-text.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/quran-text.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/quran-text.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/pronunciation-videos.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/pronunciation-videos.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/pronunciation-videos.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/makharij.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/makharij.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/makharij.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/lessons.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/lessons.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/lessons.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/grammar.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/grammar.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/grammar.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/alphabet.json /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/alphabet.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Data/alphabet.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Settings.bundle /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Settings.bundle (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Settings.bundle /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/AmiriQuran.ttf /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/AmiriQuran.ttf (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/AmiriQuran.ttf /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Amiri-Regular.ttf /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/Amiri-Regular.ttf (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/Amiri-Regular.ttf /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Amiri-OFL.txt /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/Amiri-OFL.txt (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/Amiri-OFL.txt /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+CpResource /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Amiri-Bold.ttf /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/Amiri-Bold.ttf (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/dalia/dalia/ios/Dalia/Resources/Fonts/Amiri-Bold.ttf /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreTransferable-ER7VYQ22K7B28CC2YISMWUSY3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Network-6ORHF8MNSQE8Z3ZI8F12LUAU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Accessibility-4CEGT3BPQGJVH3G8GK5BYSPQ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/RelevanceKit-7ZW5REOGEEMDNLLBOOZ616V6D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UserNotifications-4BKKQJDQ1DGLE59VTATWUA6PM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OSLog-2U6VZ84VWPG63VNFS7MGJSF07.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/WidgetKit-AF9HX8QX0377SIH4L4ONIWT04.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AVRouting-7FJ062B6M3KIG7SJL73C433GK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AppIntents-GAIECALCGYK3I4OOHSD1FG34.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreData-8FS0EGYHPSVB711IXUKRRETS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_LocationEssentials-AV9I05FJ395BFYYI6OUDYZYRW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DataDetection-E7070I24KBTR4J81IFTEELK2X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIUtilities-DIIOVGF1ISE0DJ2B6L69TYV87.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreLocation-QJN1SXNMQUXY1OTWSAE4C0Z7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/IOSurface-1KI2RX8S8P2TSWTAWQYS1450G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-E64NG4RD0XWBWLMP3Q9OV0WY4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Symbols-4JP3OBQZDFY7K1O03UNM3EPMJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Metal-1S1GFLPSI81HRDQSX0F0PLHEP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OpenGLES-5MCHITLP6ZUED4J0Q1IMOES8F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Intents-F0BZOJSVYB0BLI5DR3UHL51OY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreMIDI-3CI67C0EBE8BOGB3ZVUFSHF8R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/FileProvider-E30HJW663KE1EQPHJY4MN5LZS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreVideo-EGSG1K4F05KHKER9XPC9MFCW7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreSpotlight-ER9E61A2C8J2W34CBHB0EGDJ8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AudioToolbox-C8DHXR8U2KCVDGICE0CBJEUU0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/QuartzCore-40QO3A54HJ2KNSIKM1OVS9GQ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreImage-EE54HV2UNZ5V435Q5STY5HLI7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreMedia-1H2UMFS64XDL8XEY3UXGLT46V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUICore-B1WMLWISCEBHMKTWHG9ZB9J2I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIKit-DEPGY8IJ807JPF1XVP9B1APHN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MediaToolbox-1F6Y7XJZNGJFP0ZW4OR7UGJZI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AVFAudio-1Y8VKX2YJZLEAA2NHMAWUHT5E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AVFoundation-HJF0EK6H8LWWRBK025RNM8J9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUI-E6XHBIQAKRQYBLVJQCIK5N2RB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MediaPlayer-8NCGTSZ3NZB4EBZEYGQ3DFD6H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/WebKit-AX2XJL3TUJ0GGZAXL3GBV6RQB.pcm
+
+SwiftCompile normal arm64 Compiling\ Arabic.swift,\ Catalog.swift,\ Cloud.swift,\ CourseViews.swift,\ DaliaApp.swift,\ DebugHooks.swift,\ Design.swift,\ Device.swift,\ DictionaryViews.swift,\ ExerciseView.swift,\ Exercises.swift,\ HomeView.swift,\ Journey.swift,\ Juz.swift,\ LearnView.swift,\ LessonView.swift,\ LiveActivities.swift,\ MakhrajViews.swift,\ Palette.swift,\ PlayerViews.swift,\ PracticeViews.swift,\ ProfileViews.swift,\ QuranViews.swift,\ Recitation.swift,\ ReferenceViews.swift,\ RootView.swift,\ SettingsView.swift,\ SharedData.swift,\ Speech.swift,\ Store.swift,\ TelegramLogin.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/dalia/dalia/ios/Dalia/Model/Arabic.swift /Users/runner/work/dalia/dalia/ios/Dalia/Model/Catalog.swift /Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/CourseViews.swift /Users/runner/work/dalia/dalia/ios/Dalia/App/DaliaApp.swift /Users/runner/work/dalia/dalia/ios/Dalia/App/DebugHooks.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/Design.swift /Users/runner/work/dalia/dalia/ios/Dalia/Services/Device.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/DictionaryViews.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/ExerciseView.swift /Users/runner/work/dalia/dalia/ios/Dalia/Model/Exercises.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/HomeView.swift /Users/runner/work/dalia/dalia/ios/Dalia/Model/Journey.swift /Users/runner/work/dalia/dalia/ios/Dalia/Model/Juz.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/LearnView.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/LessonView.swift /Users/runner/work/dalia/dalia/ios/Shared/LiveActivities.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/MakhrajViews.swift /Users/runner/work/dalia/dalia/ios/Shared/Palette.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/PlayerViews.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/PracticeViews.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/ProfileViews.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/QuranViews.swift /Users/runner/work/dalia/dalia/ios/Dalia/Services/Recitation.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/ReferenceViews.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/RootView.swift /Users/runner/work/dalia/dalia/ios/Dalia/Views/SettingsView.swift /Users/runner/work/dalia/dalia/ios/Shared/SharedData.swift /Users/runner/work/dalia/dalia/ios/Dalia/Services/Speech.swift /Users/runner/work/dalia/dalia/ios/Dalia/Model/Store.swift /Users/runner/work/dalia/dalia/ios/Dalia/Services/TelegramLogin.swift /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ExtensionFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_AppIntents_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMIDI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ActivityKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WidgetKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AppIntents.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreSpotlight.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/MediaPlayer.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WebKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LightweightCodeRequirements.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_WebKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Charts.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Intents.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/RelevanceKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/XPC-7BHR9PP6O7GLA5CG0H8GFXRNA.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreGraphics-B4EXYH27UZL4RR4MYYLCRYW1U.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreImage-EE54HV2UNZ5V435Q5STY5HLI7.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OpenGLES-5MCHITLP6ZUED4J0Q1IMOES8F.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AVFAudio-1Y8VKX2YJZLEAA2NHMAWUHT5E.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreAudio-91BU7KRZMGNXTW28GQEXTCDY7.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreAudioTypes-7MEPP5KRB0TS0SV7FURBQRESA.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ActivityKit-AZ4USAQZG0YCWITGRHOVIO5QL.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Darwin-90OQH3HG85CA22XGF27BNLHCT.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Dispatch-BWPMEH83ENE7JRKW4K2016JGF.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/QuartzCore-40QO3A54HJ2KNSIKM1OVS9GQ1.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ImageIO-AAVRF74T706TSP3P5HJJ5LIRX.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIUtilities-DIIOVGF1ISE0DJ2B6L69TYV87.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/OSLog-2U6VZ84VWPG63VNFS7MGJSF07.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/dnssd-AT6D33PL9OMPPIVIB2JI982CM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreSpotlight-ER9E61A2C8J2W34CBHB0EGDJ8.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/WebKit-AX2XJL3TUJ0GGZAXL3GBV6RQB.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/simd-N6PF9PLRHL74M9TPU6SRZT02.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UserNotifications-4BKKQJDQ1DGLE59VTATWUA6PM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUI-E6XHBIQAKRQYBLVJQCIK5N2RB.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Network-6ORHF8MNSQE8Z3ZI8F12LUAU.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-E64NG4RD0XWBWLMP3Q9OV0WY4.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreData-8FS0EGYHPSVB711IXUKRRETS.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/sys_types-8I05REH3HBYKGS5JJ03I4EJ3L.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_intrinsics-DF0ES5BLGI7ITYUI74U1D8H5O.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_inttypes-678T7Q5XJVLCYSX1BBCT6IHUA.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AVRouting-7FJ062B6M3KIG7SJL73C433GK.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreFoundation-BR8UAJ02BHB8JVVV6N8HL3NSI.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Security-A8LL6XXYNDEO30HJCAY66J5XM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/IOSurface-1KI2RX8S8P2TSWTAWQYS1450G.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Accessibility-4CEGT3BPQGJVH3G8GK5BYSPQ5.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DataDetection-E7070I24KBTR4J81IFTEELK2X.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_workgroup-581EVRINQX292334L6Q7AQQER.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AVFoundation-HJF0EK6H8LWWRBK025RNM8J9.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation2-9XZZVLMFUH177I2NS00PIYWBE.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Metal-1S1GFLPSI81HRDQSX0F0PLHEP.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ObjectiveC-4HPILC46QGXZRY91O2YBIS2AM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MachO-36AN97ASGILR066HZ19DWGYI.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_limits-6Q1PVNE4YUKOFM72ORJBXA8CK.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation1-1B7E94EMAY6ORZ8SKXRLSD20E.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdatomic-7GWHQLUMNPZKUWRH5XZI81FBO.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_float-8AWX8UW3VU0MRX42GGZ6DNIUU.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_tgmath-55UKC8PYYZO3X2K3064I8RD89.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stddef-24CG7FMI1BHHTZBWXBOU21SEX.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_AvailabilityInternal-3INZC2L73VJ5WAGKR46S3QID1.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrauth-7AGTOHV70ICGB0LBH0BRLZXCA.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_DarwinFoundation3-9O42PDXV3ASURV03OYVYDP7XW.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreLocation-QJN1SXNMQUXY1OTWSAE4C0Z7.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/UIKit-DEPGY8IJ807JPF1XVP9B1APHN.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreVideo-EGSG1K4F05KHKER9XPC9MFCW7.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/FileProvider-E30HJW663KE1EQPHJY4MN5LZS.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Intents-F0BZOJSVYB0BLI5DR3UHL51OY.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Symbols-4JP3OBQZDFY7K1O03UNM3EPMJ.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdbool-7O6AJLAWL5TBLZF5RHJGH4WR1.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/WidgetKit-AF9HX8QX0377SIH4L4ONIWT04.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftUICore-B1WMLWISCEBHMKTWHG9ZB9J2I.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreText-A67SQE9PMWH592RQ8HOIFSFQ6.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AppIntents-GAIECALCGYK3I4OOHSD1FG34.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Foundation-77O06RMU1SWB79MPS0EDQDEAH.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreTransferable-ER7VYQ22K7B28CC2YISMWUSY3.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-L3X0MYTQ2UUZ8BUOQTVMOVZV.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ptrcheck-5X8KU3HF0C1RXGPD8T512TRJM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/DeveloperToolsSupport-C8RC82LWX1ZLAAQTEEGV3B7Z.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/RelevanceKit-7ZW5REOGEEMDNLLBOOZ616V6D.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdint-12K72RDVKJJYEY56W43672U9T.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MediaToolbox-1F6Y7XJZNGJFP0ZW4OR7UGJZI.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os_object-30085DUF4MG0E9KG6ZUGCJ6Q7.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/AudioToolbox-C8DHXR8U2KCVDGICE0CBJEUU0.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreMIDI-3CI67C0EBE8BOGB3ZVUFSHF8R.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/SwiftShims-AGECLX6WHCHUY5MDNOWR1PHRT.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/os-9A59E86EFEXI8Q9POJTUXR8TM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_Builtin_stdarg-ENSG3H9GI98UA1WEPPEI17JWD.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/_LocationEssentials-AV9I05FJ395BFYYI6OUDYZYRW.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CFNetwork-7ER7ZE8LISNHGVG7HHS8T8NZ1.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/MediaPlayer-8NCGTSZ3NZB4EBZEYGQ3DFD6H.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/ExtensionFoundation-ED84UHA4DP9VNXYP23S8E3UMM.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/CoreMedia-1H2UMFS64XDL8XEY3UXGLT46V.pcm /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Spatial-4CLZ9T3374UN9KU8C6FFOQKXN.pcm /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-dependencies-1.json (in target 'Dalia' from project 'Dalia')
+
+CompileSwift normal arm64 (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    
+/Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift:161:14: warning: 'task' mutated after capture by sendable closure
+        task = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(task) }
+             ^
+/Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift:160:13: note: variable defined here
+        var task: UIBackgroundTaskIdentifier = .invalid
+            ^
+/Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift:161:57: note: variable captured by sendable closure
+        task = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(task) }
+                                                        ^
+/Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift:161:98: note: capturing use
+        task = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(task) }
+                                                                                                 ^
+/Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift:160:13: note: variable defined here
+        var task: UIBackgroundTaskIdentifier = .invalid
+            ^
+/Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift:161:57: note: variable captured by sendable closure
+        task = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(task) }
+                                                        ^
+/Users/runner/work/dalia/dalia/ios/Dalia/Services/Cloud.swift:161:98: note: capturing use
+        task = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(task) }
+                                                                                                 ^
+
+SwiftDriverJobDiscovery normal arm64 Compiling Arabic.swift, Catalog.swift, Cloud.swift, CourseViews.swift, DaliaApp.swift, DebugHooks.swift, Design.swift, Device.swift, DictionaryViews.swift, ExerciseView.swift, Exercises.swift, HomeView.swift, Journey.swift, Juz.swift, LearnView.swift, LessonView.swift, LiveActivities.swift, MakhrajViews.swift, Palette.swift, PlayerViews.swift, PracticeViews.swift, ProfileViews.swift, QuranViews.swift, Recitation.swift, ReferenceViews.swift, RootView.swift, SettingsView.swift, SharedData.swift, Speech.swift, Store.swift, TelegramLogin.swift, GeneratedAssetSymbols.swift (in target 'Dalia' from project 'Dalia')
+
+SwiftDriver\ Compilation\ Requirements Dalia normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Dalia -O -whole-module-optimization @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/dalia/dalia/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/dalia/dalia/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-generated-files.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-own-target-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia-project-headers.hmap -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-Swift.h -working-directory /Users/runner/work/dalia/dalia/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/Dalia-Swift.h /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-Swift.h (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-Swift.h -o /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/DerivedSources/Dalia-Swift.h
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftdoc (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftdoc /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftmodule (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftmodule /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.abi.json (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.abi.json /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftsourceinfo (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftsourceinfo /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Dalia normal (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -F/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.swiftmodule @/Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia-linker-args.resp -o /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Dalia
+
+Copy /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns/DaliaWidgets.appex /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/DaliaWidgets.appex /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Info.plist /Users/runner/work/dalia/dalia/ios/Dalia/Info.plist (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-infoPlistUtility /Users/runner/work/dalia/dalia/ios/Dalia/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns/DaliaWidgets.appex -requiredArchitecture arm64 -o /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.kQl4oM/Metal.xctoolchain --module-name Dalia --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier ai.broot.dalia --output /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Dalia --dependency-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia_dependency_info.dat --stringsdata-file /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftFileList --metadata-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Objects-normal/arm64/Dalia.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-04 03:00:00.049 appintentsmetadataprocessor[2878:12126] Starting appintentsmetadataprocessor export
+2026-12-04 03:00:00.101 appintentsmetadataprocessor[2878:12126] Writing Metadata.appintents
+2026-12-04 03:00:00.101 appintentsmetadataprocessor[2878:12126] Metadata root: /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Metadata.appintents
+
+CopySwiftLibs /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Dalia --scan-folder /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Frameworks --scan-folder /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns --scan-folder /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/SystemExtensions --scan-folder /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.kQl4oM/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns/DaliaWidgets.appex (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/PlugIns/DaliaWidgets.appex -info-plist-path /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Info.plist
+
+GenerateDSYMFile /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app.dSYM /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Dalia (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Dalia -o /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app.dSYM
+
+AppIntentsSSUTraining (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Info.plist --temp-dir-path /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/ssu --bundle-id ai.broot.dalia --product-path /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app --extracted-metadata-path /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Metadata.appintents --metadata-file-list /Users/runner/work/dalia/dalia/ios/build/Build/Intermediates.noindex/Dalia.build/Release-iphoneos/Dalia.build/Dalia.DependencyMetadataFileList --source-file /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app/Info.plist --archive-ssu-assets
+2026-12-04 03:00:00.253 appintentsnltrainingprocessor[2885:12143] Parsing options for appintentsnltrainingprocessor
+2026-12-04 03:00:00.254 appintentsnltrainingprocessor[2885:12143] Starting AppIntents SSU YAML Generation
+2026-12-04 03:00:00.278 appintentsnltrainingprocessor[2885:12143] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+Validate /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    builtin-validationUtility /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app (in target 'Dalia' from project 'Dalia')
+    cd /Users/runner/work/dalia/dalia/ios
+    /usr/bin/touch -c /Users/runner/work/dalia/dalia/ios/build/Build/Products/Release-iphoneos/Dalia.app
+
+** BUILD SUCCEEDED **
+
