@@ -1,0 +1,15 @@
+Test Case '-[DaliaUITests.DaliaUITests testButtonsHome]' passed (69.627 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testButtonsLearn]' passed (87.113 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testButtonsMakhraj]' passed (65.906 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testButtonsPracticeProfile]' passed (74.208 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testButtonsQuranJuz]' passed (34.150 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testJuzTab]' passed (19.887 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testLearnNavigation]' passed (45.666 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testLessonExercise]' passed (20.407 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testLetterSpeechAndProfile]' passed (39.096 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testLoginButtonCentered]' passed (11.359 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testRecitationPlaysOnFirstTap]' passed (23.750 seconds).
+Test Case '-[DaliaUITests.DaliaUITests testTabs]' passed (31.249 seconds).
+	 Executed 12 tests, with 0 failures (0 unexpected) in 522.418 (522.436) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 522.418 (522.440) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 522.418 (522.443) seconds
