@@ -157,7 +157,7 @@ struct LessonView: View {
         .scrollIndicators(.hidden)
         .safeAreaInset(edge: .top, spacing: 0) {
             SessionTopBar(value: steps.isEmpty ? 0 : Double(i) / Double(steps.count), counter: "\(min(i + 1, max(1, steps.count)))/\(steps.count)") {
-                dismiss()
+                closeScreen(dismiss)
             }
             .padding(.horizontal, 16).padding(.vertical, 8)
         }
@@ -193,7 +193,7 @@ struct LessonView: View {
                     }
                     Button { build() } label: { Label("Пройти ещё раз", systemImage: "arrow.clockwise") }
                         .buttonStyle(SecondaryButtonStyle())
-                    Button("Закрыть") { dismiss() }.font(.headline).tint(Palette.accent).padding(.top, 4)
+                    Button("Закрыть") { closeScreen(dismiss) }.font(.headline).tint(Palette.accent).padding(.top, 4)
                 }
             }
             .padding(20)

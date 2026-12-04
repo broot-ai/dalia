@@ -120,6 +120,17 @@ final class Router {
         case .profile: profile.append(r)
         }
     }
+    /// Закрыть верхний экран текущей вкладки. false — если закрывать нечего.
+    @discardableResult func pop() -> Bool {
+        switch tab {
+        case .home: guard !home.isEmpty else { return false }; home.removeLast()
+        case .learn: guard !learn.isEmpty else { return false }; learn.removeLast()
+        case .practice: guard !practice.isEmpty else { return false }; practice.removeLast()
+        case .quran: guard !quran.isEmpty else { return false }; quran.removeLast()
+        case .profile: guard !profile.isEmpty else { return false }; profile.removeLast()
+        }
+        return true
+    }
     func popToRoot(_ t: AppTab) {
         switch t {
         case .home: home = NavigationPath()
@@ -166,4 +177,9 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
     public func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         viewControllers.count > 1
     }
+}
+
+/// Закрыть экран: снять его со стека вкладки (надёжно для экранов без панели навигации).
+@MainActor func closeScreen(_ dismiss: DismissAction) {
+    if !Router.shared.pop() { dismiss() }
 }

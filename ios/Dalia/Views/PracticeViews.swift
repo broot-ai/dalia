@@ -91,11 +91,11 @@ struct ReviewSessionView: View {
                         Text("Повторение завершено").font(.title.weight(.bold))
                         Text("Верно с первой попытки: \(right) из \(exs.count)").foregroundStyle(Palette.ink2)
                         Button("Ещё раз") { load() }.buttonStyle(PrimaryButtonStyle())
-                        Button("К практике") { dismiss() }.buttonStyle(SecondaryButtonStyle())
+                        Button("К практике") { closeScreen(dismiss) }.buttonStyle(SecondaryButtonStyle())
                     }
                     .frame(maxWidth: .infinity)
                 } else {
-                    SessionTopBar(value: Double(i) / Double(exs.count), counter: "\(i + 1)/\(exs.count)") { dismiss() }
+                    SessionTopBar(value: Double(i) / Double(exs.count), counter: "\(i + 1)/\(exs.count)") { closeScreen(dismiss) }
                     Text(mode.title).font(.footnote).foregroundStyle(Palette.ink2)
                     let ex = exs[i]
                     ExerciseView(ex: ex, onAnswer: { ok in
@@ -135,10 +135,10 @@ struct FlashcardsView: View {
                 Spacer()
                 Image(systemName: "checkmark.seal.fill").font(.system(size: 56)).foregroundStyle(Palette.gold)
                 Text("Колода пройдена").font(.title.weight(.bold))
-                Button("К практике") { dismiss() }.buttonStyle(PrimaryButtonStyle())
+                Button("К практике") { closeScreen(dismiss) }.buttonStyle(PrimaryButtonStyle())
                 Spacer()
             } else if let w = deck[safe: i] {
-                SessionTopBar(value: Double(i) / Double(deck.count), counter: "\(i + 1)/\(deck.count)") { dismiss() }
+                SessionTopBar(value: Double(i) / Double(deck.count), counter: "\(i + 1)/\(deck.count)") { closeScreen(dismiss) }
                 Spacer(minLength: 0)
                 VStack(spacing: 14) {
                     ArabicText(text: w.ar, size: 64)

@@ -78,7 +78,8 @@ extension View {
 private func glass(_ tint: Color?, _ interactive: Bool) -> Glass {
     var g = Glass.regular
     if let tint { g = g.tint(tint) }
-    if interactive { g = g.interactive() }
+    // .interactive() отключено: на iOS 26 оно перехватывает нажатия у ссылок и кнопок
+    _ = interactive
     return g
 }
 

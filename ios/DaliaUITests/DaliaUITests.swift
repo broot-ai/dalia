@@ -208,7 +208,7 @@ final class DaliaUITests: XCTestCase {
 
     func testButtonsQuranJuz() {
         let app = launch("quran")
-        let all = app.buttons["Все суры"]
+        let all = app.buttons["Суры"]
         XCTAssertTrue(all.waitForExistence(timeout: 8)); all.tap()
         let j = app.buttons["Джуз 2"]
         XCTAssertTrue(j.waitForExistence(timeout: 5), "лента джузов")

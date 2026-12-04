@@ -396,7 +396,7 @@ struct QuranStageView: View {
         if let st = Courses.stages.first(where: { $0.id == id }) {
             Screen(title: st.title, large: false) {
                 Text(st.text).font(.footnote).foregroundStyle(Palette.ink2)
-                QuizRunner(make: { var r = RNG(); return Courses.stageExercises(id, &r) }, lessonId: id) { dismiss() }
+                QuizRunner(make: { var r = RNG(); return Courses.stageExercises(id, &r) }, lessonId: id) { closeScreen(dismiss) }
             }
             .toolbar(.hidden, for: .tabBar)
         } else {
