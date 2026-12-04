@@ -371,7 +371,7 @@ enum Rich {
         var pos = 0
         for m in re.matches(in: s, range: NSRange(location: 0, length: ns.length)) {
             if m.range.location > pos { out += AttributedString(ns.substring(with: NSRange(location: pos, length: m.range.location - pos))) }
-            var a = AttributedString("\u{2067}" + ns.substring(with: m.range) + "\u{2069}")
+            var a = AttributedString("\u{2067}" + ns.substring(with: m.range).replacingOccurrences(of: " ", with: "\u{00A0}") + "\u{2069}")
             a.font = Fonts.ar(19)
             out += a
             pos = m.range.location + m.range.length

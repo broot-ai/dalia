@@ -127,13 +127,13 @@ enum MakhrajPhoto: Int, CaseIterable {
     var spots: [MakhrajHotspot] {
         switch self {
         case .side: return [
-            .init(zone: "jawf", x: 0.484, y: 0.150, w: 0.17), .init(zone: "nasal", x: 0.852, y: 0.215, w: 0.15),
-            .init(zone: "lips", x: 0.098, y: 0.488, w: 0.17), .init(zone: "tongue", x: 0.430, y: 0.592, w: 0.18),
-            .init(zone: "throat", x: 0.853, y: 0.662, w: 0.18),
+            .init(zone: "jawf", x: 0.485, y: 0.149, w: 0.165, h: 0.100), .init(zone: "nasal", x: 0.865, y: 0.212, w: 0.145, h: 0.100),
+            .init(zone: "lips", x: 0.101, y: 0.499, w: 0.162, h: 0.100), .init(zone: "tongue", x: 0.435, y: 0.594, w: 0.172, h: 0.100),
+            .init(zone: "throat", x: 0.886, y: 0.671, w: 0.178, h: 0.100),
         ]
         case .front: return [
-            .init(zone: "nasal", x: 0.503, y: 0.170, w: 0.18), .init(zone: "tongue", x: 0.500, y: 0.480, w: 0.20),
-            .init(zone: "lips", x: 0.106, y: 0.505, w: 0.075, h: 0.21), .init(zone: "throat", x: 0.869, y: 0.612, w: 0.085, h: 0.24),
+            .init(zone: "nasal", x: 0.504, y: 0.169, w: 0.158, h: 0.072), .init(zone: "tongue", x: 0.505, y: 0.489, w: 0.173, h: 0.074),
+            .init(zone: "lips", x: 0.103, y: 0.506, w: 0.066, h: 0.174), .init(zone: "throat", x: 0.880, y: 0.610, w: 0.115, h: 0.452),
         ]
         }
     }
@@ -150,15 +150,15 @@ struct MakhrajPhotoView: View {
                 GeometryReader { g in
                     ForEach(photo.spots, id: \.zone) { sp in
                         let on = active == sp.zone
-                        let w = sp.h == nil ? max(56, sp.w * g.size.width) + 8 : max(30, sp.w * g.size.width)
-                        let h = sp.h.map { $0 * g.size.height } ?? 44
+                        let w = sp.w * g.size.width + 8
+                        let h = (sp.h ?? 0.1) * g.size.height + 8
                         Button { Haptic.tap(); withAnimation(.spring(response: 0.35)) { active = sp.zone } } label: {
                             Capsule()
-                                .strokeBorder(on ? Color.white : .clear, lineWidth: 2.5)
-                                .background(Capsule().fill(on ? MakhrajZoneStyle.of(sp.zone).color.opacity(0.18) : .clear))
-                                .shadow(color: on ? MakhrajZoneStyle.of(sp.zone).color : .clear, radius: pulse ? 12 : 4)
+                                .strokeBorder(on ? MakhrajZoneStyle.of(sp.zone).color : .clear, lineWidth: 3)
+                                .shadow(color: on ? MakhrajZoneStyle.of(sp.zone).color.opacity(0.8) : .clear, radius: pulse ? 10 : 3)
                                 .frame(width: w, height: h)
-                                .contentShape(Capsule())
+                                .frame(width: max(w, 48), height: max(h, 48))
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .position(x: sp.x * g.size.width, y: sp.y * g.size.height)

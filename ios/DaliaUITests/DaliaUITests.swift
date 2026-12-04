@@ -82,9 +82,8 @@ final class DaliaUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.navigationBars["Учёба"].waitForExistence(timeout: 5), "назад на «Учёбу»")
         // Уровень «Словарный запас» по-прежнему ведёт в словарь
-        let vocab = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Словарный запас'")).firstMatch
-        for _ in 0..<4 where !vocab.isHittable { app.swipeUp() }
-        vocab.tap()
+        for _ in 0..<4 { app.swipeDown() }
+        XCTAssertTrue(tapAny(app, "Словарный запас"), "уровень «Словарный запас»")
         XCTAssertTrue(app.navigationBars["Словарь"].waitForExistence(timeout: 5), "уровень 4 открывает словарь")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         // Уроки чтения доступны
@@ -145,6 +144,11 @@ final class DaliaUITests: XCTestCase {
         var n = 0
         while !(el.exists && el.isHittable) && n < swipes { app.swipeUp(); n += 1 }
         guard el.exists else { return false }
+        // Не нажимать сквозь плавающую панель вкладок внизу
+        if el.frame.maxY > app.frame.height - 120 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)))
+            sleep(1)
+        }
         el.tap(); return true
     }
     private func back(_ app: XCUIApplication) {
@@ -165,7 +169,9 @@ final class DaliaUITests: XCTestCase {
         XCTAssertTrue(close.waitForExistence(timeout: 4), "кнопка «Закрыть» в уроке")
         close.tap()
         sleep(1)
-        XCTAssertTrue(tapAny(app, "Слово дня"), "карточка «Слово дня»")
+        shot("btn-home-after-close")
+        XCTAssertTrue(app.buttons["word-of-day"].waitForExistence(timeout: 4) || tapAny(app, "Слово дня"), "карточка «Слово дня»")
+        if app.buttons["word-of-day"].exists { _ = tapAny(app, "Слово дня") }
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'избранное' OR label CONTAINS 'избранном'")).firstMatch.waitForExistence(timeout: 6), "открылась страница слова")
         shot("btn-word")
         back(app)
@@ -218,6 +224,17 @@ final class DaliaUITests: XCTestCase {
         XCTAssertTrue(tapAny(app, "Аль-Бакара"), "сура из состава джуза")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Джуз 2'")).firstMatch.waitForExistence(timeout: 8), "метка начала джуза в суре")
         shot("btn-juz-sura")
+    }
+
+    func testJuzTab() {
+        let app = launch("quran")
+        XCTAssertTrue(tapAny(app, "Джузы", 0), "вкладка «Джузы»")
+        let j15 = app.buttons["juz-row-15"]
+        for _ in 0..<8 where !(j15.exists && j15.isHittable) { app.swipeUp() }
+        XCTAssertTrue(j15.exists, "джуз 15 в списке")
+        shot("btn-juz-list")
+        _ = tapAny(app, "Джуз 15", 0)
+        expectNav(app, "Джуз 15", "открылся джуз 15")
     }
 
     func testButtonsPracticeProfile() {

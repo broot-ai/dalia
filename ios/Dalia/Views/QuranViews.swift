@@ -25,13 +25,14 @@ struct QuranHomeView: View {
                 .buttonStyle(.plain)
             }
             Picker("Раздел", selection: $tab) {
-                Text("Мой путь").tag(0); Text("Все суры").tag(1); Text("Закладки").tag(2); Text("Слова").tag(3)
+                Text("Путь").tag(0); Text("Суры").tag(1); Text("Джузы").tag(4); Text("Закладки").tag(2); Text("Слова").tag(3)
             }
             .pickerStyle(.segmented)
             switch tab {
             case 0: QuranPathList()
             case 1: AllSurasList()
             case 2: BookmarksList()
+            case 4: JuzList()
             default: QuranWordsList()
             }
             SourceNote()
@@ -157,6 +158,35 @@ struct AllSurasList: View {
             }
             .glassCard(20, padding: 0)
             if list.isEmpty { Notice(text: "Ничего не нашлось.") }
+        }
+    }
+}
+
+/// Все 30 джузов списком: откуда и докуда, сколько аятов.
+struct JuzList: View {
+    var body: some View {
+        let c = Catalog.shared
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Коран делится на 30 равных частей — джузов. Нажмите на джуз, чтобы читать его или слушать целиком.")
+                .font(.footnote).foregroundStyle(Palette.ink2)
+            LazyVStack(spacing: 0) {
+                ForEach(Juz.all) { j in
+                    if j.n > 1 { ListRowDivider() }
+                    NavRow(route: .juz(j.n)) {
+                        JuzBadge(n: j.n)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Джуз \(j.n)").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink)
+                            Text("\(c.suraTitle(j.start.s)) \(j.start.s):\(j.start.a) — \(c.suraTitle(j.end.s)) \(j.end.s):\(j.end.a)")
+                                .font(.caption).foregroundStyle(Palette.ink2).lineLimit(1)
+                        }
+                        Spacer(minLength: 6)
+                        Text("\(j.ayahCount)").font(.caption.monospacedDigit()).foregroundStyle(Palette.ink2)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .accessibilityIdentifier("juz-row-\(j.n)")
+                }
+            }
+            .glassCard(20, padding: 0)
         }
     }
 }
@@ -346,7 +376,7 @@ struct QuranWordsList: View {
 struct ShortSurasView: View {
     var body: some View {
         Screen(title: "Короткие суры") {
-            Text("Начните с Аль-Фатихи и сур 30-го джуза.").font(.footnote).foregroundStyle(Palette.ink2)
+            Text("Начните с Аль-Фатихи и сур 30-го джуза. Все 30 джузов — в разделе Коран → «Джузы».").font(.footnote).foregroundStyle(Palette.ink2)
             VStack(spacing: 0) {
                 ForEach(Array(Courses.pathSuras.enumerated()), id: \.offset) { i, n in
                     if i > 0 { ListRowDivider() }

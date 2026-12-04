@@ -83,20 +83,26 @@ struct HomeView: View {
             }
             .buttonStyle(.plain)
 
-            NavigationLink(value: Route.word(wod.id)) {
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label("Слово дня", systemImage: "star.fill").font(.caption.weight(.bold)).foregroundStyle(Palette.goldInk)
-                        Text(wod.ru).font(.headline).foregroundStyle(Palette.ink)
-                        Text(wod.tr).font(.footnote.italic()).foregroundStyle(Palette.accent)
+            // Кнопка озвучки — отдельно от ссылки, чтобы нажатия не путались
+            HStack(spacing: 12) {
+                NavigationLink(value: Route.word(wod.id)) {
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Label("Слово дня", systemImage: "star.fill").font(.caption.weight(.bold)).foregroundStyle(Palette.goldInk)
+                            Text(wod.ru).font(.headline).foregroundStyle(Palette.ink)
+                            Text(wod.tr).font(.footnote.italic()).foregroundStyle(Palette.accent)
+                        }
+                        Spacer()
+                        ArabicText(text: wod.ar, size: 34)
                     }
-                    Spacer()
-                    ArabicText(text: wod.ar, size: 34)
-                    SpeakButton(text: wod.ar, size: 38)
+                    .contentShape(Rectangle())
                 }
-                .glassCard(22)
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("word-of-day")
+                SpeakButton(text: wod.ar, size: 38)
             }
-            .buttonStyle(.plain)
+            .glassCard(22)
 
             SectionTitle(title: "Путь обучения", trailing: AnyView(NavigationLink("Все уроки", value: Route.learn).font(.subheadline)))
             JourneyMap(compact: true)
